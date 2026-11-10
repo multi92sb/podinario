@@ -6,7 +6,7 @@ and a curated guide to bars, cafes and attractions in Sokobanja.
 
 **Current site:** https://podinario.rs (WordPress — to be replaced)  
 **Planned domain:** https://podinario.rs (same domain, with 301 redirects)  
-**Status:** Milestone M0 — discovery and SEO baseline
+**Status:** Milestone M1 — application foundation
 
 ## Why this repository exists
 
@@ -19,40 +19,81 @@ Read first:
 
 - [Project plan](docs/plan/PLAN.md)
 - [Task breakdown](docs/plan/TASKS.md)
-- [Discovery index](docs/discovery/README.md)
+- [Project status](docs/STATUS.md)
+- [Discovery index](docs/discovery/README.md) — five units, prices, photos, SEO baseline
+
+## What is built (M1)
+
+- Astro 7 + TypeScript + Tailwind 4 static site, 8 pages generated.
+- Design system: warm cream/forest palette, Fraunces + Inter, responsive header and
+  footer, accessible focus states.
+- Home page: hero, trust stats, five unit cards, about section, Sokobanja teaser,
+  direct-contact section.
+- `/smestaj` list and five unit pages (`/smestaj/apartman-1|2|4|5|studio`) with
+  prices, capacity, amenities and `Apartment` structured data.
+- SEO plumbing: per-page titles/descriptions, canonical URLs, Open Graph/Twitter,
+  `LodgingBusiness` + `WebSite` JSON-LD, `robots.txt`, sitemap, 404 page.
+- Self-hosted variable fonts and optimized images (AVIF/WebP via Astro).
+- GitHub Actions CI: install, type-check, build.
+
+Not yet built: booking API and calendars (M3), admin panel (M4), EN version,
+AWS deployment, redirects and content pages (M2/M5).
 
 ## Repository layout
 
 ```text
+src/
+  assets/        photos used by the prototype
+  components/    header, footer, buttons, cards, icons
+  data/          the five units and their public facts
+  layouts/       base layout with SEO/head/JSON-LD
+  lib/           site constants and schema builders
+  pages/         home, /smestaj, unit pages, 404
+  styles/        Tailwind theme and base styles
 docs/
   plan/          project plan and ticket breakdown
   discovery/     M0 outputs: SEO baseline, keywords, assets, decisions
-    data/        raw crawl and keyword data (generated)
+    data/        raw crawl, price/unit data, images and keyword data
 tools/           reproducible discovery scripts (Node.js)
+public/          favicon, robots.txt, default OG image
+```
+
+## Local development
+
+Requires Node.js 22+ (Astro 7 requires Node ≥ 22.23).
+
+```bash
+npm install
+npm run dev        # http://localhost:4321
+npm run check      # Astro + TypeScript diagnostics
+npm run build      # static build to dist/
+npm run preview    # preview the production build
 ```
 
 ## Discovery scripts
 
-Requires Node.js 20+ (uses the built-in `fetch`).
+These read the public WordPress site and do not modify it.
 
 ```bash
 node tools/baseline-crawl.mjs     # crawl sitemap, pages, redirects, SEO tags
 node tools/photo-audit.mjs        # image inventory, dimensions and weight
 node tools/keyword-research.mjs   # Google/Bing autocomplete seeds
+node tools/dns-check.mjs          # DNS records for the domain decision
 ```
 
-Outputs are written to `docs/discovery/data/`. The scripts only read public
-pages; they do not modify the live site.
+Outputs are written to `docs/discovery/data/`.
 
-## Architecture (decided in M0)
+## Architecture
 
 - **Public site:** Astro + TypeScript + Tailwind, static HTML for SEO.
-- **Interactive parts:** React islands for availability search and calendars.
-- **Backend:** Serverless Framework + TypeScript + DynamoDB + SES + S3, same
+- **Interactive parts (M2/M3):** React islands for availability search and calendars.
+- **Backend (M3):** Serverless Framework + TypeScript + DynamoDB + SES + S3, same
   patterns as NailsAv but a separate stack and repository.
-- **Delivery:** S3 + CloudFront + ACM, existing DNS provider reviewed in
+- **Delivery (M1/M5):** S3 + CloudFront + ACM; DNS decision in
   [technical decisions](docs/discovery/04-technical-decisions.md).
 - **Content:** MDX/JSON in Git for news, routes and POIs; booking data in DynamoDB.
+- **Availability:** each unit has its own calendar; the owner can close any date
+  range (owner stay, maintenance, offline), like Booking.com.
 
 ## Rules
 
@@ -60,8 +101,5 @@ pages; they do not modify the live site.
 - Never publish presigned S3 URLs on public pages; media goes through CloudFront.
 - Do not add self-serving review markup or fake structured data.
 - Keep `nailsav.podinario.rs` independent — separate product, separate stack.
-
-## Local development
-
-Application scaffolding starts in M1. Until then this repository contains only
-documentation and discovery tooling; no build step is required.
+- Prices are per apartment per night and fixed for the season until seasonal rates
+  are introduced.

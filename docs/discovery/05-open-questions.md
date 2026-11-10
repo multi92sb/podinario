@@ -6,39 +6,39 @@ a sensible default when the owner has no strong preference.
 
 ---
 
-## Resolved from the published page (10 Nov 2026)
+## Resolved so far (10 Nov 2026)
 
 The live page already answers part of the inventory:
 
 | Unit | Size | Capacity | Price/night | Photos |
 |---|---:|---:|---:|---:|
-| Apartman 4 | not stated | 4 + 1 | 50 € | 11 |
+| Apartman 4 | 50 m² | 4 + 1 | 50 € | 11 |
 | Apartman 2 | 70 m² | 6 + 1 | 40 € | 15 |
 | Apartman 1 | 70 m² | 6 + 1 | 40 € | 10 |
 | Apartman 5 | 40 m² | 4 | 40 € | 9 |
 | Studio | 30 m² | 3 | 30 € | 12 |
 
 All units: Wi-Fi, terrace, secured parking. Photo mapping is verified and recorded
-in [the unit catalog](07-unit-catalog.md). Prices are read as **per apartment per
-night**; seasonality and fees are not published.
+in [the unit catalog](07-unit-catalog.md). Prices are **per apartment per night** and
+are **fixed for the whole season for now** (owner decision, 10 Nov 2026; seasonal
+prices later). Bed configuration is intentionally not published.
+
+Each unit also needs a **Booking.com-style availability calendar**: the owner must be
+able to close any unit for any date range when needed.
 
 ---
 
-## A. Units and pricing
+## A. Units and pricing — remaining questions
 
 | # | Question | Why it matters | Default if unanswered |
 |---:|---|---|---|
-| A1 | Confirm the five units and that there is no Apartment 3 (numbering jumps from 2 to 4) | URLs, calendar, availability | Five units: AP1, AP2, AP4, AP5, Studio |
-| A2 | Confirm public names ("Apartman 1", "Studio") and whether AP numbers must be kept | Titles, booking emails | Keep current names; slugs `apartman-1/-2/-4/-5/studio` |
-| A3 | Bed configuration per unit: how many double/single/sofa beds, and bathroom type? | Filters, schema, guest expectations | Infer from photos; confirm later |
-| A4 | Apartment 4 size in m², floor and entrance? | Comparison and trust | Omit size if unknown |
-| A5 | Is the price **per unit per night** or **per person**? The page only says `50e/noćenju` | Pricing engine correctness | Per unit per night |
-| A6 | Price list by season (winter/spring/summer/autumn, holidays, minimum stay) | Quotes and offers | Use published prices as low season; confirm summer |
-| A7 | Cleaning fee, tourist tax, deposit, pet fee, extra-bed fee? | Total price transparency | No cleaning fee; tourist tax per person/night |
-| A8 | Discounts for 7+ nights or repeat guests? | Offers and loyalty | None in v1 |
-| A9 | Full amenity list per unit: AC, TV, kitchen equipment, BBQ, playground, trampoline, laundry, pets, smoking? | Filters and schema | List only what exists; page confirms Wi-Fi, terrace, parking |
-| A10 | Check-in/out times and self check-in? | Confirmation email, policies | 14:00 / 10:00, host welcome |
-| A11 | Is Apartment 4 rentable at 50 €, and at which times of year? | Cannot sell what is not bookable | Treat as rentable; confirm seasonality |
+| A1 | Cleaning fee, tourist tax, deposit, pet fee, extra-bed fee? | Total price transparency | No cleaning fee; tourist tax per person/night |
+| A2 | Discounts for 7+ nights or repeat guests? | Offers and loyalty | None in v1 |
+| A3 | Full amenity list per unit: AC, TV, kitchen equipment, BBQ, playground, trampoline, laundry, pets, smoking? | Filters and schema | List only what exists; page confirms Wi-Fi, terrace, parking |
+| A4 | Check-in/out times and self check-in? | Confirmation email, policies | 14:00 / 10:00, host welcome |
+| A5 | Is Apartment 4 rentable year-round at 50 €? | Cannot sell what is not bookable | Treat as rentable all year |
+| A6 | When should seasonal prices be introduced, and who updates them? | Future pricing model | Add seasonal rates in v2 |
+| A7 | Which dates are already closed (owner stay, maintenance, offline), and who maintains the calendar? | Availability correctness | Start empty; owner adds closures in admin |
 
 ## B. Photos and brand
 
@@ -104,8 +104,8 @@ night**; seasonality and fees are not published.
 
 If only five answers are possible this week, ask for:
 
-1. **A5/A6/A11** — per-unit vs per-person pricing, seasons, AP4 availability.
-2. **B1/B3** — confirm photo mapping and plan a shooting day.
+1. **A1/A7** — fees/tax and initial closed dates.
+2. **B2/B3** — photo ownership and a shooting day.
 3. **C2** — Booking/Airbnb iCal URLs.
 4. **D1/D2/D4** — DNS, Search Console, Google Business Profile.
 5. **F1** — launch deadline.

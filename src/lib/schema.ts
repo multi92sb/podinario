@@ -1,0 +1,81 @@
+import type { Unit } from '../data/units';
+import { site } from './site';
+
+const amenity = (name: string) => ({
+  '@type': 'LocationFeatureSpecification',
+  name,
+  value: true,
+});
+
+export const lodgingBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LodgingBusiness',
+  name: site.legalName,
+  description: site.description,
+  url: site.url,
+  telephone: site.phone,
+  email: site.email,
+  image: `${site.url}/og-default.jpg`,
+  priceRange: '30–50 €',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: site.coordinates.latitude,
+    longitude: site.coordinates.longitude,
+  },
+  amenityFeature: [
+    amenity('Wi-Fi'),
+    amenity('Terasa'),
+    amenity('Obezbeđen parking'),
+    amenity('Dvorište'),
+    amenity('Trampolina'),
+  ],
+  numberOfRooms: 5,
+  sameAs: [site.social.facebook, site.social.instagram, site.social.booking],
+};
+
+export const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.legalName,
+  url: site.url,
+  inLanguage: 'sr-Latn-RS',
+};
+
+export const unitSchema = (unit: Unit, imageUrl: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Apartment',
+  name: `${unit.name} — ${site.legalName}`,
+  description: unit.description,
+  url: `${site.url}/smestaj/${unit.slug}/`,
+  image: imageUrl,
+  ...(unit.bedrooms > 0 ? { numberOfRooms: unit.bedrooms } : {}),
+  occupancy: {
+    '@type': 'QuantitativeValue',
+    maxValue: unit.guests,
+  },
+  floorSize: {
+    '@type': 'QuantitativeValue',
+    value: unit.size,
+    unitCode: 'MTK',
+  },
+  amenityFeature: [...unit.rooms, ...unit.amenities].map(amenity),
+  offers: {
+    '@type': 'Offer',
+    price: unit.price,
+    priceCurrency: 'EUR',
+    availability: 'https://schema.org/InStock',
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: unit.price,
+      priceCurrency: 'EUR',
+      unitText: 'noć',
+    },
+  },
+});

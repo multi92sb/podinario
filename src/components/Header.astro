@@ -1,0 +1,96 @@
+---
+import Button from './Button.astro';
+import Container from './Container.astro';
+import { navigation, site } from '../lib/site';
+
+const path = Astro.url.pathname;
+
+const isActive = (href: string) => {
+  if (href.startsWith('/#')) return false;
+  if (href === '/') return path === '/';
+  return path.startsWith(href);
+};
+---
+
+<header class="sticky top-0 z-40 border-b border-ink/10 bg-cream/90 backdrop-blur-md">
+  <Container class="flex h-20 items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-3">
+      <span
+        class="grid size-10 place-items-center rounded-full bg-forest font-display text-xl text-cream"
+        aria-hidden="true">P</span
+      >
+      <span class="leading-tight">
+        <span class="block font-display text-xl">{site.name}</span>
+        <span class="block text-[10px] font-semibold uppercase tracking-[0.26em] text-ink-soft">
+          Sokobanja
+        </span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Glavna navigacija">
+      {
+        navigation.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class:list={[
+              'text-sm font-medium transition hover:text-clay-dark',
+              isActive(item.href) ? 'text-clay-dark' : 'text-ink',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hidden md:block">
+      <Button href="/#kontakt" variant="primary">Pošalji upit</Button>
+    </div>
+
+    <details class="relative md:hidden" data-mobile-menu>
+      <summary
+        class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-forest/20 px-4 py-2 text-sm font-semibold text-forest [&::-webkit-details-marker]:hidden"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none">
+          <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        Meni
+      </summary>
+      <div
+        class="absolute right-0 top-full z-50 mt-2 w-56 rounded-2xl border border-ink/10 bg-paper p-3 shadow-soft"
+      >
+        <nav class="flex flex-col" aria-label="Mobilna navigacija">
+          {
+            navigation.map((item) => (
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class:list={[
+                  'rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-sand/60',
+                  isActive(item.href) ? 'text-clay-dark' : 'text-ink',
+                ]}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+          <a href="/#kontakt" class="mt-2 rounded-xl bg-forest px-3 py-2.5 text-center text-sm font-semibold text-cream">
+            Pošalji upit
+          </a>
+        </nav>
+      </div>
+    </details>
+  </Container>
+</header>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('details[data-mobile-menu]').forEach((details) => {
+    document.addEventListener('click', (event) => {
+      if (details.open && !details.contains(event.target as Node)) details.open = false;
+    });
+    details.addEventListener('keydown', (event) => {
+      if ((event as KeyboardEvent).key === 'Escape') details.open = false;
+    });
+  });
+</script>

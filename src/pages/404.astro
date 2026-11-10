@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Container from '../components/Container.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+---
+
+<BaseLayout
+  title="Stranica nije pronađena"
+  description="Tražena stranica ne postoji. Vratite se na početnu ili pogledajte apartmane."
+  noindex
+>
+  <Header />
+
+  <main id="main">
+    <Container class="py-24 text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.26em] text-clay-dark">404</p>
+      <h1 class="mt-4 text-balance text-4xl sm:text-5xl">Ova stranica ne postoji</h1>
+      <p class="mx-auto mt-5 max-w-lg text-pretty leading-relaxed text-ink-soft">
+        Možda je link zastareo ili je stranica premeštena. Pogledajte apartmane ili
+        nam pošaljite upit.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <Button href="/smestaj">Pogledaj apartmane</Button>
+        <Button href="/" variant="ghost">Početna</Button>
+      </div>
+    </Container>
+  </main>
+
+  <Footer />
+</BaseLayout>

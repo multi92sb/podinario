@@ -102,8 +102,11 @@ and is the single biggest SEO win available.
   blocks for owner stays/maintenance.
 - **iCal import/export** per unit for Booking.com and Airbnb, synced by a scheduled
   Lambda every 15–30 minutes.
-- Prices: per unit, per season, minimum stay, cleaning fee, tourist tax; explicit
-  rules in the data model, not in prose.
+- **Owner-controlled availability:** every unit has its own calendar; the owner can
+  close any unit for any date range (owner stay, maintenance, offline). Closures
+  block requests exactly like confirmed bookings.
+- Prices: per unit, per season (fixed for now), minimum stay, cleaning fee, tourist
+  tax; explicit rules in the data model, not in prose.
 - Cancellation policy and check-in/out are shown before submission and repeated in
   the confirmation email.
 

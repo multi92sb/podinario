@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+
+  --color-cream: #f8f4ea;
+  --color-paper: #fffdf8;
+  --color-sand: #ece2d0;
+  --color-sand-deep: #ddcdb2;
+  --color-ink: #20241f;
+  --color-ink-soft: #4b5148;
+  --color-forest: #2f4736;
+  --color-forest-deep: #22362a;
+  --color-moss: #6b8268;
+  --color-clay: #b4684c;
+  --color-clay-dark: #955238;
+  --color-gold: #c79a5b;
+  --color-gold-soft: #e7c795;
+
+  --shadow-soft: 0 24px 60px -30px rgb(32 36 31 / 0.35);
+  --shadow-card: 0 18px 40px -28px rgb(32 36 31 / 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-gold/35 text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-clay;
+  }
+}
+
+@layer utilities {
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .hero-wash {
+    background:
+      radial-gradient(circle at 12% 8%, rgb(199 154 91 / 0.18), transparent 46%),
+      radial-gradient(circle at 88% 26%, rgb(107 130 104 / 0.16), transparent 52%);
+  }
+}

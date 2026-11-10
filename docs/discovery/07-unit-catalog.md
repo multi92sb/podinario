@@ -16,7 +16,7 @@ from facts instead of assumptions.
 
 | Unit | Size | Capacity | Bedrooms | Price / night | Photos in carousel | Main gap |
 |---|---:|---:|---:|---:|---:|---|
-| **Apartman 4** | not stated | 4 + 1 (5) | 1 | **50 €** | 11 | No terrace photo, no size |
+| **Apartman 4** | 50 m² | 4 + 1 (5) | 1 | **50 €** | 11 | Terrace photo, entrance |
 | **Apartman 2** | 70 m² | 6 + 1 (7) | 2 | **40 €** | 15 | Second bedroom and kitchen not clearly shown |
 | **Apartman 1** | 70 m² | 6 + 1 (7) | 2 | **40 €** | 10 | Terrace and second bedroom missing |
 | **Apartman 5** | 40 m² | 4 | 1 | **40 €** | 9 | Terrace and entrance missing |
@@ -24,9 +24,9 @@ from facts instead of assumptions.
 
 All units, as stated on the page: **Wi-Fi, terrace, secured parking**.
 
-Price basis: the page says only `50e/noćenju`, etc. — read as **per apartment per
-night**. Seasonality, fees and per-person pricing are not published and must be
-confirmed before the booking engine goes live.
+Price basis: **per apartment per night** (confirmed by the owner, 10 Nov 2026). The
+published prices are **fixed for the whole season for now**; seasonal pricing will be
+added later. Fees, deposit and tourist tax are not published yet.
 
 ---
 
@@ -39,12 +39,11 @@ confirmed before the booking engine goes live.
 > Wi-Fi, terasu, obezbeđen parking prostor."
 
 - New unit; living room, bedroom, large dining room, WC, terrace.
-- 4 + 1 guests.
-- Size not published.
+- 50 m²; 4 + 1 guests.
 - The carousel starts with three older Viber photos that are also interiors of this
   unit (bedroom, living/kitchen, bedroom), followed by a shared trampoline photo and
   the `apartman4__*` set.
-- Gaps: no terrace photo, no entrance/parking, no size.
+- Gaps: no terrace photo, no entrance/parking.
 
 ### Apartman 2 — 40 €/night
 
@@ -129,11 +128,11 @@ photos.
 
 - Prices are `<h3>` elements ("40e/nocenju"), mixed in with the gallery; they are
   not structured data and cannot be compared.
-- Sizes are missing for AP4; bed configuration is missing for all units.
+- Bed configuration is not required by the owner and is intentionally omitted.
 - Amenities beyond the standard three are only implied by room names.
 - Text uses ASCII instead of diacritics (`spavacu`, `trpezariju`, `nocenju`,
   `obezbedjen`) and has typos.
-- No seasonality, fees, deposit, check-in/out or cancellation information.
+- No fees, deposit, check-in/out or cancellation information.
 - No unit-level URLs, titles or meta descriptions — all five units share one page.
 - Alt text repeats filenames; the same yard photo appears in three galleries.
 
@@ -143,13 +142,32 @@ translations are separate.
 
 ---
 
-## 5. Build implications
+## 5. Availability and closures
+
+Confirmed requirement (10 Nov 2026): every unit needs a **Booking.com-style
+availability system** — the owner can close any unit for any date range (owner stay,
+maintenance, offline) and those dates immediately stop accepting requests.
+
+Implementation notes:
+
+- one calendar per unit, not one shared calendar;
+- closed ranges and confirmed bookings both block dates;
+- the owner can add/remove a closure in the admin panel;
+- future OTA sync (Booking/Airbnb iCal) imports external blocks into the same model;
+- public calendar shows only availability, never guest details.
+
+---
+
+## 6. Build implications
 
 1. **Five unit pages**, not three: `/smestaj/apartman-1`, `-2`, `-4`, `-5`, `studio`.
 2. Booking engine must support five units with different capacities and prices.
-3. Price data model: nightly price per unit; seasonality and fees to be confirmed.
-4. Gallery model: per-unit photos + one shared exterior/yard set.
-5. Content work: at least one new photo per missing angle (terraces, entrances,
+3. Price data model: nightly price per unit, fixed for the season for now; seasonal
+   rates and fees will be added later.
+4. Availability model: per-unit calendar with owner-controlled closures, plus
+   booking requests and confirmations.
+5. Gallery model: per-unit photos + one shared exterior/yard set.
+6. Content work: at least one new photo per missing angle (terraces, entrances,
    second bedrooms, Studio bathroom).
-6. Structured data: `Apartment`/`LodgingBusiness` with capacity, size and offers for
+7. Structured data: `Apartment`/`LodgingBusiness` with capacity, size and offers for
    each unit.

@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import Container from '../../components/Container.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import UnitCard from '../../components/UnitCard.astro';
+import { units } from '../../data/units';
+import { site } from '../../lib/site';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Apartmani i studio — Podinario Sokobanja',
+  itemListElement: units.map((unit, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: unit.name,
+    url: `${site.url}/smestaj/${unit.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="Apartmani i studio u Sokobanji"
+  description="Pet jedinica u Sokobanji: apartmani od 30 do 70 m² sa terasom, Wi-Fi-jem i obezbeđenim parkingom. Cene po apartmanu za noć."
+  jsonLd={itemListSchema}
+>
+  <Header />
+
+  <main id="main">
+    <section class="hero-wash border-b border-ink/10">
+      <Container class="py-12 sm:py-16">
+        <nav aria-label="Putanja" class="mb-6 text-xs text-ink-soft">
+          <a class="hover:text-forest" href="/">Početna</a>
+          <span class="mx-2" aria-hidden="true">/</span>
+          <span aria-current="page">Smeštaj</span>
+        </nav>
+
+        <div class="max-w-2xl">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.26em] text-clay-dark">
+            Smeštaj
+          </p>
+          <h1 class="text-balance text-4xl sm:text-5xl">Apartmani i studio</h1>
+          <p class="mt-5 text-pretty leading-relaxed text-ink-soft">
+            Pet jedinica u mirnom dvorištu, od 30 do 70 m². Svaka ima terasu,
+            Wi-Fi i obezbeđen parking. Cene su po apartmanu za noć i važe za celu
+            sezonu.
+          </p>
+        </div>
+      </Container>
+    </section>
+
+    <Container class="py-16">
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {units.map((unit, index) => <UnitCard unit={unit} priority={index < 3} />)}
+      </div>
+    </Container>
+
+    <Container class="pb-20">
+      <div class="rounded-3xl bg-sand/50 p-8 sm:p-10">
+        <SectionHeading
+          eyebrow="Rezervacija"
+          title="Pošaljite upit za slobodne termine"
+          text="Sistem online rezervacija sa kalendarom dostupnosti je u izradi. Do tada nas kontaktirajte direktno — potvrdićemo slobodne datume i cenu."
+        />
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href="/#kontakt">Pošalji upit</Button>
+          <Button href="/#smestaj" variant="ghost">Nazad na početnu</Button>
+        </div>
+      </div>
+    </Container>
+  </main>
+
+  <Footer />
+</BaseLayout>

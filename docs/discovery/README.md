@@ -25,7 +25,7 @@ Raw data:
 | `data/images.json` | 70 images with bytes, dimensions and area |
 | `data/keywords.json` | 227 autocomplete suggestions from 42 seeds |
 | `data/dns.json` | Nameservers, A/MX/TXT/CAA/DMARC for `podinario.rs` |
-| `data/units.csv` | Five published units with prices, capacity and photo counts |
+| `data/units.csv` | Five units with prices, capacity, size, fixed-season price notes and photo counts |
 | `data/source-privatan-smestaj.html` | Saved copy of the apartments page used for price/photo extraction |
 | `data/apartments-order.txt` | Document order of headings and images, used to map galleries to units |
 | `data/unit-data-template.csv` | Empty sheet for the facts the site does not publish |
@@ -36,7 +36,7 @@ Raw data:
 |---|---|---|
 | POD-01 SEO baseline | **Partial** | On-site crawl, Lighthouse, DNS done; Search Console/GA/backlink baseline blocked on access |
 | POD-02 Keyword map | **Done** | Autocomplete baseline; volumes to validate with GSC/keyword tool |
-| POD-03 Unit inventory | **Partial** | Five units, prices, capacities and photo mapping extracted from the site; seasonality, fees and bed configuration still need owner input |
+| POD-03 Unit inventory | **Done** | Five units, prices, sizes, capacities and photo mapping extracted; price basis per apartment and fixed-for-season confirmed; fees/tax remain for booking setup |
 | POD-04 Photo audit | **Done** | Inventory and mapping documented; owner should confirm shared photos and shooting plan |
 | POD-05 Legal/ops inputs | **Blocked** | eVisitor, categorization, tax, cancellation policy |
 | POD-06 DNS/CDN decision | **Done** | Recommendation: Route53 (or Cloudflare); execution needs registrar access |

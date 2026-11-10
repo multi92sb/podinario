@@ -1,0 +1,320 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Container from '../components/Container.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import UnitCard from '../components/UnitCard.astro';
+import FeatureIcon from '../components/FeatureIcon.astro';
+import { units } from '../data/units';
+import { lodgingBusinessSchema, websiteSchema } from '../lib/schema';
+import { mailtoInquiry, site } from '../lib/site';
+
+import heroImage from '../assets/hero-yard.jpg';
+import exteriorImage from '../assets/exterior-house.jpg';
+import rtanjImage from '../assets/guide/rtanj.jpg';
+import sestKaceImage from '../assets/guide/sest-kace.jpg';
+import akvaParkImage from '../assets/guide/akva-park.jpg';
+
+const features = [
+  {
+    icon: 'wifi' as const,
+    title: 'Wi-Fi u svakom apartmanu',
+    text: 'Brz internet za rad na daljinu ili planiranje izleta.',
+  },
+  {
+    icon: 'parking' as const,
+    title: 'Obezbeđen parking',
+    text: 'Mesto za automobil u dvorištu, bez traženja parkinga u centru.',
+  },
+  {
+    icon: 'terrace' as const,
+    title: 'Terasa i dvorište',
+    text: 'Prostor za jutarnju kafu, roštilj i decu na trampolini.',
+  },
+  {
+    icon: 'location' as const,
+    title: 'Blizu Akva parka',
+    text: 'Pet do deset minuta hoda do Akva parka i gradskog šetališta.',
+  },
+];
+
+const guideCards = [
+  {
+    title: 'Rtanj',
+    text: 'Mistična planina sa najvišim vrhom Šiljak, oko 15 km od Sokobanje.',
+    image: rtanjImage,
+    alt: 'Planina Rtanj u večernjem svetlu',
+  },
+  {
+    title: 'Šest Kace',
+    text: 'Rečna plaža na Moravici, poznata po hladnoj vodi i letnjem kupanju.',
+    image: sestKaceImage,
+    alt: 'Plaža Šest Kace na reci Moravici',
+  },
+  {
+    title: 'Akva park Podina',
+    text: 'Vodeni park na oko 1,5 km od centra Sokobanje, dobar izbor za porodice.',
+    image: akvaParkImage,
+    alt: 'Akva park Podina u Sokobanji',
+  },
+];
+
+const jsonLd = [lodgingBusinessSchema, websiteSchema];
+---
+
+<BaseLayout
+  title="Privatni smeštaj u Sokobanji"
+  description={site.description}
+  jsonLd={jsonLd}
+>
+  <Header />
+
+  <main id="main">
+    <section class="hero-wash relative overflow-hidden">
+      <Container class="grid grid-cols-1 items-center gap-12 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
+        <div>
+          <p class="mb-4 text-xs font-semibold uppercase tracking-[0.26em] text-clay-dark">
+            Privatni smeštaj · Sokobanja
+          </p>
+          <h1 class="text-balance text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+            Odmor u Sokobanji, na korak od Akva parka
+          </h1>
+          <p class="mt-6 max-w-xl text-pretty text-base leading-relaxed text-ink-soft sm:text-lg">
+            Pet apartmana i studio u mirnom dvorištu, sa terasom, parkingom i
+            domaćinima koji vas primaju više od 20 godina.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <Button href="#smestaj">Pogledaj apartmane</Button>
+            <Button href="#kontakt" variant="ghost">Pošalji upit</Button>
+          </div>
+
+          <dl class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-ink/10 pt-6">
+            <div>
+              <dt class="text-[11px] uppercase tracking-[0.16em] text-ink-soft">Iskustvo</dt>
+              <dd class="mt-1 font-display text-2xl">{site.years}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-[0.16em] text-ink-soft">Jedinica</dt>
+              <dd class="mt-1 font-display text-2xl">5</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-[0.16em] text-ink-soft">Booking</dt>
+              <dd class="mt-1 font-display text-2xl">{site.bookingRating}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="relative">
+          <div class="overflow-hidden rounded-[2.25rem] shadow-soft ring-1 ring-ink/10">
+            <Image
+              src={heroImage}
+              alt="Dvorište Podinario — zelena površina, trampolina i mesto za sedenje"
+              widths={[640, 960, 1440]}
+              sizes="(min-width: 1024px) 46vw, 100vw"
+              class="aspect-[4/3] w-full object-cover"
+              quality={72}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+
+          <div
+            class="absolute -bottom-6 left-5 max-w-[15rem] rounded-2xl bg-paper p-4 shadow-card ring-1 ring-ink/10 sm:left-8"
+          >
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-clay-dark">
+              Ocena gostiju
+            </p>
+            <p class="mt-1 font-display text-3xl leading-none">
+              {site.bookingRating}<span class="text-base text-ink-soft">/10</span>
+            </p>
+            <p class="mt-1 text-xs text-ink-soft">Booking.com · domaćin {site.hostRating}</p>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section class="border-y border-ink/10 bg-paper">
+      <Container class="py-10">
+        <h2 class="sr-only">Prednosti smeštaja</h2>
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            features.map((feature) => (
+              <div class="flex gap-4">
+                <span class="mt-0.5 grid size-10 shrink-0 place-items-center rounded-full bg-sand text-forest">
+                  <FeatureIcon name={feature.icon} />
+                </span>
+                <div>
+                  <h3 class="text-base">{feature.title}</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-ink-soft">{feature.text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </Container>
+    </section>
+
+    <Container class="py-20" id="smestaj">
+      <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <SectionHeading
+          eyebrow="Smeštaj"
+          title="Izaberite apartman za svoj odmor"
+          text="Cene su po apartmanu za noć i važe za celu sezonu. Za duži boravak i dostupnost pošaljite upit."
+        />
+        <a
+          href="/smestaj"
+          class="shrink-0 text-sm font-semibold text-forest underline decoration-clay/50 underline-offset-8 transition hover:text-clay-dark"
+          >Svi apartmani →</a
+        >
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {units.map((unit, index) => <UnitCard unit={unit} priority={index < 3} />)}
+      </div>
+    </Container>
+
+    <section class="bg-sand/45">
+      <Container class="grid grid-cols-1 items-center gap-12 py-20 lg:grid-cols-2">
+        <div class="relative order-2 lg:order-1">
+          <div class="overflow-hidden rounded-[2.25rem] shadow-soft ring-1 ring-ink/10">
+            <Image
+              src={exteriorImage}
+              alt="Kuća Podinario sa dvorištem i parkingom u Sokobanji"
+              widths={[640, 960]}
+              sizes="(min-width: 1024px) 46vw, 100vw"
+              class="aspect-[4/3] w-full object-cover"
+              quality={72}
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="order-1 lg:order-2">
+          <SectionHeading
+            eyebrow="O nama"
+            title="Dvorište za jutarnju kafu, parking pred vratima"
+            text="Podinario je porodični smeštaj u mirnijem delu Sokobanje. Gostima su na raspolaganju uređeno dvorište, prostor za roštilj i trampolina za decu, a do šetališta i Akva parka stiže se za pet do deset minuta."
+          />
+
+          <ul class="mt-8 space-y-4">
+            {
+              [
+                'Pet apartmana i studio, od 30 do 70 m²',
+                'Wi-Fi, terasa i obezbeđen parking u svakoj jedinici',
+                'Domaćini sa ocenom 9,9 na Booking-u',
+              ].map((item) => (
+                <li class="flex gap-3 text-sm text-ink-soft">
+                  <span class="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-forest text-[10px] text-cream">
+                    ✓
+                  </span>
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="mt-8">
+            <Button href="/smestaj" variant="ghost">Pogledaj sve jedinice</Button>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <Container class="py-20" id="sokobanja">
+      <SectionHeading
+        eyebrow="Sokobanja"
+        title="Šta raditi van apartmana"
+        text="Sokobanja nije samo banja. U blizini su planine, reka, vidikovci i staze za pešačenje — a mi pripremamo vodič kroz sve što vredi posetiti."
+        align="center"
+      />
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {
+          guideCards.map((card) => (
+            <article class="overflow-hidden rounded-3xl bg-paper shadow-card ring-1 ring-ink/5">
+              <Image
+                src={card.image}
+                alt={card.alt}
+                widths={[400, 640]}
+                sizes="(min-width: 768px) 33vw, 100vw"
+                class="aspect-[16/10] w-full object-cover"
+                quality={72}
+                loading="lazy"
+              />
+              <div class="p-5">
+                <h3 class="text-xl">{card.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-soft">{card.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="mt-8 text-center text-sm text-ink-soft">
+        Vodič kroz pešačke i biciklističke staze, kafiće i atrakcije uskoro je dostupan
+        na sajtu.
+      </p>
+    </Container>
+
+    <section id="kontakt" class="bg-forest text-cream">
+      <Container class="grid grid-cols-1 gap-12 py-20 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.26em] text-gold-soft">
+            Kontakt
+          </p>
+          <h2 class="text-balance text-3xl sm:text-4xl">Rezervišite direktno kod domaćina</h2>
+          <p class="mt-5 max-w-xl text-pretty leading-relaxed text-cream/80">
+            Pošaljite nam datume i broj gostiju, a mi ćemo potvrditi slobodne
+            termine i cenu. Za brza pitanja tu je telefon.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <Button href={mailtoInquiry()} variant="light">Pošalji upit</Button>
+            <Button href={`tel:${site.phoneHref}`} variant="outline-light">{site.phone}</Button>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-cream/15 bg-cream/5 p-6">
+          <dl class="space-y-4 text-sm">
+            <div>
+              <dt class="text-[11px] uppercase tracking-[0.18em] text-cream/80">Adresa</dt>
+              <dd class="mt-1">{site.address.street}, {site.address.city}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-[0.18em] text-cream/80">Telefon</dt>
+              <dd class="mt-1"><a class="hover:text-gold-soft" href={`tel:${site.phoneHref}`}>{site.phone}</a></dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-[0.18em] text-cream/80">Email</dt>
+              <dd class="mt-1 break-all"><a class="hover:text-gold-soft" href={`mailto:${site.email}`}>{site.email}</a></dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-[0.18em] text-cream/80">Booking</dt>
+              <dd class="mt-1">
+                <a class="hover:text-gold-soft" href={site.social.booking} target="_blank" rel="noreferrer">
+                  Podinario Sokobanja
+                </a>
+              </dd>
+            </div>
+          </dl>
+
+          <a
+            class="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft hover:text-cream"
+            href="https://www.google.com/maps/search/?api=1&query=Gavrila+Principa+2,+Sokobanja"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Prikaži na mapi
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </Container>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

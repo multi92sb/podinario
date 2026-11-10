@@ -1,0 +1,38 @@
+export const site = {
+  name: 'Podinario',
+  legalName: 'Podinario Sokobanja',
+  url: 'https://podinario.rs',
+  description:
+    'Privatni smeštaj u Sokobanji — pet apartmana i studio, Wi-Fi, terasa i obezbeđen parking, na pet minuta od Akva parka i gradskog šetališta.',
+  address: {
+    street: 'Gavrila Principa 2',
+    city: 'Sokobanja',
+    postalCode: '18230',
+    country: 'RS',
+  },
+  phone: '+381 64 27 18 637',
+  phoneHref: '+381642718637',
+  email: 'milos92mijajlovic@gmail.com',
+  social: {
+    facebook: 'https://www.facebook.com/PodinarioSokobanja',
+    instagram: 'https://www.instagram.com/podinario_sokobanja/',
+    booking: 'https://www.booking.com/hotel/rs/podinario-sokobanja.sr.html',
+  },
+  bookingRating: '9.3',
+  hostRating: '9.9',
+  years: '20+',
+  coordinates: {
+    latitude: 43.645204,
+    longitude: 21.861636,
+  },
+} as const;
+
+export const navigation = [
+  { label: 'Početna', href: '/' },
+  { label: 'Smeštaj', href: '/smestaj' },
+  { label: 'Sokobanja', href: '/#sokobanja' },
+  { label: 'Kontakt', href: '/#kontakt' },
+] as const;
+
+export const mailtoInquiry = (subject = 'Upit za smeštaj — Podinario') =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;

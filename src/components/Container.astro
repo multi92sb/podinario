@@ -1,0 +1,12 @@
+---
+interface Props {
+  class?: string;
+  id?: string;
+}
+
+const { class: className = '', id } = Astro.props;
+---
+
+<div id={id} class:list={['mx-auto w-full max-w-6xl px-5 sm:px-8', className]}>
+  <slot />
+</div>

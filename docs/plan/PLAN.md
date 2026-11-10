@@ -438,7 +438,10 @@ irrelevant here; a PWA can be added later for installability.
 4. Validation + rate limit; store as `PENDING`; email guest + owner (SES).
 5. Owner confirms/declines in admin; guest gets a status email.
 6. Dates become blocked on confirm; cancellation frees them.
-7. Optional: deposit by bank transfer with instructions; balance on arrival.
+7. The owner can close any unit for any date range at any time (owner stay,
+   maintenance, offline); closed dates are shown as unavailable and cannot be
+   requested.
+8. Optional: deposit by bank transfer with instructions; balance on arrival.
 
 ### 9.2 Statuses
 
@@ -449,11 +452,12 @@ audit event per change.
 ### 9.3 Rules
 
 - Check-in/out times, minimum stay (e.g. 2 nights in season), changeover days if any.
-- Price calculation: nightly rate per season × nights + cleaning fee + tourist tax.
+- Price calculation: nightly rate per unit (fixed for the season for now; seasonal
+  rates later) × nights + cleaning fee + tourist tax.
 - Children/infants, extra bed, pets — explicit rules.
 - Cancellation policy text shown before submit and in confirmation email.
 - Double-booking prevention: transactional check on confirm; iCal import for OTA
-  reservations.
+  reservations; owner-controlled closures per unit.
 
 ### 9.4 iCal sync
 
