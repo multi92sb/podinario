@@ -7,7 +7,7 @@ and a curated guide to bars, cafes and attractions in Sokobanja.
 **Current site:** https://podinario.rs (WordPress — to be replaced)  
 **Planned domain:** https://podinario.rs (same domain, with 301 redirects)  
 **Staging preview:** https://d1haypedkb7pws.cloudfront.net  
-**Status:** Milestone M1 — application foundation
+**Status:** Milestone M1 — application foundation (staging live)
 
 ## Why this repository exists
 

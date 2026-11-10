@@ -39,8 +39,10 @@
 
 - `npm run check`: 0 errors, 0 warnings.
 - `npm run build`: 8 static pages, sitemap generated.
-- Lighthouse mobile (production build): **performance 92, accessibility 100,
-  best practices 100, SEO 100**; LCP 3.4 s, CLS 0.
+- Lighthouse mobile on **staging (CloudFront)**: **performance 99, accessibility 100,
+  best practices 100, SEO 100**; LCP 1.8 s, CLS 0.
+- CI and staging deploy pass on `main`; the deploy runs through GitHub OIDC without
+  long-lived AWS keys.
 - No console errors on home or unit pages.
 - No horizontal overflow at 390 px; mobile menu opens and closes on outside click /
   Escape.
