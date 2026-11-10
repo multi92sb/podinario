@@ -1,0 +1,1936 @@
+{
+  "generatedAt": "2026-11-10T13:24:25.194Z",
+  "note": "Autocomplete suggestions only; volumes/difficulty must be validated with GSC or a keyword tool.",
+  "seeds": {
+    "stay": [
+      "apartmani sokobanja",
+      "smestaj sokobanja",
+      "privatni smestaj sokobanja",
+      "apartmani sokobanja cene",
+      "smestaj sokobanja akva park",
+      "smestaj sokobanja za porodice",
+      "vikendica sokobanja",
+      "sobe sokobanja"
+    ],
+    "guide": [
+      "sta raditi u sokobanji",
+      "sokobanja znamenitosti",
+      "sokobanja izleti",
+      "sokobanja sa decom",
+      "sokobanja dogadjaji",
+      "sokobanja manifestacije"
+    ],
+    "nature": [
+      "pesacke staze sokobanja",
+      "biciklisticke staze sokobanja",
+      "planinarenje sokobanja",
+      "ozren sokobanja",
+      "rtanj planina",
+      "ripaljka vodopad",
+      "sokograd",
+      "vrmdza"
+    ],
+    "food": [
+      "kafici sokobanja",
+      "restorani sokobanja",
+      "nocni zivot sokobanja"
+    ],
+    "practical": [
+      "sokobanja vremenska prognoza",
+      "sokobanja banja",
+      "sokobanja wellness",
+      "sokobanja parking",
+      "sokobanja terme"
+    ],
+    "english": [
+      "sokobanja accommodation",
+      "sokobanja apartments",
+      "things to do in sokobanja",
+      "sokobanja spa",
+      "sokobanja hiking",
+      "rtanj mountain",
+      "sokobanja weather"
+    ]
+  },
+  "results": [
+    {
+      "cluster": "stay",
+      "seed": "apartmani sokobanja",
+      "google": [
+        "apartmani sokobanja",
+        "apartmani sokobanja prodaja",
+        "apartmani sokobanja na dlanu",
+        "apartmani sokobanja halo oglasi",
+        "apartmani sokobanja vauceri",
+        "apartmani sokobanja centar",
+        "apartmani sokobanja cena",
+        "apartmani sokobanja izdavanje",
+        "apartmani sokobanja booking",
+        "apartmani sokobanja sa bazenom"
+      ],
+      "bing": [
+        "apartmani sokobanja",
+        "apartmani soko banja smestaj cene"
+      ]
+    },
+    {
+      "cluster": "stay",
+      "seed": "smestaj sokobanja",
+      "google": [
+        "smestaj sokobanja",
+        "smestaj sokobanja 1000 dinara",
+        "smestaj sokobanja sa bazenom",
+        "smestaj sokobanja booking",
+        "smestaj sokobanja cena",
+        "smestaj sokobanja halo oglasi",
+        "smestaj sokobanja centar",
+        "smestaj sokobanja borici",
+        "smeštaj sokobanja vaučeri",
+        "smestaj sokobanja apartmani"
+      ],
+      "bing": [
+        "smestaj sokobanja",
+        "smestaj sokobanja booking",
+        "smestaj sokobanja apartmani"
+      ]
+    },
+    {
+      "cluster": "stay",
+      "seed": "privatni smestaj sokobanja",
+      "google": [
+        "privatni smeštaj sokobanja",
+        "privatni smeštaj sokobanja cena",
+        "privatni smestaj sokobanja banjica",
+        "privatni smestaj sokobanja apartmani",
+        "privatni smestaj sa bazenom sokobanja",
+        "sokobanja privatni smestaj povoljno",
+        "sokobanja privatni smestaj sa cenom"
+      ],
+      "bing": [
+        "privatni smestaj soko banja cene"
+      ]
+    },
+    {
+      "cluster": "stay",
+      "seed": "apartmani sokobanja cene",
+      "google": [
+        "apartmani sokobanja cene",
+        "apartmani delfin sokobanja cene"
+      ],
+      "bing": []
+    },
+    {
+      "cluster": "stay",
+      "seed": "smestaj sokobanja akva park",
+      "google": [
+        "sokobanja smestaj blizu akva parka",
+        "sokobanja akva park smeštaj"
+      ],
+      "bing": [
+        "sokobanja smestaj sa bazenom"
+      ]
+    },
+    {
+      "cluster": "stay",
+      "seed": "smestaj sokobanja za porodice",
+      "google": [],
+      "bing": []
+    },
+    {
+      "cluster": "stay",
+      "seed": "vikendica sokobanja",
+      "google": [
+        "vikendica sokobanja",
+        "vikendica sokobanja prodaja",
+        "sokobanja vikendica sa bazenom",
+        "iznajmljivanje vikendica sokobanja"
+      ],
+      "bing": []
+    },
+    {
+      "cluster": "stay",
+      "seed": "sobe sokobanja",
+      "google": [
+        "sobe sokobanja",
+        "sobe sokobanja privatni smestaj",
+        "sobe sokobanja oglasi",
+        "sokobanja sobe sa kupatilom cene",
+        "sokobanja sobe za izdavanje",
+        "sokobanja sobe 500 dinara",
+        "sokobanja sobe vesna",
+        "jednokrevetne sobe sokobanja",
+        "vesna sobe sokobanja ordic",
+        "sobe jovan sokobanja"
+      ],
+      "bing": [
+        "sobe soko banja"
+      ]
+    },
+    {
+      "cluster": "guide",
+      "seed": "sta raditi u sokobanji",
+      "google": [],
+      "bing": [
+        "sto raditi u zagrebu"
+      ]
+    },
+    {
+      "cluster": "guide",
+      "seed": "sokobanja znamenitosti",
+      "google": [
+        "sokobanja znamenitosti"
+      ],
+      "bing": []
+    },
+    {
+      "cluster": "guide",
+      "seed": "sokobanja izleti",
+      "google": [
+        "sokobanja izletista",
+        "sokobanja izleti",
+        "sokobanja izletiste",
+        "sokobanja organizovani izleti"
+      ],
+      "bing": []
+    },
+    {
+      "cluster": "guide",
+      "seed": "sokobanja sa decom",
+      "google": [
+        "sokobanja sa decom",
+        "sokobanja smestaj sa decom"
+      ],
+      "bing": []
+    },
+    {
+      "cluster": "guide",
+      "seed": "sokobanja dogadjaji",
+      "google": [
+        "sokobanja dogadjaji 2026",
+        "sokobanja dogadjaji"
+      ],
+      "bing": []
+    },
+    {
+      "cluster": "guide",
+      "seed": "sokobanja manifestacije",
+      "google": [
+        "sokobanja manifestacije 2026",
+        "sokobanja manifestacije",
+        "sokobanja manifestacije 2025"
+      ],
+      "bing": []
+    },
+    {
+      "cluster": "nature",
+      "seed": "pesacke staze sokobanja",
+      "google": [
+        "pesacke staze sokobanja"
+      ],
+      "bing": []
+    },
+    {
+      "cluster": "nature",
+      "seed": "biciklisticke staze sokobanja",
+      "google": [],
+      "bing": []
+    },
+    {
+      "cluster": "nature",
+      "seed": "planinarenje sokobanja",
+      "google": [
+        "planinarenje sokobanja"
+      ],
+      "bing": []
+    },
+    {
+      "cluster": "nature",
+      "seed": "ozren sokobanja",
+      "google": [
+        "ozren sokobanja",
+        "ozren sokobanja bolnica",
+        "ozren sokobanja mapa",
+        "ozren sokobanja vremenska prognoza",
+        "ozren sokobanja restoran",
+        "ozren sokobanja km",
+        "ozren sokobanja nadmorska visina",
+        "ozren sokobanja putanja",
+        "ozren sokobanja weather",
+        "ozren sokobanja smestaj"
+      ],
+      "bing": [
+        "ozren sokobanja"
+      ]
+    },
+    {
+      "cluster": "nature",
+      "seed": "rtanj planina",
+      "google": [
+        "rtanj planina",
+        "rtanj planinarenje",
+        "rtanj planina gde se nalazi",
+        "rtanj planina visina",
+        "rtanj planina misterije",
+        "rtanj planina mapa",
+        "rtanj planina vrh",
+        "rtanj planina slike",
+        "rtanj planina magnetno polje",
+        "rtanj planinarenje 2026"
+      ],
+      "bing": [
+        "rtanj planina",
+        "rtanj planinarenje",
+        "rtanj planina smestaj"
+      ]
+    },
+    {
+      "cluster": "nature",
+      "seed": "ripaljka vodopad",
+      "google": [
+        "ripaljka vodopad",
+        "ripaljka vodopad restoran",
+        "ripaljka vodopad sokobanja",
+        "vodopad ripaljka kako stici",
+        "vodopad ripaljka ozren",
+        "vodopad ripaljka слике",
+        "vodopad ripaljka nadmorska visina",
+        "vodopad ripaljka mapa",
+        "vodopad ripaljka gde se nalazi",
+        "vodopad ripaljka jelasnica"
+      ],
+      "bing": [
+        "ripaljka vodopad"
+      ]
+    },
+    {
+      "cluster": "nature",
+      "seed": "sokograd",
+      "google": [
+        "sokograd",
+        "sokograd sokobanja",
+        "sokograd manastir",
+        "sokograd sipovo",
+        "sokograd ljubovija",
+        "sokograd nadmorska visina",
+        "sokogradnja",
+        "sokograd krst",
+        "sokograd fortress"
+      ],
+      "bing": [
+        "sokograd"
+      ]
+    },
+    {
+      "cluster": "nature",
+      "seed": "vrmdza",
+      "google": [
+        "vrmdza",
+        "vrmdza jezero",
+        "vrmdza soko banja",
+        "vrmdza sta videti",
+        "vrmdza bazen",
+        "vrmdza fest",
+        "vrmdza kafana",
+        "vrmdza sokobanja km",
+        "vrmdza smestaj",
+        "vrmdza restorani"
+      ],
+      "bing": [
+        "vrmdza",
+        "vrmdza soko banja",
+        "vrmdzansko jezero"
+      ]
+    },
+    {
+      "cluster": "food",
+      "seed": "kafici sokobanja",
+      "google": [
+        "kafici sokobanja"
+      ],
+      "bing": []
+    },
+    {
+      "cluster": "food",
+      "seed": "restorani sokobanja",
+      "google": [
+        "restorani sokobanja",
+        "restorani sokobanja cenovnik",
+        "restorani sokobanja vidikovac",
+        "restorani sokobanja preporuka",
+        "restorani sokobanja престижно",
+        "restorani sokobanja јефтино",
+        "restorani sokobanja forum",
+        "restorani sokobanja најбоље оцењено",
+        "restorani sokobanja centar",
+        "sokobanja restorani kafane"
+      ],
+      "bing": [
+        "restorani sokobanja"
+      ]
+    },
+    {
+      "cluster": "food",
+      "seed": "nocni zivot sokobanja",
+      "google": [
+        "nocni zivot sokobanja"
+      ],
+      "bing": []
+    },
+    {
+      "cluster": "practical",
+      "seed": "sokobanja vremenska prognoza",
+      "google": [
+        "sokobanja vremenska prognoza",
+        "sokobanja vremenska prognoza za 15 dana",
+        "sokobanja vremenska prognoza avgust",
+        "sokobanja vremenska prognoza 10 dana",
+        "sokobanja vremenska prognoza septembar",
+        "sokobanja vremenska prognoza za septembar",
+        "sokobanja vremenska prognoza oktobar",
+        "sokobanja vremenska prognoza za 7 dana",
+        "sokobanja vremenska prognoza 30 dana"
+      ],
+      "bing": [
+        "sokobanja vremenska prognoza",
+        "vremenska prognoza sokobanja 25 dana"
+      ]
+    },
+    {
+      "cluster": "practical",
+      "seed": "sokobanja banja",
+      "google": [
+        "sokobanja banja",
+        "sokobanja banja smestaj",
+        "sokobanja banja apartmani",
+        "banja sokobanja cene",
+        "sokobanja vrnjacka banja kilometraza",
+        "sokobanja vazdusna banja",
+        "sokobanja vrnjacka banja km",
+        "sokobanja josanicka banja km",
+        "sokobanja ribarska banja kilometraza",
+        "sokobanja limun banja"
+      ],
+      "bing": [
+        "sokobanja banjica"
+      ]
+    },
+    {
+      "cluster": "practical",
+      "seed": "sokobanja wellness",
+      "google": [
+        "sokobanja wellness i spa",
+        "sokobanja wellness",
+        "sokobanja wellness centar",
+        "wellness sunce sokobanja",
+        "smestaj sokobanja wellness"
+      ],
+      "bing": []
+    },
+    {
+      "cluster": "practical",
+      "seed": "sokobanja parking",
+      "google": [
+        "sokobanja parking",
+        "sokobanja parking zone",
+        "sokobanja parking servis",
+        "sokobanja parking cena",
+        "sokobanja parking placanje",
+        "parking sokobanja broj",
+        "sokobanja naplata parkinga",
+        "sokobanja zona 1 parking",
+        "javni parking sokobanja",
+        "besplatan parking sokobanja"
+      ],
+      "bing": []
+    },
+    {
+      "cluster": "practical",
+      "seed": "sokobanja terme",
+      "google": [
+        "sokobanja terme",
+        "sokobanja terme cena",
+        "sokobanja terme hotel",
+        "terme sokobanja radno vreme",
+        "terme sokobanja smestaj",
+        "sokobanja soko terme",
+        "sokobanja soko terme cene",
+        "soko terme sokobanja radno vreme",
+        "soko terme sokobanja nocno kupanje",
+        "soko terme sokobanja kontakt"
+      ],
+      "bing": [
+        "sokobanja terme",
+        "soko terme sokobanja",
+        "soko terme sokobanja cene"
+      ]
+    },
+    {
+      "cluster": "english",
+      "seed": "sokobanja accommodation",
+      "google": [
+        "sokobanja accommodation"
+      ],
+      "bing": []
+    },
+    {
+      "cluster": "english",
+      "seed": "sokobanja apartments",
+      "google": [
+        "fenix apartments sokobanja",
+        "maja apartments sokobanja",
+        "veličković apartments sokobanja photos",
+        "apartments sokobanja",
+        "m apartments sokobanja",
+        "magic apartments sokobanja"
+      ],
+      "bing": [
+        "sokobanja apartmani",
+        "sokobanja apartmani booking",
+        "sokobanja apartmani prodaja"
+      ]
+    },
+    {
+      "cluster": "english",
+      "seed": "things to do in sokobanja",
+      "google": [
+        "things to do in sokobanja"
+      ],
+      "bing": [
+        "things to do in sokcho",
+        "what to do in sokcho",
+        "things to do around odaiba"
+      ]
+    },
+    {
+      "cluster": "english",
+      "seed": "sokobanja spa",
+      "google": [
+        "sokobanja spa",
+        "sokobanja spa centar cenovnik",
+        "sokobanja spa centar",
+        "sokobanja spa hotel",
+        "sokobanja spa resort",
+        "sokobanja spa centri",
+        "sokobanja spa hoteli",
+        "sokobanja spa i wellness",
+        "sokobanja spa centar soko terme",
+        "sokobanja spa apartmani"
+      ],
+      "bing": [
+        "sokobanja spa",
+        "soko banja spa centar",
+        "nataly spa sokobanja",
+        "sunce sokobanja spa"
+      ]
+    },
+    {
+      "cluster": "english",
+      "seed": "sokobanja hiking",
+      "google": [
+        "sokobanja hiking"
+      ],
+      "bing": []
+    },
+    {
+      "cluster": "english",
+      "seed": "rtanj mountain",
+      "google": [
+        "rtanj mountain",
+        "rtanj mountain energy",
+        "rtanj mountain forecast",
+        "rtanj mountain serbia",
+        "rtanj mountain mystery",
+        "rtanj mountain pyramid",
+        "rtanj mountain weather",
+        "rtanj mountain hike",
+        "rtanj mountain tea",
+        "pyramid village rtanj mountain serbia"
+      ],
+      "bing": [
+        "rtanj mountain",
+        "rtanj mountain serbia"
+      ]
+    },
+    {
+      "cluster": "english",
+      "seed": "sokobanja weather",
+      "google": [
+        "sokobanja weather",
+        "sokobanja weather 30 days",
+        "sokobanja weather forecast",
+        "weather sokobanja 14 days",
+        "weather sokobanja serbia",
+        "google weather sokobanja",
+        "weather2umbrella sokobanja",
+        "weather2umbrella sokobanja 7 dana"
+      ],
+      "bing": [
+        "sokobanja weather"
+      ]
+    }
+  ],
+  "keywords": [
+    {
+      "keyword": "apartmani delfin sokobanja cene",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "apartmani soko banja smestaj cene",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "apartmani sokobanja",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "apartmani sokobanja booking",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "apartmani sokobanja cena",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "apartmani sokobanja cene",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "apartmani sokobanja centar",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "apartmani sokobanja halo oglasi",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "apartmani sokobanja izdavanje",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "apartmani sokobanja na dlanu",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "apartmani sokobanja prodaja",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "apartmani sokobanja sa bazenom",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "apartmani sokobanja vauceri",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "apartments sokobanja",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "banja sokobanja cene",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "besplatan parking sokobanja",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "biciklisticke staze sokobanja",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "fenix apartments sokobanja",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "google weather sokobanja",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "iznajmljivanje vikendica sokobanja",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "javni parking sokobanja",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "jednokrevetne sobe sokobanja",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "kafici sokobanja",
+      "clusters": [
+        "food"
+      ]
+    },
+    {
+      "keyword": "m apartments sokobanja",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "magic apartments sokobanja",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "maja apartments sokobanja",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "nataly spa sokobanja",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "nocni zivot sokobanja",
+      "clusters": [
+        "food"
+      ]
+    },
+    {
+      "keyword": "ozren sokobanja",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "ozren sokobanja bolnica",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "ozren sokobanja km",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "ozren sokobanja mapa",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "ozren sokobanja nadmorska visina",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "ozren sokobanja putanja",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "ozren sokobanja restoran",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "ozren sokobanja smestaj",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "ozren sokobanja vremenska prognoza",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "ozren sokobanja weather",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "parking sokobanja broj",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "pesacke staze sokobanja",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "planinarenje sokobanja",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "privatni smestaj sa bazenom sokobanja",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "privatni smestaj soko banja cene",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "privatni smestaj sokobanja",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "privatni smeštaj sokobanja",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "privatni smestaj sokobanja apartmani",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "privatni smestaj sokobanja banjica",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "privatni smeštaj sokobanja cena",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "pyramid village rtanj mountain serbia",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "restorani sokobanja",
+      "clusters": [
+        "food"
+      ]
+    },
+    {
+      "keyword": "restorani sokobanja јефтино",
+      "clusters": [
+        "food"
+      ]
+    },
+    {
+      "keyword": "restorani sokobanja најбоље оцењено",
+      "clusters": [
+        "food"
+      ]
+    },
+    {
+      "keyword": "restorani sokobanja престижно",
+      "clusters": [
+        "food"
+      ]
+    },
+    {
+      "keyword": "restorani sokobanja cenovnik",
+      "clusters": [
+        "food"
+      ]
+    },
+    {
+      "keyword": "restorani sokobanja centar",
+      "clusters": [
+        "food"
+      ]
+    },
+    {
+      "keyword": "restorani sokobanja forum",
+      "clusters": [
+        "food"
+      ]
+    },
+    {
+      "keyword": "restorani sokobanja preporuka",
+      "clusters": [
+        "food"
+      ]
+    },
+    {
+      "keyword": "restorani sokobanja vidikovac",
+      "clusters": [
+        "food"
+      ]
+    },
+    {
+      "keyword": "ripaljka vodopad",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "ripaljka vodopad restoran",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "ripaljka vodopad sokobanja",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "rtanj mountain",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "rtanj mountain energy",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "rtanj mountain forecast",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "rtanj mountain hike",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "rtanj mountain mystery",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "rtanj mountain pyramid",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "rtanj mountain serbia",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "rtanj mountain tea",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "rtanj mountain weather",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "rtanj planina",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "rtanj planina gde se nalazi",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "rtanj planina magnetno polje",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "rtanj planina mapa",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "rtanj planina misterije",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "rtanj planina slike",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "rtanj planina smestaj",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "rtanj planina visina",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "rtanj planina vrh",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "rtanj planinarenje",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "rtanj planinarenje 2026",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "smestaj sokobanja",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "smestaj sokobanja 1000 dinara",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "smestaj sokobanja akva park",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "smestaj sokobanja apartmani",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "smestaj sokobanja booking",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "smestaj sokobanja borici",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "smestaj sokobanja cena",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "smestaj sokobanja centar",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "smestaj sokobanja halo oglasi",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "smestaj sokobanja sa bazenom",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "smeštaj sokobanja vaučeri",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "smestaj sokobanja wellness",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "smestaj sokobanja za porodice",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "sobe jovan sokobanja",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "sobe soko banja",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "sobe sokobanja",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "sobe sokobanja oglasi",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "sobe sokobanja privatni smestaj",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "soko banja spa centar",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "soko terme sokobanja",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "soko terme sokobanja cene",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "soko terme sokobanja kontakt",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "soko terme sokobanja nocno kupanje",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "soko terme sokobanja radno vreme",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja accommodation",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja akva park smeštaj",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "sokobanja apartmani",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja apartmani booking",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja apartmani prodaja",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja apartments",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja banja",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja banja apartmani",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja banja smestaj",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja banjica",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja dogadjaji",
+      "clusters": [
+        "guide"
+      ]
+    },
+    {
+      "keyword": "sokobanja dogadjaji 2026",
+      "clusters": [
+        "guide"
+      ]
+    },
+    {
+      "keyword": "sokobanja hiking",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja izleti",
+      "clusters": [
+        "guide"
+      ]
+    },
+    {
+      "keyword": "sokobanja izletista",
+      "clusters": [
+        "guide"
+      ]
+    },
+    {
+      "keyword": "sokobanja izletiste",
+      "clusters": [
+        "guide"
+      ]
+    },
+    {
+      "keyword": "sokobanja josanicka banja km",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja limun banja",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja manifestacije",
+      "clusters": [
+        "guide"
+      ]
+    },
+    {
+      "keyword": "sokobanja manifestacije 2025",
+      "clusters": [
+        "guide"
+      ]
+    },
+    {
+      "keyword": "sokobanja manifestacije 2026",
+      "clusters": [
+        "guide"
+      ]
+    },
+    {
+      "keyword": "sokobanja naplata parkinga",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja organizovani izleti",
+      "clusters": [
+        "guide"
+      ]
+    },
+    {
+      "keyword": "sokobanja parking",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja parking cena",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja parking placanje",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja parking servis",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja parking zone",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja privatni smestaj povoljno",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "sokobanja privatni smestaj sa cenom",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "sokobanja restorani kafane",
+      "clusters": [
+        "food"
+      ]
+    },
+    {
+      "keyword": "sokobanja ribarska banja kilometraza",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja sa decom",
+      "clusters": [
+        "guide"
+      ]
+    },
+    {
+      "keyword": "sokobanja smestaj blizu akva parka",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "sokobanja smestaj sa bazenom",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "sokobanja smestaj sa decom",
+      "clusters": [
+        "guide"
+      ]
+    },
+    {
+      "keyword": "sokobanja sobe 500 dinara",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "sokobanja sobe sa kupatilom cene",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "sokobanja sobe vesna",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "sokobanja sobe za izdavanje",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "sokobanja soko terme",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja soko terme cene",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja spa",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja spa apartmani",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja spa centar",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja spa centar cenovnik",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja spa centar soko terme",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja spa centri",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja spa hotel",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja spa hoteli",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja spa i wellness",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja spa resort",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja terme",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja terme cena",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja terme hotel",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja vazdusna banja",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja vikendica sa bazenom",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "sokobanja vremenska prognoza",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja vremenska prognoza 10 dana",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja vremenska prognoza 30 dana",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja vremenska prognoza avgust",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja vremenska prognoza oktobar",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja vremenska prognoza septembar",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja vremenska prognoza za 15 dana",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja vremenska prognoza za 7 dana",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja vremenska prognoza za septembar",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja vrnjacka banja kilometraza",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja vrnjacka banja km",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja weather",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja weather 30 days",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja weather forecast",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "sokobanja wellness",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja wellness centar",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja wellness i spa",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokobanja znamenitosti",
+      "clusters": [
+        "guide"
+      ]
+    },
+    {
+      "keyword": "sokobanja zona 1 parking",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "sokograd",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "sokograd fortress",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "sokograd krst",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "sokograd ljubovija",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "sokograd manastir",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "sokograd nadmorska visina",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "sokograd sipovo",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "sokograd sokobanja",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "sokogradnja",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "sta raditi u sokobanji",
+      "clusters": [
+        "guide"
+      ]
+    },
+    {
+      "keyword": "sto raditi u zagrebu",
+      "clusters": [
+        "guide"
+      ]
+    },
+    {
+      "keyword": "sunce sokobanja spa",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "terme sokobanja radno vreme",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "terme sokobanja smestaj",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "things to do around odaiba",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "things to do in sokcho",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "things to do in sokobanja",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "veličković apartments sokobanja photos",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "vesna sobe sokobanja ordic",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "vikendica sokobanja",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "vikendica sokobanja prodaja",
+      "clusters": [
+        "stay"
+      ]
+    },
+    {
+      "keyword": "vodopad ripaljka слике",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vodopad ripaljka gde se nalazi",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vodopad ripaljka jelasnica",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vodopad ripaljka kako stici",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vodopad ripaljka mapa",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vodopad ripaljka nadmorska visina",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vodopad ripaljka ozren",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vremenska prognoza sokobanja 25 dana",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "vrmdza",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vrmdza bazen",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vrmdza fest",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vrmdza jezero",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vrmdza kafana",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vrmdza restorani",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vrmdza smestaj",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vrmdza soko banja",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vrmdza sokobanja km",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vrmdza sta videti",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "vrmdzansko jezero",
+      "clusters": [
+        "nature"
+      ]
+    },
+    {
+      "keyword": "weather sokobanja 14 days",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "weather sokobanja serbia",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "weather2umbrella sokobanja",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "weather2umbrella sokobanja 7 dana",
+      "clusters": [
+        "english"
+      ]
+    },
+    {
+      "keyword": "wellness sunce sokobanja",
+      "clusters": [
+        "practical"
+      ]
+    },
+    {
+      "keyword": "what to do in sokcho",
+      "clusters": [
+        "english"
+      ]
+    }
+  ]
+}

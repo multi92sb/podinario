@@ -1,0 +1,1224 @@
+{
+  "generatedAt": "2026-11-10T13:22:36.795Z",
+  "base": "https://podinario.rs",
+  "userAgent": "Mozilla/5.0 (compatible; PodinarioBaselineBot/1.0; +https://podinario.rs)",
+  "robots": {
+    "status": 200,
+    "content": "# START YOAST BLOCK\n# ---------------------------\nUser-agent: *\nDisallow:\n\nSitemap: https://podinario.rs/index.php/sitemap_index.xml\n# ---------------------------\n# END YOAST BLOCK"
+  },
+  "sitemaps": [
+    "https://podinario.rs/index.php/post-sitemap.xml",
+    "https://podinario.rs/index.php/page-sitemap.xml",
+    "https://podinario.rs/index.php/category-sitemap.xml",
+    "https://podinario.rs/index.php/author-sitemap.xml"
+  ],
+  "summary": {
+    "pages": 16,
+    "errors": 0,
+    "non200": 0,
+    "missingTitles": 0,
+    "shortTitles": 0,
+    "longTitles": 0,
+    "missingDescriptions": 15,
+    "shortDescriptions": 0,
+    "longDescriptions": 0,
+    "wrongH1Count": 7,
+    "withJsonLd": 16,
+    "withoutJsonLd": 0,
+    "withoutAltImages": 15,
+    "averageWords": 154,
+    "averageTtfbMs": 2078,
+    "averageBytes": 155059,
+    "uniqueImageUrls": 71
+  },
+  "redirects": [
+    {
+      "url": "http://podinario.rs/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://www.podinario.rs/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "https://www.podinario.rs/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "https://podinario.rs/index.php/privatan-smestaj/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "https://podinario.rs/wp-json/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "https://podinario.rs/this-page-should-not-exist-podinario-12345",
+      "status": 404,
+      "location": null
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://podinario.rs/index.php/2023/05/05/sokobanja-vremenska-prognoza/",
+      "sitemapType": "post",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/index.php/2023/05/05/sokobanja-vremenska-prognoza/",
+      "redirected": false,
+      "bytes": 133366,
+      "timings": {
+        "ttfbMs": 36,
+        "totalMs": 44
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "Sokobanja Vremenska Prognoza - Podinario Sokobanja",
+        "titleLength": 50,
+        "description": "",
+        "descriptionLength": 0,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/index.php/2023/05/05/sokobanja-vremenska-prognoza/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1.0, viewport-fit=cover",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [],
+        "h1Count": 0,
+        "h2Count": 1,
+        "wordCount": 82,
+        "images": {
+          "count": 1,
+          "withoutAlt": 0,
+          "urls": [
+            "https://podinario.rs/images/rtanj-1-1024x683.jpg"
+          ]
+        },
+        "links": {
+          "internal": 5,
+          "external": 1
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "Sokobanja Vremenska Prognoza - Podinario Sokobanja",
+          "description": "Sokobanja Vremenska Prognoza Za one koji nikada do sada nisu bili u Sokobanji, samo da napomenemo da će biti prijatno iznenađeni klimom. Naime, Sokobanja je okružena planinskim vencima, pa se dešava da i tokom najtoplijih letnjih dana temperature noću drastično padnu, pa možete očekivati miran i bezbrižan san. Uz to, uvek ponesite i nešto topliju &hellip; Sokobanja Vremenska Prognoza Read More &raquo;",
+          "image": "https://podinario.rs/images/rtanj-1.jpg",
+          "type": "article"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "Article",
+          "CommentAction",
+          "WebPage",
+          "ReadAction",
+          "ImageObject",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization",
+          "Person"
+        ],
+        "pageType": "post"
+      }
+    },
+    {
+      "url": "https://podinario.rs/index.php/2023/05/17/akva-park-podina-sokobanja/",
+      "sitemapType": "post",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/index.php/2023/05/17/akva-park-podina-sokobanja/",
+      "redirected": false,
+      "bytes": 133939,
+      "timings": {
+        "ttfbMs": 55,
+        "totalMs": 73
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "Akva Park Sokobanja - Podinario Sokobanja",
+        "titleLength": 41,
+        "description": "",
+        "descriptionLength": 0,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/index.php/2023/05/17/akva-park-podina-sokobanja/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1.0, viewport-fit=cover",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [],
+        "h1Count": 0,
+        "h2Count": 1,
+        "wordCount": 182,
+        "images": {
+          "count": 1,
+          "withoutAlt": 1,
+          "urls": [
+            "https://podinario.rs/images/akva-park-sokobanja.jpg"
+          ]
+        },
+        "links": {
+          "internal": 5,
+          "external": 0
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "Akva Park Sokobanja - Podinario Sokobanja",
+          "description": "Akva park &#8220;Podina&#8221; Sokobanja Samo 1,5 km od centra Sokobanje, sportsko-rekreativni kompleks Podina ponosno predstavlja svoj Akva park. Ovaj impresivni vodeni centar za zabavu prostire se na površini od 16 000 m² i u mogućnosti je da ugosti oko 2000 posetilaca. Unutar kompleksa, pronaći ćete poluolimpijski bazen opremljen za različite vodene sportove, bazen za odrasle &hellip; Akva Park Sokobanja Read More &raquo;",
+          "image": "https://podinario.rs/images/akva-park-sokobanja.jpg",
+          "type": "article"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "Article",
+          "CommentAction",
+          "WebPage",
+          "ReadAction",
+          "ImageObject",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization",
+          "Person"
+        ],
+        "pageType": "post"
+      }
+    },
+    {
+      "url": "https://podinario.rs/index.php/2023/05/09/vauceri-sokobanja-srbija/",
+      "sitemapType": "post",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/index.php/2023/05/09/vauceri-sokobanja-srbija/",
+      "redirected": false,
+      "bytes": 132698,
+      "timings": {
+        "ttfbMs": 55,
+        "totalMs": 68
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "Sokobanja-virtuelna tura 360 - Podinario Sokobanja",
+        "titleLength": 50,
+        "description": "",
+        "descriptionLength": 0,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/index.php/2023/05/09/vauceri-sokobanja-srbija/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1.0, viewport-fit=cover",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [],
+        "h1Count": 0,
+        "h2Count": 1,
+        "wordCount": 37,
+        "images": {
+          "count": 1,
+          "withoutAlt": 1,
+          "urls": [
+            "https://podinario.rs/images/Screenshot-2025-05-15-104925-1024x460.png"
+          ]
+        },
+        "links": {
+          "internal": 6,
+          "external": 1
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "Sokobanja-virtuelna tura 360 - Podinario Sokobanja",
+          "description": "Sokobanja-virtuelna tura 360 Inovativna 360° virtuelna tura Sokobanje koja korisnicima omogućava istraživanje prirodnih lepota, kulturno-istorijskih znamenitosti i wellness sadržaja uz pomoć AI čet-bota koji personalizuje turističko iskustvo. 360.sokobanja.rs",
+          "image": "https://podinario.rs/images/Screenshot-2025-05-15-104925-1024x460.png",
+          "type": "article"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "Article",
+          "CommentAction",
+          "WebPage",
+          "ReadAction",
+          "ImageObject",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization",
+          "Person"
+        ],
+        "pageType": "post"
+      }
+    },
+    {
+      "url": "https://podinario.rs/",
+      "sitemapType": "page",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/",
+      "redirected": false,
+      "bytes": 256030,
+      "timings": {
+        "ttfbMs": 75,
+        "totalMs": 93
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "Home - Podinario Sokobanja",
+        "titleLength": 26,
+        "description": "Apartmani Podinario se nalaze u mirnijem delu Sokobanje, blizu akua parka Podina na 5-10 min do glavne gradske promenade.",
+        "descriptionLength": 121,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [],
+        "h1Count": 0,
+        "h2Count": 6,
+        "wordCount": 913,
+        "images": {
+          "count": 13,
+          "withoutAlt": 6,
+          "urls": [
+            "https://podinario.rs/images/cropped-0-02-05-16aa6f12e4fd8641fc6d8fec5e4d253259fcf60f08fb9a4b046f8f9f750b4702_687facd356ad5f6b-261x87.png",
+            "https://podinario.rs/images/IMG_20210722_193350.jpg",
+            "https://podinario.rs/images/Rtanj.jpg",
+            "https://podinario.rs/images/6kace.jpg",
+            "https://podinario.rs/images/akva-park-sokobanja-300x169.jpg",
+            "https://podinario.rs/images/Screenshot-2025-05-15-104925-300x135.png",
+            "https://podinario.rs/images/rtanj-1-300x200.jpg",
+            "https://podinario.rs/images/cropped-logo__podinario-1024x342.png",
+            "https://podinario.rs/wp-content/plugins/hd-quiz/assets/images/fb_share.png",
+            "https://podinario.rs/wp-content/plugins/hd-quiz/assets/images/x_share.png",
+            "https://podinario.rs/wp-content/plugins/hd-quiz/assets/images/bluesky_share.png",
+            "https://podinario.rs/wp-content/plugins/hd-quiz/assets/images/share_all.png"
+          ]
+        },
+        "links": {
+          "internal": 39,
+          "external": 12
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "Home - Podinario Sokobanja",
+          "description": "Apartmani Podinario se nalaze u mirnijem delu Sokobanje, blizu akua parka Podina na 5-10 min do glavne gradske promenade.",
+          "image": "https://podinario.rs/images/cropped-logo__podinario-1.png",
+          "type": "website"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "WebPage",
+          "ReadAction",
+          "ImageObject",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization"
+        ],
+        "pageType": "page"
+      }
+    },
+    {
+      "url": "https://podinario.rs/index.php/hotel-rooms/",
+      "sitemapType": "page",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/index.php/hotel-rooms/",
+      "redirected": false,
+      "bytes": 147811,
+      "timings": {
+        "ttfbMs": 7106,
+        "totalMs": 7125
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "Rooms Archive - Podinario Sokobanja",
+        "titleLength": 35,
+        "description": "",
+        "descriptionLength": 0,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/index.php/rooms/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [
+          "Rooms"
+        ],
+        "h1Count": 1,
+        "h2Count": 0,
+        "wordCount": 58,
+        "images": {
+          "count": 2,
+          "withoutAlt": 0,
+          "urls": [
+            "https://podinario.rs/images/cropped-0-02-05-16aa6f12e4fd8641fc6d8fec5e4d253259fcf60f08fb9a4b046f8f9f750b4702_687facd356ad5f6b-261x87.png"
+          ]
+        },
+        "links": {
+          "internal": 16,
+          "external": 9
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "Rooms Archive - Podinario Sokobanja",
+          "description": "",
+          "image": "",
+          "type": "website"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "CollectionPage",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization",
+          "ImageObject"
+        ],
+        "pageType": "page"
+      }
+    },
+    {
+      "url": "https://podinario.rs/index.php/hotel-cart/",
+      "sitemapType": "page",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/index.php/hotel-cart/",
+      "redirected": false,
+      "bytes": 149864,
+      "timings": {
+        "ttfbMs": 7054,
+        "totalMs": 7073
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "Hotel Cart - Podinario Sokobanja",
+        "titleLength": 32,
+        "description": "",
+        "descriptionLength": 0,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/index.php/hotel-cart/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [
+          "Hotel Cart"
+        ],
+        "h1Count": 1,
+        "h2Count": 0,
+        "wordCount": 61,
+        "images": {
+          "count": 2,
+          "withoutAlt": 0,
+          "urls": [
+            "https://podinario.rs/images/cropped-0-02-05-16aa6f12e4fd8641fc6d8fec5e4d253259fcf60f08fb9a4b046f8f9f750b4702_687facd356ad5f6b-261x87.png"
+          ]
+        },
+        "links": {
+          "internal": 17,
+          "external": 9
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "Hotel Cart - Podinario Sokobanja",
+          "description": "Your cart is empty Looks like you haven&#039;t added any rooms yet. Start exploring our rooms! Browse Rooms",
+          "image": "",
+          "type": "article"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "WebPage",
+          "ReadAction",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization",
+          "ImageObject"
+        ],
+        "pageType": "page"
+      }
+    },
+    {
+      "url": "https://podinario.rs/index.php/hotel-checkout/",
+      "sitemapType": "page",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/index.php/hotel-cart/?no-cache=6af1863d0f7be",
+      "redirected": true,
+      "bytes": 149864,
+      "timings": {
+        "ttfbMs": 68,
+        "totalMs": 81
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "Hotel Cart - Podinario Sokobanja",
+        "titleLength": 32,
+        "description": "",
+        "descriptionLength": 0,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/index.php/hotel-cart/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [
+          "Hotel Cart"
+        ],
+        "h1Count": 1,
+        "h2Count": 0,
+        "wordCount": 61,
+        "images": {
+          "count": 2,
+          "withoutAlt": 0,
+          "urls": [
+            "https://podinario.rs/images/cropped-0-02-05-16aa6f12e4fd8641fc6d8fec5e4d253259fcf60f08fb9a4b046f8f9f750b4702_687facd356ad5f6b-261x87.png"
+          ]
+        },
+        "links": {
+          "internal": 17,
+          "external": 9
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "Hotel Cart - Podinario Sokobanja",
+          "description": "Your cart is empty Looks like you haven&#039;t added any rooms yet. Start exploring our rooms! Browse Rooms",
+          "image": "",
+          "type": "article"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "WebPage",
+          "ReadAction",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization",
+          "ImageObject"
+        ],
+        "pageType": "page"
+      }
+    },
+    {
+      "url": "https://podinario.rs/index.php/hotel-search/",
+      "sitemapType": "page",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/index.php/hotel-search/",
+      "redirected": false,
+      "bytes": 153960,
+      "timings": {
+        "ttfbMs": 7037,
+        "totalMs": 7048
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "Hotel Booking Search - Podinario Sokobanja",
+        "titleLength": 42,
+        "description": "",
+        "descriptionLength": 0,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/index.php/hotel-search/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [
+          "Hotel Booking Search"
+        ],
+        "h1Count": 1,
+        "h2Count": 0,
+        "wordCount": 103,
+        "images": {
+          "count": 2,
+          "withoutAlt": 0,
+          "urls": [
+            "https://podinario.rs/images/cropped-0-02-05-16aa6f12e4fd8641fc6d8fec5e4d253259fcf60f08fb9a4b046f8f9f750b4702_687facd356ad5f6b-261x87.png"
+          ]
+        },
+        "links": {
+          "internal": 16,
+          "external": 9
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "Hotel Booking Search - Podinario Sokobanja",
+          "description": "Check Availability Check-in Date Check-out Date Adults Adults1234567891011121314151617181920 Children Children Number of rooms Number of rooms1234567891011121314151617181920 Check Availability",
+          "image": "",
+          "type": "article"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "WebPage",
+          "ReadAction",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization",
+          "ImageObject"
+        ],
+        "pageType": "page"
+      }
+    },
+    {
+      "url": "https://podinario.rs/index.php/hotel-account/",
+      "sitemapType": "page",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/index.php/hotel-account/",
+      "redirected": false,
+      "bytes": 149539,
+      "timings": {
+        "ttfbMs": 26,
+        "totalMs": 28
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "Hotel Account - Podinario Sokobanja",
+        "titleLength": 35,
+        "description": "",
+        "descriptionLength": 0,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/index.php/hotel-account/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [
+          "Hotel Account"
+        ],
+        "h1Count": 1,
+        "h2Count": 0,
+        "wordCount": 47,
+        "images": {
+          "count": 2,
+          "withoutAlt": 0,
+          "urls": [
+            "https://podinario.rs/images/cropped-0-02-05-16aa6f12e4fd8641fc6d8fec5e4d253259fcf60f08fb9a4b046f8f9f750b4702_687facd356ad5f6b-261x87.png"
+          ]
+        },
+        "links": {
+          "internal": 17,
+          "external": 9
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "Hotel Account - Podinario Sokobanja",
+          "description": "You must Login.",
+          "image": "",
+          "type": "article"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "WebPage",
+          "ReadAction",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization",
+          "ImageObject"
+        ],
+        "pageType": "page"
+      }
+    },
+    {
+      "url": "https://podinario.rs/index.php/hotel-term-condition/",
+      "sitemapType": "page",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/index.php/hotel-term-condition/",
+      "redirected": false,
+      "bytes": 149461,
+      "timings": {
+        "ttfbMs": 6936,
+        "totalMs": 6947
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "Terms and Conditions - Podinario Sokobanja",
+        "titleLength": 42,
+        "description": "",
+        "descriptionLength": 0,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/index.php/hotel-term-condition/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [
+          "Terms and Conditions"
+        ],
+        "h1Count": 1,
+        "h2Count": 0,
+        "wordCount": 47,
+        "images": {
+          "count": 2,
+          "withoutAlt": 0,
+          "urls": [
+            "https://podinario.rs/images/cropped-0-02-05-16aa6f12e4fd8641fc6d8fec5e4d253259fcf60f08fb9a4b046f8f9f750b4702_687facd356ad5f6b-261x87.png"
+          ]
+        },
+        "links": {
+          "internal": 16,
+          "external": 9
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "Terms and Conditions - Podinario Sokobanja",
+          "description": "Something notices",
+          "image": "",
+          "type": "article"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "WebPage",
+          "ReadAction",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization",
+          "ImageObject"
+        ],
+        "pageType": "page"
+      }
+    },
+    {
+      "url": "https://podinario.rs/index.php/hotel-thank-you/",
+      "sitemapType": "page",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/index.php/hotel-thank-you/",
+      "redirected": false,
+      "bytes": 149377,
+      "timings": {
+        "ttfbMs": 2319,
+        "totalMs": 2333
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "Hotel Thank You - Podinario Sokobanja",
+        "titleLength": 37,
+        "description": "",
+        "descriptionLength": 0,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/index.php/hotel-thank-you/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [
+          "Hotel Thank You"
+        ],
+        "h1Count": 1,
+        "h2Count": 0,
+        "wordCount": 47,
+        "images": {
+          "count": 2,
+          "withoutAlt": 0,
+          "urls": [
+            "https://podinario.rs/images/cropped-0-02-05-16aa6f12e4fd8641fc6d8fec5e4d253259fcf60f08fb9a4b046f8f9f750b4702_687facd356ad5f6b-261x87.png"
+          ]
+        },
+        "links": {
+          "internal": 16,
+          "external": 9
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "Hotel Thank You - Podinario Sokobanja",
+          "description": "",
+          "image": "",
+          "type": "article"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "WebPage",
+          "ReadAction",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization",
+          "ImageObject"
+        ],
+        "pageType": "page"
+      }
+    },
+    {
+      "url": "https://podinario.rs/index.php/kontakt/",
+      "sitemapType": "page",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/index.php/kontakt/",
+      "redirected": false,
+      "bytes": 173752,
+      "timings": {
+        "ttfbMs": 17,
+        "totalMs": 20
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "Kontakt - Podinario Sokobanja",
+        "titleLength": 29,
+        "description": "",
+        "descriptionLength": 0,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/index.php/kontakt/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [],
+        "h1Count": 0,
+        "h2Count": 2,
+        "wordCount": 72,
+        "images": {
+          "count": 2,
+          "withoutAlt": 0,
+          "urls": [
+            "https://podinario.rs/images/cropped-0-02-05-16aa6f12e4fd8641fc6d8fec5e4d253259fcf60f08fb9a4b046f8f9f750b4702_687facd356ad5f6b-261x87.png"
+          ]
+        },
+        "links": {
+          "internal": 16,
+          "external": 9
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "Kontakt - Podinario Sokobanja",
+          "description": "Kontaktirajte nas telefon + 381 64 2718637 Email milos92mijajlovic@gmail.com Adresa Gavrila Principa br 2 Send a message",
+          "image": "",
+          "type": "article"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "WebPage",
+          "ReadAction",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization",
+          "ImageObject"
+        ],
+        "pageType": "page"
+      }
+    },
+    {
+      "url": "https://podinario.rs/index.php/o-sokobanji/",
+      "sitemapType": "page",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/index.php/o-sokobanji/",
+      "redirected": false,
+      "bytes": 129284,
+      "timings": {
+        "ttfbMs": 16,
+        "totalMs": 18
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "O Sokobanji - Podinario Sokobanja",
+        "titleLength": 33,
+        "description": "",
+        "descriptionLength": 0,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/index.php/o-sokobanji/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1.0, viewport-fit=cover",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [],
+        "h1Count": 0,
+        "h2Count": 1,
+        "wordCount": 125,
+        "images": {
+          "count": 3,
+          "withoutAlt": 2,
+          "urls": [
+            "https://podinario.rs/images/akva-park-sokobanja-300x169.jpg",
+            "https://podinario.rs/images/Screenshot-2025-05-15-104925-300x135.png",
+            "https://podinario.rs/images/rtanj-1-300x200.jpg"
+          ]
+        },
+        "links": {
+          "internal": 15,
+          "external": 0
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "O Sokobanji - Podinario Sokobanja",
+          "description": "Sokobanja 2025. Novosti-Pocetna",
+          "image": "",
+          "type": "article"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "WebPage",
+          "ReadAction",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization",
+          "ImageObject"
+        ],
+        "pageType": "page"
+      }
+    },
+    {
+      "url": "https://podinario.rs/index.php/privatan-smestaj/",
+      "sitemapType": "page",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/index.php/privatan-smestaj/",
+      "redirected": false,
+      "bytes": 157697,
+      "timings": {
+        "ttfbMs": 14,
+        "totalMs": 16
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "Privatan Smeštaj - Podinario Sokobanja",
+        "titleLength": 38,
+        "description": "",
+        "descriptionLength": 0,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/index.php/privatan-smestaj/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1.0, viewport-fit=cover",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [],
+        "h1Count": 0,
+        "h2Count": 1,
+        "wordCount": 172,
+        "images": {
+          "count": 57,
+          "withoutAlt": 0,
+          "urls": [
+            "https://podinario.rs/images/viber_image_2022-06-07_19-37-39-670.jpg",
+            "https://podinario.rs/images/viber_image_2022-06-07_19-37-39-557.jpg",
+            "https://podinario.rs/images/viber_image_2022-06-07_19-37-39-708.jpg",
+            "https://podinario.rs/images/trambolina1.jpg",
+            "https://podinario.rs/images/apartman4__kuhinja.jpg",
+            "https://podinario.rs/images/apartman4__ugaona.jpg",
+            "https://podinario.rs/images/apartman4__spavaca.jpg",
+            "https://podinario.rs/images/apartman4__trpezarija.jpg",
+            "https://podinario.rs/images/apartman4__sank.jpg",
+            "https://podinario.rs/images/apartman4__dnevna.jpg",
+            "https://podinario.rs/images/wc__ap4.jpg",
+            "https://podinario.rs/images/apartman2__dnevna__sofa.jpg",
+            "https://podinario.rs/images/hol-ap-2-1.jpg",
+            "https://podinario.rs/images/dvoriste-1.jpg",
+            "https://podinario.rs/images/dvoriste.jpg",
+            "https://podinario.rs/images/viber_image_2024-05-14_19-06-19-712.jpg",
+            "https://podinario.rs/images/hodnik-ap-2-4.jpg",
+            "https://podinario.rs/images/spavaca-soba-ap2-5.jpg",
+            "https://podinario.rs/images/cajna-kuhinja-ap2-4.jpg",
+            "https://podinario.rs/images/ap2terasa.jpg",
+            "https://podinario.rs/images/viber_image_2026-04-10_13-05-26-111.jpg",
+            "https://podinario.rs/images/viber_image_2026-04-10_13-05-27-061.jpg",
+            "https://podinario.rs/images/viber_image_2026-04-10_13-05-27-179.jpg",
+            "https://podinario.rs/images/viber_image_2026-04-10_13-05-28-596.jpg",
+            "https://podinario.rs/images/viber_image_2026-04-10_13-05-29-022.jpg",
+            "https://podinario.rs/images/viber_image_2026-04-10_13-05-29-488.jpg",
+            "https://podinario.rs/images/ap1-dnevna-soba2.jpg",
+            "https://podinario.rs/images/apartman1__wc.webp",
+            "https://podinario.rs/images/apartman1__kuhinja.webp",
+            "https://podinario.rs/images/apartman1__trpezarija.webp",
+            "https://podinario.rs/images/ap-1-dnevna-soba-3.jpg",
+            "https://podinario.rs/images/ap1-spavaca-soba.jpg",
+            "https://podinario.rs/images/kuca.jpg",
+            "https://podinario.rs/images/dnevna-soba-ap1.jpg",
+            "https://podinario.rs/images/viber_image_2024-04-23_08-47-49-531-2.jpg",
+            "https://podinario.rs/images/IMG_20230329_100702-1-scaled.jpg",
+            "https://podinario.rs/images/IMG_20230329_101003-scaled.jpg",
+            "https://podinario.rs/images/IMG_20230329_100920-1-scaled.jpg",
+            "https://podinario.rs/images/IMG_20230329_101015-scaled.jpg",
+            "https://podinario.rs/images/IMG_20230329_095904-scaled.jpg",
+            "https://podinario.rs/images/IMG_20230329_100718-scaled.jpg",
+            "https://podinario.rs/images/IMG_20230329_100354-scaled.jpg",
+            "https://podinario.rs/images/IMG_20230329_100300-scaled.jpg",
+            "https://podinario.rs/images/IMG-20250420-WA0016.jpg",
+            "https://podinario.rs/images/IMG-20250420-WA0013.jpg",
+            "https://podinario.rs/images/IMG-20250420-WA0014.jpg",
+            "https://podinario.rs/images/IMG-20250420-WA0015.jpg",
+            "https://podinario.rs/images/IMG-20250420-WA0011.jpg",
+            "https://podinario.rs/images/IMG-20250420-WA0012.jpg",
+            "https://podinario.rs/images/IMG-20250420-WA0009.jpg",
+            "https://podinario.rs/images/IMG-20250420-WA0010.jpg",
+            "https://podinario.rs/images/IMG-20250420-WA0006.jpg",
+            "https://podinario.rs/images/IMG-20250420-WA0002.jpg",
+            "https://podinario.rs/images/IMG-20250420-WA0004.jpg",
+            "https://podinario.rs/images/IMG-20250420-WA0005.jpg"
+          ]
+        },
+        "links": {
+          "internal": 6,
+          "external": 0
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "Privatan Smeštaj - Podinario Sokobanja",
+          "description": "Privatan smestaj Podinario &#8211; Pocetna Apartman 4 Apartman 4 je novi apartman u nasem smestaju. Poseduje dnevnu sobu, spavacu sobu, veliku trpezariju, vc, terasu. Pogodan je za 4 + 1 osobu. Svi nasi kapaciteti imaju wi-fi, terasu, obezbedjen parking prostor. 50e/nocenju Apartman 2 Apartman 2 je 70m2.  Poseduje dnevnu sobu, 2 spavace sobe,  cajnu kuhinju, &hellip; Privatan Smeštaj Read More &raquo;",
+          "image": "https://podinario.rs/images/viber_image_2022-06-07_19-37-39-670.jpg",
+          "type": "article"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "WebPage",
+          "ReadAction",
+          "ImageObject",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization"
+        ],
+        "pageType": "page"
+      }
+    },
+    {
+      "url": "https://podinario.rs/index.php/category/sokobanjske-novosti/",
+      "sitemapType": "category",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/index.php/category/sokobanjske-novosti/",
+      "redirected": false,
+      "bytes": 156427,
+      "timings": {
+        "ttfbMs": 2423,
+        "totalMs": 2437
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "Sokobanjske novosti Archives - Podinario Sokobanja",
+        "titleLength": 50,
+        "description": "",
+        "descriptionLength": 0,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/index.php/category/sokobanjske-novosti/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [
+          "Sokobanjske novosti"
+        ],
+        "h1Count": 1,
+        "h2Count": 3,
+        "wordCount": 232,
+        "images": {
+          "count": 5,
+          "withoutAlt": 2,
+          "urls": [
+            "https://podinario.rs/images/cropped-0-02-05-16aa6f12e4fd8641fc6d8fec5e4d253259fcf60f08fb9a4b046f8f9f750b4702_687facd356ad5f6b-261x87.png",
+            "https://podinario.rs/images/akva-park-sokobanja.jpg",
+            "https://podinario.rs/images/Screenshot-2025-05-15-104925-1024x460.png",
+            "https://podinario.rs/images/rtanj-1-1024x683.jpg"
+          ]
+        },
+        "links": {
+          "internal": 33,
+          "external": 9
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "Sokobanjske novosti Archives - Podinario Sokobanja",
+          "description": "",
+          "image": "",
+          "type": "article"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "CollectionPage",
+          "ImageObject",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization"
+        ],
+        "pageType": "category"
+      }
+    },
+    {
+      "url": "https://podinario.rs/index.php/author/admin_gko8rn7i/",
+      "sitemapType": "author",
+      "status": 200,
+      "finalUrl": "https://podinario.rs/index.php/author/admin_gko8rn7i/",
+      "redirected": false,
+      "bytes": 157870,
+      "timings": {
+        "ttfbMs": 18,
+        "totalMs": 20
+      },
+      "headers": {
+        "server": "LiteSpeed",
+        "poweredBy": "",
+        "cacheControl": "no-store, no-cache, must-revalidate",
+        "contentType": "text/html; charset=UTF-8"
+      },
+      "seo": {
+        "title": "admin, Author at Podinario Sokobanja",
+        "titleLength": 36,
+        "description": "",
+        "descriptionLength": 0,
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "canonical": "https://podinario.rs/index.php/author/admin_gko8rn7i/",
+        "lang": "en-US",
+        "viewport": "width=device-width, initial-scale=1",
+        "generator": "WordPress 7.1.4",
+        "isWordPress": true,
+        "h1": [
+          "admin"
+        ],
+        "h1Count": 1,
+        "h2Count": 3,
+        "wordCount": 230,
+        "images": {
+          "count": 6,
+          "withoutAlt": 3,
+          "urls": [
+            "https://podinario.rs/images/cropped-0-02-05-16aa6f12e4fd8641fc6d8fec5e4d253259fcf60f08fb9a4b046f8f9f750b4702_687facd356ad5f6b-261x87.png",
+            "https://secure.gravatar.com/avatar/b247c15cefcdae1d741a32a2f6b3c0644e2189e84937ed5972c7f0ce3906d89d?s=120&#038;d=mm&#038;r=g",
+            "https://podinario.rs/images/akva-park-sokobanja.jpg",
+            "https://podinario.rs/images/Screenshot-2025-05-15-104925-1024x460.png",
+            "https://podinario.rs/images/rtanj-1-1024x683.jpg"
+          ]
+        },
+        "links": {
+          "internal": 33,
+          "external": 9
+        },
+        "hreflang": [],
+        "openGraph": {
+          "title": "admin, Author at Podinario Sokobanja",
+          "description": "",
+          "image": "https://secure.gravatar.com/avatar/c34b2908871e0561194bc816a8513730?s=500&d=mm&r=g",
+          "type": "profile"
+        },
+        "twitterCard": "summary_large_image",
+        "jsonLdTypes": [
+          "ProfilePage",
+          "ReadAction",
+          "ImageObject",
+          "BreadcrumbList",
+          "ListItem",
+          "WebSite",
+          "SearchAction",
+          "EntryPoint",
+          "PropertyValueSpecification",
+          "Organization",
+          "Person"
+        ],
+        "pageType": "author"
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-11-10T13:26:34.297Z",
+  "domain": "podinario.rs",
+  "provider": "cPanel shared hosting (hosting022)",
+  "nameservers": [
+    "ns6.hosting022.com.",
+    "ns5.hosting022.com."
+  ],
+  "records": {
+    "NS": [
+      {
+        "name": "podinario.rs",
+        "type": 2,
+        "ttl": 86400,
+        "data": "ns6.hosting022.com."
+      },
+      {
+        "name": "podinario.rs",
+        "type": 2,
+        "ttl": 86400,
+        "data": "ns5.hosting022.com."
+      }
+    ],
+    "A": [
+      {
+        "name": "podinario.rs",
+        "type": 1,
+        "ttl": 14400,
+        "data": "82.214.95.141"
+      }
+    ],
+    "AAAA": [],
+    "MX": [
+      {
+        "name": "podinario.rs",
+        "type": 15,
+        "ttl": 14400,
+        "data": "0 podinario.rs."
+      }
+    ],
+    "TXT": [
+      {
+        "name": "podinario.rs",
+        "type": 16,
+        "ttl": 14400,
+        "data": "\"v=spf1 +a +mx +ip4:82.214.95.141 include:relay.mailbaby.net ~all\""
+      }
+    ],
+    "CAA": [],
+    "WWW": [
+      {
+        "name": "www.podinario.rs",
+        "type": 5,
+        "ttl": 14400,
+        "data": "podinario.rs."
+      }
+    ],
+    "DMARC": [],
+    "WWW_A": [
+      {
+        "name": "www.podinario.rs",
+        "type": 5,
+        "ttl": 14400,
+        "data": "podinario.rs."
+      },
+      {
+        "name": "podinario.rs",
+        "type": 1,
+        "ttl": 14400,
+        "data": "82.214.95.141"
+      }
+    ]
+  },
+  "notes": [
+    "Apex A record points to shared hosting; CloudFront needs an apex ALIAS or CNAME flattening.",
+    "Mail is hosted on the same server (MX -> apex A); moving DNS must preserve MX/TXT records.",
+    "www is a CNAME to the apex, so it currently duplicates the site instead of redirecting."
+  ]
+}

@@ -1,0 +1,1575 @@
+{
+  "generatedAt": "2026-11-10T13:23:32.281Z",
+  "summary": {
+    "count": 70,
+    "totalBytes": 15213009,
+    "totalMegabytes": 14.5,
+    "measuredDimensions": 69,
+    "lowResolution": 14,
+    "areas": {
+      "attraction-rtanj": {
+        "count": 3,
+        "bytes": 240969
+      },
+      "attraction-aqua-park": {
+        "count": 2,
+        "bytes": 77327
+      },
+      "unclassified": {
+        "count": 42,
+        "bytes": 11742619
+      },
+      "attraction-beach": {
+        "count": 1,
+        "bytes": 156846
+      },
+      "brand": {
+        "count": 1,
+        "bytes": 57902
+      },
+      "exterior-playground": {
+        "count": 1,
+        "bytes": 237522
+      },
+      "apartment-4": {
+        "count": 4,
+        "bytes": 231185
+      },
+      "bathroom": {
+        "count": 1,
+        "bytes": 245920
+      },
+      "apartment-2": {
+        "count": 5,
+        "bytes": 924135
+      },
+      "exterior-yard": {
+        "count": 2,
+        "bytes": 485658
+      },
+      "kitchen": {
+        "count": 2,
+        "bytes": 166536
+      },
+      "apartment-1": {
+        "count": 5,
+        "bytes": 505126
+      },
+      "bedroom": {
+        "count": 1,
+        "bytes": 141264
+      }
+    }
+  },
+  "heavy": [
+    {
+      "url": "https://podinario.rs/images/Screenshot-2025-05-15-104925-1024x460.png",
+      "file": "Screenshot-2025-05-15-104925-1024x460.png",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/2023/05/09/vauceri-sokobanja-srbija/",
+        "/index.php/category/sokobanjske-novosti/",
+        "/index.php/author/admin_gko8rn7i/"
+      ],
+      "status": 206,
+      "contentType": "image/png",
+      "bytes": 986628,
+      "dimensions": {
+        "width": 1024,
+        "height": 460
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0016.jpg",
+      "file": "IMG-20250420-WA0016.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 644059,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0014.jpg",
+      "file": "IMG-20250420-WA0014.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 611282,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20230329_095904-scaled.jpg",
+      "file": "IMG_20230329_095904-scaled.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 541670,
+      "dimensions": {
+        "height": 1920,
+        "width": 2560
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0015.jpg",
+      "file": "IMG-20250420-WA0015.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 484052,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0010.jpg",
+      "file": "IMG-20250420-WA0010.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 466939,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20230329_100300-scaled.jpg",
+      "file": "IMG_20230329_100300-scaled.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 454018,
+      "dimensions": {
+        "height": 1920,
+        "width": 2560
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20230329_100718-scaled.jpg",
+      "file": "IMG_20230329_100718-scaled.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 429326,
+      "dimensions": {
+        "height": 1920,
+        "width": 2560
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0002.jpg",
+      "file": "IMG-20250420-WA0002.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 423709,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0013.jpg",
+      "file": "IMG-20250420-WA0013.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 391316,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20230329_100702-1-scaled.jpg",
+      "file": "IMG_20230329_100702-1-scaled.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 383667,
+      "dimensions": {
+        "height": 1920,
+        "width": 2560
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0009.jpg",
+      "file": "IMG-20250420-WA0009.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 350444,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20230329_100354-scaled.jpg",
+      "file": "IMG_20230329_100354-scaled.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 344121,
+      "dimensions": {
+        "height": 1920,
+        "width": 2560
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0005.jpg",
+      "file": "IMG-20250420-WA0005.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 339852,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20230329_101015-scaled.jpg",
+      "file": "IMG_20230329_101015-scaled.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 316444,
+      "dimensions": {
+        "height": 1920,
+        "width": 2560
+      }
+    }
+  ],
+  "lowResolution": [
+    {
+      "url": "https://podinario.rs/images/akva-park-sokobanja.jpg",
+      "file": "akva-park-sokobanja.jpg",
+      "area": "attraction-aqua-park",
+      "usedOn": [
+        "/index.php/2023/05/17/akva-park-podina-sokobanja/",
+        "/index.php/category/sokobanjske-novosti/",
+        "/index.php/author/admin_gko8rn7i/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 62774,
+      "dimensions": {
+        "height": 450,
+        "width": 800
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20210722_193350.jpg",
+      "file": "IMG_20210722_193350.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 108702,
+      "dimensions": {
+        "height": 600,
+        "width": 800
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/Rtanj.jpg",
+      "file": "Rtanj.jpg",
+      "area": "attraction-rtanj",
+      "usedOn": [
+        "/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 71022,
+      "dimensions": {
+        "height": 542,
+        "width": 720
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/6kace.jpg",
+      "file": "6kace.jpg",
+      "area": "attraction-beach",
+      "usedOn": [
+        "/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 156846,
+      "dimensions": {
+        "height": 540,
+        "width": 720
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/akva-park-sokobanja-300x169.jpg",
+      "file": "akva-park-sokobanja-300x169.jpg",
+      "area": "attraction-aqua-park",
+      "usedOn": [
+        "/",
+        "/index.php/o-sokobanji/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 14553,
+      "dimensions": {
+        "height": 169,
+        "width": 300
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/Screenshot-2025-05-15-104925-300x135.png",
+      "file": "Screenshot-2025-05-15-104925-300x135.png",
+      "area": "unclassified",
+      "usedOn": [
+        "/",
+        "/index.php/o-sokobanji/"
+      ],
+      "status": 206,
+      "contentType": "image/png",
+      "bytes": 93637,
+      "dimensions": {
+        "width": 300,
+        "height": 135
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/rtanj-1-300x200.jpg",
+      "file": "rtanj-1-300x200.jpg",
+      "area": "attraction-rtanj",
+      "usedOn": [
+        "/",
+        "/index.php/o-sokobanji/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 18009,
+      "dimensions": {
+        "height": 200,
+        "width": 300
+      }
+    },
+    {
+      "url": "https://podinario.rs/wp-content/plugins/hd-quiz/assets/images/fb_share.png",
+      "file": "fb_share.png",
+      "area": "unclassified",
+      "usedOn": [
+        "/"
+      ],
+      "status": 206,
+      "contentType": "image/png",
+      "bytes": 523,
+      "dimensions": {
+        "width": 50,
+        "height": 50
+      }
+    },
+    {
+      "url": "https://podinario.rs/wp-content/plugins/hd-quiz/assets/images/x_share.png",
+      "file": "x_share.png",
+      "area": "unclassified",
+      "usedOn": [
+        "/"
+      ],
+      "status": 206,
+      "contentType": "image/png",
+      "bytes": 1611,
+      "dimensions": {
+        "width": 50,
+        "height": 50
+      }
+    },
+    {
+      "url": "https://podinario.rs/wp-content/plugins/hd-quiz/assets/images/bluesky_share.png",
+      "file": "bluesky_share.png",
+      "area": "unclassified",
+      "usedOn": [
+        "/"
+      ],
+      "status": 206,
+      "contentType": "image/png",
+      "bytes": 1264,
+      "dimensions": {
+        "width": 50,
+        "height": 50
+      }
+    },
+    {
+      "url": "https://podinario.rs/wp-content/plugins/hd-quiz/assets/images/share_all.png",
+      "file": "share_all.png",
+      "area": "unclassified",
+      "usedOn": [
+        "/"
+      ],
+      "status": 206,
+      "contentType": "image/png",
+      "bytes": 1193,
+      "dimensions": {
+        "width": 50,
+        "height": 50
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/apartman1__wc.webp",
+      "file": "apartman1__wc.webp",
+      "area": "apartment-1",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/webp",
+      "bytes": 45192,
+      "dimensions": {
+        "width": 899,
+        "height": 599
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/apartman1__kuhinja.webp",
+      "file": "apartman1__kuhinja.webp",
+      "area": "kitchen",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/webp",
+      "bytes": 37756,
+      "dimensions": {
+        "width": 901,
+        "height": 600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/apartman1__trpezarija.webp",
+      "file": "apartman1__trpezarija.webp",
+      "area": "apartment-1",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/webp",
+      "bytes": 34442,
+      "dimensions": {
+        "width": 899,
+        "height": 600
+      }
+    }
+  ],
+  "images": [
+    {
+      "url": "https://podinario.rs/images/rtanj-1-1024x683.jpg",
+      "file": "rtanj-1-1024x683.jpg",
+      "area": "attraction-rtanj",
+      "usedOn": [
+        "/index.php/2023/05/05/sokobanja-vremenska-prognoza/",
+        "/index.php/category/sokobanjske-novosti/",
+        "/index.php/author/admin_gko8rn7i/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 151938,
+      "dimensions": {
+        "height": 683,
+        "width": 1024
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/akva-park-sokobanja.jpg",
+      "file": "akva-park-sokobanja.jpg",
+      "area": "attraction-aqua-park",
+      "usedOn": [
+        "/index.php/2023/05/17/akva-park-podina-sokobanja/",
+        "/index.php/category/sokobanjske-novosti/",
+        "/index.php/author/admin_gko8rn7i/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 62774,
+      "dimensions": {
+        "height": 450,
+        "width": 800
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/Screenshot-2025-05-15-104925-1024x460.png",
+      "file": "Screenshot-2025-05-15-104925-1024x460.png",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/2023/05/09/vauceri-sokobanja-srbija/",
+        "/index.php/category/sokobanjske-novosti/",
+        "/index.php/author/admin_gko8rn7i/"
+      ],
+      "status": 206,
+      "contentType": "image/png",
+      "bytes": 986628,
+      "dimensions": {
+        "width": 1024,
+        "height": 460
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/cropped-0-02-05-16aa6f12e4fd8641fc6d8fec5e4d253259fcf60f08fb9a4b046f8f9f750b4702_687facd356ad5f6b-261x87.png",
+      "file": "cropped-0-02-05-16aa6f12e4fd8641fc6d8fec5e4d253259fcf60f08fb9a4b046f8f9f750b4702_687facd356ad5f6b-261x87.png",
+      "area": "unclassified",
+      "usedOn": [
+        "/",
+        "/index.php/hotel-rooms/",
+        "/index.php/hotel-cart/",
+        "/index.php/hotel-checkout/",
+        "/index.php/hotel-search/",
+        "/index.php/hotel-account/",
+        "/index.php/hotel-term-condition/",
+        "/index.php/hotel-thank-you/",
+        "/index.php/kontakt/",
+        "/index.php/category/sokobanjske-novosti/",
+        "/index.php/author/admin_gko8rn7i/"
+      ],
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20210722_193350.jpg",
+      "file": "IMG_20210722_193350.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 108702,
+      "dimensions": {
+        "height": 600,
+        "width": 800
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/Rtanj.jpg",
+      "file": "Rtanj.jpg",
+      "area": "attraction-rtanj",
+      "usedOn": [
+        "/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 71022,
+      "dimensions": {
+        "height": 542,
+        "width": 720
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/6kace.jpg",
+      "file": "6kace.jpg",
+      "area": "attraction-beach",
+      "usedOn": [
+        "/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 156846,
+      "dimensions": {
+        "height": 540,
+        "width": 720
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/akva-park-sokobanja-300x169.jpg",
+      "file": "akva-park-sokobanja-300x169.jpg",
+      "area": "attraction-aqua-park",
+      "usedOn": [
+        "/",
+        "/index.php/o-sokobanji/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 14553,
+      "dimensions": {
+        "height": 169,
+        "width": 300
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/Screenshot-2025-05-15-104925-300x135.png",
+      "file": "Screenshot-2025-05-15-104925-300x135.png",
+      "area": "unclassified",
+      "usedOn": [
+        "/",
+        "/index.php/o-sokobanji/"
+      ],
+      "status": 206,
+      "contentType": "image/png",
+      "bytes": 93637,
+      "dimensions": {
+        "width": 300,
+        "height": 135
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/rtanj-1-300x200.jpg",
+      "file": "rtanj-1-300x200.jpg",
+      "area": "attraction-rtanj",
+      "usedOn": [
+        "/",
+        "/index.php/o-sokobanji/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 18009,
+      "dimensions": {
+        "height": 200,
+        "width": 300
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/cropped-logo__podinario-1024x342.png",
+      "file": "cropped-logo__podinario-1024x342.png",
+      "area": "brand",
+      "usedOn": [
+        "/"
+      ],
+      "status": 206,
+      "contentType": "image/png",
+      "bytes": 57902,
+      "dimensions": {
+        "width": 1024,
+        "height": 342
+      }
+    },
+    {
+      "url": "https://podinario.rs/wp-content/plugins/hd-quiz/assets/images/fb_share.png",
+      "file": "fb_share.png",
+      "area": "unclassified",
+      "usedOn": [
+        "/"
+      ],
+      "status": 206,
+      "contentType": "image/png",
+      "bytes": 523,
+      "dimensions": {
+        "width": 50,
+        "height": 50
+      }
+    },
+    {
+      "url": "https://podinario.rs/wp-content/plugins/hd-quiz/assets/images/x_share.png",
+      "file": "x_share.png",
+      "area": "unclassified",
+      "usedOn": [
+        "/"
+      ],
+      "status": 206,
+      "contentType": "image/png",
+      "bytes": 1611,
+      "dimensions": {
+        "width": 50,
+        "height": 50
+      }
+    },
+    {
+      "url": "https://podinario.rs/wp-content/plugins/hd-quiz/assets/images/bluesky_share.png",
+      "file": "bluesky_share.png",
+      "area": "unclassified",
+      "usedOn": [
+        "/"
+      ],
+      "status": 206,
+      "contentType": "image/png",
+      "bytes": 1264,
+      "dimensions": {
+        "width": 50,
+        "height": 50
+      }
+    },
+    {
+      "url": "https://podinario.rs/wp-content/plugins/hd-quiz/assets/images/share_all.png",
+      "file": "share_all.png",
+      "area": "unclassified",
+      "usedOn": [
+        "/"
+      ],
+      "status": 206,
+      "contentType": "image/png",
+      "bytes": 1193,
+      "dimensions": {
+        "width": 50,
+        "height": 50
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/viber_image_2022-06-07_19-37-39-670.jpg",
+      "file": "viber_image_2022-06-07_19-37-39-670.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 238838,
+      "dimensions": {
+        "height": 1200,
+        "width": 1600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/viber_image_2022-06-07_19-37-39-557.jpg",
+      "file": "viber_image_2022-06-07_19-37-39-557.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 173428,
+      "dimensions": {
+        "height": 1200,
+        "width": 1600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/viber_image_2022-06-07_19-37-39-708.jpg",
+      "file": "viber_image_2022-06-07_19-37-39-708.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 185653,
+      "dimensions": {
+        "height": 1200,
+        "width": 1600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/trambolina1.jpg",
+      "file": "trambolina1.jpg",
+      "area": "exterior-playground",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 237522,
+      "dimensions": {
+        "height": 1200,
+        "width": 1600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/apartman4__kuhinja.jpg",
+      "file": "apartman4__kuhinja.jpg",
+      "area": "apartment-4",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 59678,
+      "dimensions": {
+        "height": 768,
+        "width": 1024
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/apartman4__ugaona.jpg",
+      "file": "apartman4__ugaona.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 53797,
+      "dimensions": {
+        "height": 768,
+        "width": 1024
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/apartman4__spavaca.jpg",
+      "file": "apartman4__spavaca.jpg",
+      "area": "apartment-4",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 61146,
+      "dimensions": {
+        "height": 768,
+        "width": 1024
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/apartman4__trpezarija.jpg",
+      "file": "apartman4__trpezarija.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 63780,
+      "dimensions": {
+        "height": 768,
+        "width": 1024
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/apartman4__sank.jpg",
+      "file": "apartman4__sank.jpg",
+      "area": "apartment-4",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 46799,
+      "dimensions": {
+        "height": 768,
+        "width": 1024
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/apartman4__dnevna.jpg",
+      "file": "apartman4__dnevna.jpg",
+      "area": "apartment-4",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 63562,
+      "dimensions": {
+        "height": 768,
+        "width": 1024
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/wc__ap4.jpg",
+      "file": "wc__ap4.jpg",
+      "area": "bathroom",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 245920,
+      "dimensions": {
+        "height": 768,
+        "width": 1024
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/apartman2__dnevna__sofa.jpg",
+      "file": "apartman2__dnevna__sofa.jpg",
+      "area": "apartment-2",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 64294,
+      "dimensions": {
+        "height": 768,
+        "width": 1024
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/hol-ap-2-1.jpg",
+      "file": "hol-ap-2-1.jpg",
+      "area": "apartment-2",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 250824,
+      "dimensions": {
+        "height": 1200,
+        "width": 1600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/dvoriste-1.jpg",
+      "file": "dvoriste-1.jpg",
+      "area": "exterior-yard",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 240540,
+      "dimensions": {
+        "height": 1200,
+        "width": 1600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/dvoriste.jpg",
+      "file": "dvoriste.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 152624,
+      "dimensions": {
+        "height": 768,
+        "width": 1024
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/viber_image_2024-05-14_19-06-19-712.jpg",
+      "file": "viber_image_2024-05-14_19-06-19-712.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 175809,
+      "dimensions": {
+        "height": 1200,
+        "width": 1200
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/hodnik-ap-2-4.jpg",
+      "file": "hodnik-ap-2-4.jpg",
+      "area": "apartment-2",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 168186,
+      "dimensions": {
+        "height": 1200,
+        "width": 1200
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/spavaca-soba-ap2-5.jpg",
+      "file": "spavaca-soba-ap2-5.jpg",
+      "area": "apartment-2",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 232699,
+      "dimensions": {
+        "height": 1200,
+        "width": 1200
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/cajna-kuhinja-ap2-4.jpg",
+      "file": "cajna-kuhinja-ap2-4.jpg",
+      "area": "kitchen",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 128780,
+      "dimensions": {
+        "height": 1200,
+        "width": 1200
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/ap2terasa.jpg",
+      "file": "ap2terasa.jpg",
+      "area": "apartment-2",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 208132,
+      "dimensions": {
+        "height": 900,
+        "width": 1200
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/viber_image_2026-04-10_13-05-26-111.jpg",
+      "file": "viber_image_2026-04-10_13-05-26-111.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 209775,
+      "dimensions": {
+        "height": 1600,
+        "width": 1200
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/viber_image_2026-04-10_13-05-27-061.jpg",
+      "file": "viber_image_2026-04-10_13-05-27-061.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 207009,
+      "dimensions": {
+        "height": 1600,
+        "width": 1200
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/viber_image_2026-04-10_13-05-27-179.jpg",
+      "file": "viber_image_2026-04-10_13-05-27-179.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 220876,
+      "dimensions": {
+        "height": 1600,
+        "width": 1200
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/viber_image_2026-04-10_13-05-28-596.jpg",
+      "file": "viber_image_2026-04-10_13-05-28-596.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 220307,
+      "dimensions": {
+        "height": 1600,
+        "width": 1200
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/viber_image_2026-04-10_13-05-29-022.jpg",
+      "file": "viber_image_2026-04-10_13-05-29-022.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 236623,
+      "dimensions": {
+        "height": 1600,
+        "width": 1200
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/viber_image_2026-04-10_13-05-29-488.jpg",
+      "file": "viber_image_2026-04-10_13-05-29-488.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 233585,
+      "dimensions": {
+        "height": 1200,
+        "width": 1600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/ap1-dnevna-soba2.jpg",
+      "file": "ap1-dnevna-soba2.jpg",
+      "area": "apartment-1",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 148787,
+      "dimensions": {
+        "height": 1200,
+        "width": 1600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/apartman1__wc.webp",
+      "file": "apartman1__wc.webp",
+      "area": "apartment-1",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/webp",
+      "bytes": 45192,
+      "dimensions": {
+        "width": 899,
+        "height": 599
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/apartman1__kuhinja.webp",
+      "file": "apartman1__kuhinja.webp",
+      "area": "kitchen",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/webp",
+      "bytes": 37756,
+      "dimensions": {
+        "width": 901,
+        "height": 600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/apartman1__trpezarija.webp",
+      "file": "apartman1__trpezarija.webp",
+      "area": "apartment-1",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/webp",
+      "bytes": 34442,
+      "dimensions": {
+        "width": 899,
+        "height": 600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/ap-1-dnevna-soba-3.jpg",
+      "file": "ap-1-dnevna-soba-3.jpg",
+      "area": "bedroom",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 141264,
+      "dimensions": {
+        "height": 1200,
+        "width": 1600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/ap1-spavaca-soba.jpg",
+      "file": "ap1-spavaca-soba.jpg",
+      "area": "apartment-1",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 119135,
+      "dimensions": {
+        "height": 1200,
+        "width": 1600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/kuca.jpg",
+      "file": "kuca.jpg",
+      "area": "exterior-yard",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 245118,
+      "dimensions": {
+        "height": 1200,
+        "width": 1600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/dnevna-soba-ap1.jpg",
+      "file": "dnevna-soba-ap1.jpg",
+      "area": "apartment-1",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 157570,
+      "dimensions": {
+        "height": 1200,
+        "width": 1600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/viber_image_2024-04-23_08-47-49-531-2.jpg",
+      "file": "viber_image_2024-04-23_08-47-49-531-2.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 237569,
+      "dimensions": {
+        "height": 1200,
+        "width": 1600
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20230329_100702-1-scaled.jpg",
+      "file": "IMG_20230329_100702-1-scaled.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 383667,
+      "dimensions": {
+        "height": 1920,
+        "width": 2560
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20230329_101003-scaled.jpg",
+      "file": "IMG_20230329_101003-scaled.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 283895,
+      "dimensions": {
+        "height": 1920,
+        "width": 2560
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20230329_100920-1-scaled.jpg",
+      "file": "IMG_20230329_100920-1-scaled.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 276050,
+      "dimensions": {
+        "height": 1920,
+        "width": 2560
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20230329_101015-scaled.jpg",
+      "file": "IMG_20230329_101015-scaled.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 316444,
+      "dimensions": {
+        "height": 1920,
+        "width": 2560
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20230329_095904-scaled.jpg",
+      "file": "IMG_20230329_095904-scaled.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 541670,
+      "dimensions": {
+        "height": 1920,
+        "width": 2560
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20230329_100718-scaled.jpg",
+      "file": "IMG_20230329_100718-scaled.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 429326,
+      "dimensions": {
+        "height": 1920,
+        "width": 2560
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20230329_100354-scaled.jpg",
+      "file": "IMG_20230329_100354-scaled.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 344121,
+      "dimensions": {
+        "height": 1920,
+        "width": 2560
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG_20230329_100300-scaled.jpg",
+      "file": "IMG_20230329_100300-scaled.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 454018,
+      "dimensions": {
+        "height": 1920,
+        "width": 2560
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0016.jpg",
+      "file": "IMG-20250420-WA0016.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 644059,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0013.jpg",
+      "file": "IMG-20250420-WA0013.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 391316,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0014.jpg",
+      "file": "IMG-20250420-WA0014.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 611282,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0015.jpg",
+      "file": "IMG-20250420-WA0015.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 484052,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0011.jpg",
+      "file": "IMG-20250420-WA0011.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 297571,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0012.jpg",
+      "file": "IMG-20250420-WA0012.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 295859,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0009.jpg",
+      "file": "IMG-20250420-WA0009.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 350444,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0010.jpg",
+      "file": "IMG-20250420-WA0010.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 466939,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0006.jpg",
+      "file": "IMG-20250420-WA0006.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 315560,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0002.jpg",
+      "file": "IMG-20250420-WA0002.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 423709,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0004.jpg",
+      "file": "IMG-20250420-WA0004.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 289554,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    },
+    {
+      "url": "https://podinario.rs/images/IMG-20250420-WA0005.jpg",
+      "file": "IMG-20250420-WA0005.jpg",
+      "area": "unclassified",
+      "usedOn": [
+        "/index.php/privatan-smestaj/"
+      ],
+      "status": 206,
+      "contentType": "image/jpeg",
+      "bytes": 339852,
+      "dimensions": {
+        "height": 2048,
+        "width": 1536
+      }
+    }
+  ]
+}
