@@ -20,6 +20,7 @@ site until the M5 cutover.
 | Origin access control | `EZ24CTZ6Z20TJ` |
 | Function | `podinario-rewrite-uri` (viewer-request) |
 | GitHub deploy role | `arn:aws:iam::277707135514:role/podinario-github-deploy` |
+| GitHub OIDC subject | `repo:multi92sb@127191328/podinario@1452691926:ref:refs/heads/main` |
 | Cache policy | `Managed-CachingOptimized` |
 | Response headers | `Managed-SecurityHeadersPolicy` |
 | AWS account | `277707135514` |
