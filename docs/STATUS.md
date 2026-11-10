@@ -26,8 +26,8 @@
 |---|---|---|
 | POD-10 Repo scaffold (Astro + TS + Tailwind) | **Done** | `package.json`, `astro.config.mjs`, `src/` |
 | POD-11 Design system and layouts | **Done** | Tokens, header, footer, buttons, cards, responsive checks at 390/714/1440 px |
-| POD-12 AWS foundation (S3, CloudFront, ACM, DNS) | **Blocked** | Runbook ready: [aws-foundation](../deploy/aws-foundation.md); needs registrar/AWS access |
-| POD-13 CI/CD | **Partial** | CI workflow done; deploy workflow waits for AWS OIDC |
+| POD-12 AWS foundation (S3, CloudFront, ACM, DNS) | **Partial** | Staging is live on CloudFront (`d1haypedkb7pws.cloudfront.net`); production domain/DNS and ACM still pending — see [staging](deploy/staging.md) |
+| POD-13 CI/CD | **Partial** | CI workflow done; production deploy workflow waits for DNS/ACM |
 | POD-14 Analytics, consent, GSC | **Blocked** | Site Kit/GTM exist on the old site; access needed |
 | POD-15 Base SEO | **Done** | Titles, descriptions, canonicals, OG/Twitter, JSON-LD, sitemap, robots, 404 |
 | POD-20 Home | **Done (early)** | Real copy, five units, trust stats, contact |
