@@ -17,7 +17,7 @@ in parallel.
 |---|---|---|---|---|
 | POD-01 | Capture SEO baseline: GSC exports (queries, pages, coverage), current rankings for target keywords, indexed pages, backlinks, traffic, and a full crawl of `podinario.rs` | — | 0.5 | Baseline folder committed; top 50 URLs and queries listed |
 | POD-02 | Keyword and page map for SR + EN (home, units, guide, routes, POIs, attractions) | POD-01 | 0.5 | Table of page → primary/secondary query approved |
-| POD-03 | Unit inventory: names, capacity, beds, amenities, floor, prices by season, min stay, fees, check-in/out, policies | — | 0.5 | Signed-off data sheet; no placeholders left |
+| POD-03 | Unit inventory: names, capacity, beds, amenities, floor, prices by season, min stay, fees, check-in/out, policies | — | 0.5 | Signed-off data sheet; no placeholders left (five units extracted; seasonality/fees pending owner) |
 | POD-04 | Photo audit: collect originals, dedupe, pick hero/covers, note missing shots, confirm publishing rights | — | 0.5 | Photo folder with per-unit sets and alt-text draft |
 | POD-05 | Legal/ops inputs: categorization, eVisitor, tourist tax, cancellation policy, privacy requirements | — | 0.5 | Written summary from owner/accountant; policy text approved |
 | POD-06 | DNS/CDN decision: Route53 vs Cloudflare vs cPanel flattening; staging hostname; ACM plan | — | 0.5 | Decision recorded; staging hostname chosen |

@@ -13,6 +13,8 @@ shape the rebuild. Everything is reproducible with the scripts in `tools/`.
 4. [Technical decisions](04-technical-decisions.md) — domain, DNS, stack, security.
 5. [Open questions](05-open-questions.md) — what the owner must answer.
 6. [Unit data template](06-unit-data-template.md) — pricing and unit facts to fill.
+7. [Unit catalog](07-unit-catalog.md) — five units, published prices, capacities and
+   photo mapping.
 
 Raw data:
 
@@ -23,7 +25,10 @@ Raw data:
 | `data/images.json` | 70 images with bytes, dimensions and area |
 | `data/keywords.json` | 227 autocomplete suggestions from 42 seeds |
 | `data/dns.json` | Nameservers, A/MX/TXT/CAA/DMARC for `podinario.rs` |
-| `data/unit-data-template.csv` | Empty sheet for unit/pricing facts |
+| `data/units.csv` | Five published units with prices, capacity and photo counts |
+| `data/source-privatan-smestaj.html` | Saved copy of the apartments page used for price/photo extraction |
+| `data/apartments-order.txt` | Document order of headings and images, used to map galleries to units |
+| `data/unit-data-template.csv` | Empty sheet for the facts the site does not publish |
 
 ## M0 task status
 
@@ -31,8 +36,8 @@ Raw data:
 |---|---|---|
 | POD-01 SEO baseline | **Partial** | On-site crawl, Lighthouse, DNS done; Search Console/GA/backlink baseline blocked on access |
 | POD-02 Keyword map | **Done** | Autocomplete baseline; volumes to validate with GSC/keyword tool |
-| POD-03 Unit inventory | **Blocked** | Template ready; needs owner facts |
-| POD-04 Photo audit | **Done** | Inventory and gaps documented; 42 files still need owner labeling |
+| POD-03 Unit inventory | **Partial** | Five units, prices, capacities and photo mapping extracted from the site; seasonality, fees and bed configuration still need owner input |
+| POD-04 Photo audit | **Done** | Inventory and mapping documented; owner should confirm shared photos and shooting plan |
 | POD-05 Legal/ops inputs | **Blocked** | eVisitor, categorization, tax, cancellation policy |
 | POD-06 DNS/CDN decision | **Done** | Recommendation: Route53 (or Cloudflare); execution needs registrar access |
 | POD-07 Brand/design direction | **Partial** | Direction proposed in plan; logo/photo decisions pending |
@@ -40,11 +45,12 @@ Raw data:
 ## Five findings that matter most
 
 1. **The site is tiny:** 16 URLs, 4 real pages, 3 posts, 7 leftover hotel-plugin
-   pages. Only the homepage has a meta description.
+   pages — yet it rents **five units** (AP1, AP2, AP4, AP5, Studio) with no
+   unit-level page. Only the homepage has a meta description.
 2. **It is slow on mobile:** Lighthouse performance 55, LCP 9.3 s, 3 MB page — the
    Elementor front end is the bottleneck.
 3. **Media is heavy and misnamed:** 70 images, 14.5 MB, 32 camera/phone
-   filenames, 14 below 1000 px, 57 images on one page.
+   filenames, 14 below 1000 px, 57 image slots on one page.
 4. **Domain and reputation are assets:** Booking 9.3, host 9.9, 20+ years. Keep the
    domain and redirect every old URL.
 5. **Measurement is already half-installed:** Site Kit and GTM are present; getting
@@ -69,6 +75,6 @@ npx lighthouse https://podinario.rs/ --only-categories='performance,accessibilit
 
 ## Next step
 
-M1 starts when the owner confirms domain/DNS, five unit/pricing facts and photo
-ownership. Until then, the next useful work is writing the first content pages
-against the keyword map and preparing the Astro skeleton.
+M1 can start now for structure, design and content. The booking engine still needs
+owner confirmation of seasonality, price basis and photo ownership. Next useful work:
+write the first content pages against the keyword map and prepare the Astro skeleton.

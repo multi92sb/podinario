@@ -135,23 +135,25 @@ unoptimized images.
 
 ## 4. Media baseline
 
-| Area | Count (approx.) | Weight | Notes |
+| Area | Count | Weight | Notes |
 |---|---:|---:|---|
-| Apartment 4 | 7 | 0.6 MB | Kitchen, corner sofa, bedroom, dining, bar, living room, WC |
-| Apartment 2 | ~17 | 2.5 MB | 9 named photos + 6 newer phone photos + shared yard |
-| Apartment 1 | ~30 | 6.5 MB | Largest set; 2023 camera photos + 12 phone photos from 2025 |
-| Shared exterior | ~5 | 0.7 MB | Yard, house, trampoline, 3 older Viber photos |
+| Apartment 4 | 11 | 1.4 MB | 10 interiors + shared trampoline; 1024×768 |
+| Apartment 2 | 15 | 2.8 MB | Living room, hallway, bedroom, tea kitchen, bathroom, terrace, yard, 2026 photos |
+| Apartment 1 | 10 | 1.3 MB | Living room ×3, kitchen, dining, bedroom, bathroom, house |
+| Apartment 5 | 9 | 3.0 MB | 2023 camera set (2560×1920), coherent |
+| Studio | 12 | 4.7 MB | 2025 phone set, heaviest gallery |
+| Shared exterior | 5 | 0.7 MB | Yard, house, trampoline; repeated across units |
 | Attractions | 6 | 0.5 MB | Rtanj ×3, Aqua Park ×2, Šest Kace ×1 |
 | Brand | 1 | 0.06 MB | Logo (displayed at 261×87) |
-| **Total** | **70** | **14.5 MB** | 42 files have non-descriptive names |
+| **Unique total** | **70** | **14.5 MB** | 32 files with camera/phone names |
 
 Problems:
 
 - 14 images are below 1000 px wide (some 300 px thumbnails are used as content).
 - 12 phone photos are portrait 1536×2048 and up to 629 KB.
 - The 964 KB screenshot (virtual tour) is a PNG used as a blog image.
-- The apartments page loads 57 images at once; no `srcset`, no AVIF/WebP for most,
-  no meaningful alt text (`alt` often repeats the filename).
+- The apartments page loads 57 images at once (five unit carousels); no `srcset`,
+  no AVIF/WebP for most, no meaningful alt text (`alt` often repeats the filename).
 - Duplicate yard photos appear under multiple units.
 
 Recommendation: keep the originals, but curate 12–20 photos per unit, rename

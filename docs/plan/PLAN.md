@@ -46,7 +46,7 @@ terms for "Sokobanja" take longer and cannot be guaranteed.
 | Pages | Home, Privatan smeštaj, O Sokobanji, Kontakt |
 | Posts | 3 (Aqua Park, 360° virtual tour, weather) |
 | Plugins | Yoast, an unused/leftover hotel booking plugin (`/index.php/hotel-*` pages), HD Quiz |
-| Photos | Large set under `/images/` — apartments AP1, AP2, AP4, yard, trampoline, surroundings |
+| Photos | Large set under `/images/` — five units (AP1, AP2, AP4, AP5, Studio), yard, trampoline, surroundings |
 | URL style | `/index.php/...` — not clean, not ideal for SEO |
 | Languages | Serbian only |
 | Booking | Inquiry by form / Booking.com; no availability calendar or direct booking engine |
@@ -574,7 +574,8 @@ performance and accessibility fixes, content templates.
 ## 14. Open decisions
 
 1. Keep `podinario.rs` as the brand/domain? **Recommend yes.**
-2. Unit names and count — AP1, AP2, AP4 only, or more?
+2. Confirm the five units and names (AP1, AP2, AP4, AP5, Studio; no AP3) — see
+   [unit catalog](../discovery/07-unit-catalog.md).
 3. Instant booking vs request-to-book for v1? **Recommend request-to-book.**
 4. Deposit/payment in v1 or later? **Recommend later.**
 5. English only, or add German/Russian? **Recommend SR + EN first.**

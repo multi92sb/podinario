@@ -6,27 +6,45 @@ a sensible default when the owner has no strong preference.
 
 ---
 
+## Resolved from the published page (10 Nov 2026)
+
+The live page already answers part of the inventory:
+
+| Unit | Size | Capacity | Price/night | Photos |
+|---|---:|---:|---:|---:|
+| Apartman 4 | not stated | 4 + 1 | 50 € | 11 |
+| Apartman 2 | 70 m² | 6 + 1 | 40 € | 15 |
+| Apartman 1 | 70 m² | 6 + 1 | 40 € | 10 |
+| Apartman 5 | 40 m² | 4 | 40 € | 9 |
+| Studio | 30 m² | 3 | 30 € | 12 |
+
+All units: Wi-Fi, terrace, secured parking. Photo mapping is verified and recorded
+in [the unit catalog](07-unit-catalog.md). Prices are read as **per apartment per
+night**; seasonality and fees are not published.
+
+---
+
 ## A. Units and pricing
 
 | # | Question | Why it matters | Default if unanswered |
 |---:|---|---|---|
-| A1 | Exactly how many units are rented? AP1, AP2, AP4 only, or more? | Pages, calendar, availability, schema | Three units (AP1, AP2, AP4) |
-| A2 | Official unit names and slugs (e.g. "Apartman 1", "Studio")? | URLs, titles, booking emails | `apartman-1`, `apartman-2`, `apartman-4` |
-| A3 | Capacity and beds per unit: total guests, bedrooms, double/single/sofa beds? | Search filters, schema, guest expectations | Fill from the site; confirm later |
-| A4 | Size in m², floor, entrance, terrace/balcony? | Comparison and trust | Omit if unknown |
-| A5 | Is the price **per unit per night** or **per person**? | Pricing engine correctness | Per unit per night |
-| A6 | Price list by season (winter/spring/summer/autumn, holidays, minimum stay)? | Quotes and offers | Use current 40 €/50 € as low season, confirm summer |
+| A1 | Confirm the five units and that there is no Apartment 3 (numbering jumps from 2 to 4) | URLs, calendar, availability | Five units: AP1, AP2, AP4, AP5, Studio |
+| A2 | Confirm public names ("Apartman 1", "Studio") and whether AP numbers must be kept | Titles, booking emails | Keep current names; slugs `apartman-1/-2/-4/-5/studio` |
+| A3 | Bed configuration per unit: how many double/single/sofa beds, and bathroom type? | Filters, schema, guest expectations | Infer from photos; confirm later |
+| A4 | Apartment 4 size in m², floor and entrance? | Comparison and trust | Omit size if unknown |
+| A5 | Is the price **per unit per night** or **per person**? The page only says `50e/noćenju` | Pricing engine correctness | Per unit per night |
+| A6 | Price list by season (winter/spring/summer/autumn, holidays, minimum stay) | Quotes and offers | Use published prices as low season; confirm summer |
 | A7 | Cleaning fee, tourist tax, deposit, pet fee, extra-bed fee? | Total price transparency | No cleaning fee; tourist tax per person/night |
 | A8 | Discounts for 7+ nights or repeat guests? | Offers and loyalty | None in v1 |
-| A9 | Which amenities are truly available: AC, Wi-Fi, TV, kitchen, parking, BBQ, playground, trampoline, laundry, pets, smoking? | Filters and schema | List only what exists |
+| A9 | Full amenity list per unit: AC, TV, kitchen equipment, BBQ, playground, trampoline, laundry, pets, smoking? | Filters and schema | List only what exists; page confirms Wi-Fi, terrace, parking |
 | A10 | Check-in/out times and self check-in? | Confirmation email, policies | 14:00 / 10:00, host welcome |
-| A11 | Is AP4 currently rentable? The site shows prices only for 40 € and 50 €. | Cannot sell what is not bookable | Confirm before launch |
+| A11 | Is Apartment 4 rentable at 50 €, and at which times of year? | Cannot sell what is not bookable | Treat as rentable; confirm seasonality |
 
 ## B. Photos and brand
 
 | # | Question | Why it matters | Default |
 |---:|---|---|---|
-| B1 | Which of the 42 unnamed photos belong to AP1, AP2, AP4, or shared areas? | Correct galleries, no misleading rooms | Group manually with owner on a call |
+| B1 | Confirm the inferred photo mapping (AP4, AP2, AP1, AP5, Studio) and that the three older Viber photos are AP4 | Correct galleries, no misleading rooms | Use the mapping in the unit catalog |
 | B2 | Does the family own all photos? Any recognisable guests? | Copyright and privacy | Replace any uncertain photo |
 | B3 | Can we organise one photo session (interiors, exterior, parking, terrace)? | Quality is the main conversion lever | Plan for spring before season |
 | B4 | Is there a vector/high-res logo, or should it be redrawn? | Header, favicon, PWA icons | Redraw simple wordmark |
@@ -86,8 +104,8 @@ a sensible default when the owner has no strong preference.
 
 If only five answers are possible this week, ask for:
 
-1. **A1/A5/A6** — units and real prices.
-2. **B1/B3** — photo ownership and a shooting day.
+1. **A5/A6/A11** — per-unit vs per-person pricing, seasons, AP4 availability.
+2. **B1/B3** — confirm photo mapping and plan a shooting day.
 3. **C2** — Booking/Airbnb iCal URLs.
 4. **D1/D2/D4** — DNS, Search Console, Google Business Profile.
 5. **F1** — launch deadline.

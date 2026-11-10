@@ -4,9 +4,9 @@
 **Data:** [`data/images.json`](data/images.json) (70 unique images, measured 10 Nov 2026)  
 **Reproduce:** `node tools/photo-audit.mjs`
 
-The current site has a usable photo base, especially for Apartment 1, but the
-assets are inconsistent in naming, size and quality. This document separates what
-can be reused from what must be reshot or re-exported.
+The current site has a usable photo base, especially for Apartments 1, 5 and Studio,
+but the assets are inconsistent in naming, size and quality. This document separates
+what can be reused from what must be reshot or re-exported.
 
 ---
 
@@ -35,19 +35,21 @@ folder), which is useful: old media URLs can be preserved or redirected cleanly.
 Counts below reflect the gallery order on `/index.php/privatan-smestaj/`, not just
 filenames, because many files are unnamed.
 
-| Area | Approx. count | What exists | State |
+| Area | Count in carousel | What exists | State |
 |---|---:|---|---|
-| Apartment 4 | 7 | Kitchen, corner sofa, bedroom, dining table, bar, living room, WC | Named (`apartman4__*`), 1024×768, usable |
-| Apartment 2 | ~17 | Living room, hallway, bedroom, kitchen, terrace + 6 phone photos from 2026 | Mixed; newer photos need selection and compression |
-| Apartment 1 | ~30 | Living room, kitchen, dining, bedroom, WC, house + 8 camera photos (2560×1920) + 11 phone photos (2025) | Largest set; best raw material, inconsistent quality |
-| Shared exterior | ~5 | Yard ×3, house, trampoline, 3 older Viber photos | Duplicates; same yard appears under several units |
+| Apartment 4 | 11 | 10 interiors (older Viber + `apartman4__*`) + shared trampoline | 1024×768, usable; no terrace photo |
+| Apartment 2 | 15 | Living room, hallway, 2 bedrooms, tea kitchen, bathroom, terrace, yard + 6 photos from 2026 | Mixed; newer photos need selection/compression |
+| Apartment 1 | 10 | Living room ×3, kitchen, dining, bedroom, bathroom, house + 2024 photo | Good coverage; no terrace or second bedroom |
+| Apartment 5 | 9 | Kitchen/dining, living room ×2, 2 bedrooms, bathroom, yard | Coherent 2023 camera set (2560×1920) |
+| Studio | 12 | Room, kitchenette, dining nook, terrace | Most complete recent set (2025); no bathroom |
+| Shared exterior | 5 | Yard ×3, house, trampoline | Repeated across unit carousels |
 | Attractions | 6 | Rtanj ×3, Aqua Park ×2, Šest Kace ×1 | Mostly 720–800 px wide; too small for heroes |
 | Brand | 1 | Logo (cropped) | Low resolution for modern displays and app icons |
 
-The three units advertised on the page are **AP1 (40 €/night), AP2 (50 €/night) and
-AP4**. Pricing is currently expressed as heading text ("40e/noćenju",
-"50e/noćenju") inside the gallery — a conversion and SEO problem, not only a photo
-problem.
+The page advertises **five units**: AP4 (50 €), AP2 (40 €), AP1 (40 €), AP5 (40 €)
+and Studio (30 €), per night as published. Pricing is expressed as heading text
+("40e/noćenju") inside the gallery — a conversion and SEO problem, not only a photo
+problem. Full details: [unit catalog](07-unit-catalog.md).
 
 ---
 
@@ -55,8 +57,9 @@ problem.
 
 ### 3.1 Naming
 
-42 files are named `viber_image_*` or `IMG_*`, screenshots or share icons. Search
-engines and humans cannot tell what they show, and the CMS cannot group them.
+32 files are named `viber_image_*` or `IMG_*`; the rest of the hard-to-classify
+files are screenshots, social icons and the hash-named logo. Search engines and
+humans cannot tell what they show, and the CMS cannot group them.
 
 Proposed convention:
 
@@ -91,9 +94,9 @@ Strip EXIF GPS before publishing; keep originals in a private archive.
 
 ### 3.3 Duplicates and context
 
-The same yard photo appears under AP1, AP2 and as a shared image. Pick one shared
-"exterior" set and remove duplicates from unit galleries; otherwise every unit looks
-the same and guests cannot compare.
+The same yard photo appears under AP1, AP2 and AP5; the trampoline appears under
+AP4, AP2 and AP5. Pick one shared "exterior" set and remove duplicates from unit
+galleries; otherwise every unit looks the same and guests cannot compare.
 
 ### 3.4 Alt text
 
@@ -108,7 +111,17 @@ English pages get English alt text, not the Serbian string.
 
 ### 3.5 Missing shots
 
-For each unit, the current set is incomplete. Shoot or select:
+Unit-specific gaps (from the live carousels):
+
+| Unit | Missing |
+|---|---|
+| Apartment 4 | Terrace, size data, entrance, parking |
+| Apartment 2 | Clear second-bedroom photo, dining area, better kitchen shot |
+| Apartment 1 | Terrace, second bedroom, entrance/parking |
+| Apartment 5 | Terrace, entrance/exterior |
+| Studio | Bathroom, entrance/exterior, parking |
+
+For each unit, shoot or select:
 
 1. Entrance and building from the street (orientation).
 2. Parking spot (guests search for it explicitly).
@@ -139,8 +152,9 @@ guide photos.
 
 | Asset | Decision |
 |---|---|
-| AP1 camera photos (2560×1920) | **Keep** — best raw material; re-export and rename |
-| AP1/AP2 2025–2026 phone photos | **Select the best 8–12**; discard duplicates and blurry frames |
+| Apartment 5 camera photos (2560×1920) | **Keep** — best raw material; re-export and rename |
+| Studio 2025 phone photos + AP2 2026 phone photos | **Select the best 10–12 per unit**; discard duplicates and blurry frames |
+| AP1 1024×768 WebP set | **Keep**, but reshoot the terrace and second bedroom |
 | AP4 1024×768 set | **Keep for now**, plan a reshoot for consistency |
 | Yard/trampoline | Keep one shared set; reshoot on a sunny day if possible |
 | Rtanj/Aqua Park/Šest Kace | Keep as supporting content; replace heroes with larger images |

@@ -4,6 +4,11 @@ Copy this into the owner's document or edit
 [`data/unit-data-template.csv`](data/unit-data-template.csv). Every row is one
 rentable unit. The example row is fictional — replace it.
 
+Facts already published on the site — five units, prices, capacities and photo
+mapping — are recorded in [the unit catalog](07-unit-catalog.md) and
+[`data/units.csv`](data/units.csv). Use this template for what is not published:
+bed configuration, fees, seasons and policies.
+
 | Field | Meaning | Example |
 |---|---|---|
 | `unit_id` | Internal ID, never changes | `ap1` |

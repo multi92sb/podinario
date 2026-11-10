@@ -101,7 +101,7 @@ Only create these pages if the unit actually matches. No doorway pages.
 |---:|---|---|---|
 | 1 | `/smestaj` | `privatni smeštaj Sokobanja` | Money page, replaces `/privatan-smestaj/` |
 | 2 | `/` | `apartmani Sokobanja` | Brand + conversion |
-| 3 | `/smestaj/apartman-1…n` | `apartman Sokobanja …` | Long-tail and direct booking |
+| 3 | `/smestaj/apartman-1`, `-2`, `-4`, `-5`, `studio` | `apartman Sokobanja …` | Long-tail and direct booking |
 | 4 | `/sokobanja/atrakcije/ripaljka` | `Ripaljka kako stići` | Clear intent, low competition |
 | 5 | `/sokobanja/atrakcije/ozren` | `Ozren mapa / putanja` | Strong local relevance |
 | 6 | `/sokobanja/atrakcije/rtanj` | `Rtanj planinarenje` | High interest, evergreen |
