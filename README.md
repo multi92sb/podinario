@@ -7,7 +7,7 @@ and a curated guide to bars, cafes and attractions in Sokobanja.
 **Current site:** https://podinario.rs (WordPress — to be replaced)  
 **Planned domain:** https://podinario.rs (same domain, with 301 redirects)  
 **Staging preview:** https://d1haypedkb7pws.cloudfront.net  
-**Status:** Milestone M1 — application foundation (staging live)
+**Status:** M1 foundation live; M2 content in progress (galleries + Sokobanja guide)
 
 ## Why this repository exists
 
@@ -23,33 +23,40 @@ Read first:
 - [Project status](docs/STATUS.md)
 - [Discovery index](docs/discovery/README.md) — five units, prices, photos, SEO baseline
 
-## What is built (M1)
+## What is built (M1 + early M2)
 
-- Astro 7 + TypeScript + Tailwind 4 static site, 8 pages generated.
+- Astro 7 + TypeScript + Tailwind 4 static site, 17 pages generated.
 - Design system: warm cream/forest palette, Fraunces + Inter, responsive header and
   footer, accessible focus states.
-- Home page: hero, trust stats, five unit cards, about section, Sokobanja teaser,
-  direct-contact section.
+- Home page: hero, trust stats, five unit cards, about section, Sokobanja guide
+  teasers, direct-contact section.
 - `/smestaj` list and five unit pages (`/smestaj/apartman-1|2|4|5|studio`) with
-  prices, capacity, amenities and `Apartment` structured data.
+  prices, capacity, amenities, photo galleries with a keyboard-accessible lightbox
+  and `Apartment` structured data.
+- `/galerija`: shared yard, trampoline and parking photos, plus links to every unit
+  gallery.
+- `/sokobanja` guide hub and seven attraction pages (Ripaljka, Ozren, Rtanj,
+  Sokograd, Vrmdža, Akva park, Šest Kace) with `TouristAttraction` and breadcrumb
+  structured data.
 - SEO plumbing: per-page titles/descriptions, canonical URLs, Open Graph/Twitter,
   `LodgingBusiness` + `WebSite` JSON-LD, `robots.txt`, sitemap, 404 page.
-- Self-hosted variable fonts and optimized images (AVIF/WebP via Astro).
-- GitHub Actions CI: install, type-check, build.
+- Self-hosted variable fonts and optimized images (Astro image pipeline), 51 curated
+  photos imported from the old site with EXIF/GPS stripped.
+- GitHub Actions CI and staging deploy to S3 + CloudFront through OIDC.
 
-Not yet built: booking API and calendars (M3), admin panel (M4), EN version,
-AWS deployment, redirects and content pages (M2/M5).
+Not yet built: booking API and calendars (M3), admin panel (M4), EN version, routes,
+POI directory, news, redirects and analytics/consent (M2/M5).
 
 ## Repository layout
 
 ```text
 src/
   assets/        photos used by the prototype
-  components/    header, footer, buttons, cards, icons
-  data/          the five units and their public facts
+  components/    header, footer, buttons, cards, icons, gallery/lightbox
+  data/          units, unit galleries and Sokobanja attractions
   layouts/       base layout with SEO/head/JSON-LD
   lib/           site constants and schema builders
-  pages/         home, /smestaj, unit pages, 404
+  pages/         home, /smestaj, unit pages, /galerija, /sokobanja, 404
   styles/        Tailwind theme and base styles
 docs/
   plan/          project plan and ticket breakdown

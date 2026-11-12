@@ -41,12 +41,14 @@
 
 - `npm run check`: 0 errors, 0 warnings.
 - `npm run build`: 17 static pages, sitemap generated.
-- Lighthouse mobile on **staging (CloudFront)**:
-  - unit page `/smestaj/apartman-4/`: **100 / 100 / 100 / 100**, LCP 1.0 s, CLS 0;
-  - guide `/sokobanja/`: performance 100, best practices 100, SEO 100, accessibility 96 before the card-link label fix.
+- Lighthouse mobile on **staging (CloudFront)** — all four categories **100**:
+  - `/` home, LCP 1.7 s, CLS 0;
+  - `/smestaj/apartman-4/`, LCP 1.0 s, CLS 0;
+  - `/sokobanja/`, LCP 1.0 s;
+  - `/galerija/`, LCP 0.9 s.
 - 51 curated photos imported from the old site, resized to 1600 px with EXIF/GPS stripped.
 - Gallery lightbox works with mouse and keyboard (arrows, Escape), no console errors.
-- No horizontal overflow at 390 px or 1000 px.
+- No horizontal overflow at 390 px, 1000 px or 1440 px.
 - CI and staging deploy pass on `main`; the deploy runs through GitHub OIDC without
   long-lived AWS keys.
 - No console errors on home or unit pages.
