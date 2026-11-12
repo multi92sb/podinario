@@ -38,6 +38,23 @@ export const json = (
 export const ok = (event: APIGatewayProxyEventV2, body: unknown, cookies?: string[]) =>
   json(event, 200, body, {}, cookies);
 
+export const text = (
+  event: APIGatewayProxyEventV2,
+  statusCode: number,
+  body: string,
+  contentType: string,
+  extraHeaders: Record<string, string> = {},
+): APIGatewayProxyResultV2 => ({
+  statusCode,
+  headers: {
+    'Content-Type': `${contentType}; charset=utf-8`,
+    'X-Content-Type-Options': 'nosniff',
+    ...corsHeaders(event),
+    ...extraHeaders,
+  },
+  body,
+});
+
 export const created = (event: APIGatewayProxyEventV2, body: unknown) =>
   json(event, 201, body);
 

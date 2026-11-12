@@ -62,6 +62,7 @@ and frees its dates. There is no automatic expiration of pending requests yet.
 | GET | `/api/health` | – | smoke test |
 | GET | `/api/availability?unit=ap4&from=&to=` | – | blocked dates + unit facts |
 | POST | `/api/booking-requests` | – | create a PENDING request |
+| GET | `/api/ical/{unitId}/{file}` | token in URL | read-only ICS feed for OTA calendars |
 | POST | `/api/admin/login` | – | sets HttpOnly session cookie |
 | POST | `/api/admin/logout` | cookie | clears cookie |
 | GET | `/api/admin/session` | cookie | current admin email |
@@ -72,6 +73,7 @@ and frees its dates. There is no automatic expiration of pending requests yet.
 | POST | `/api/admin/bookings/{id}/cancel` | cookie | cancel + free nights |
 | GET | `/api/admin/units/{unitId}/calendar?from=&to=` | cookie | nights + closures |
 | GET | `/api/admin/units/{unitId}/closures` | cookie | closure list |
+| GET | `/api/admin/units/{unitId}/ical` | cookie | tokenised export URL |
 | POST | `/api/admin/units/{unitId}/closures` | cookie | close a date range |
 | DELETE | `/api/admin/units/{unitId}/closures/{id}` | cookie | reopen dates |
 
@@ -165,9 +167,28 @@ DynamoDB endpoint is configured, so treat it as a staging tool.
    after adding the IAM resource, `email_sent` logs show MessageIds for both the
    guest and the owner.
 
+## iCal export
+
+Each unit has a read-only feed at:
+
+```text
+https://<site>/api/ical/<unitId>/<token>.ics
+```
+
+The token is an HMAC of the unit id with `ICAL_SECRET`; rotating the secret
+invalidates every existing feed. The admin calendar shows the URL and a copy
+button. The feed contains confirmed bookings and owner closures as all-day
+events (`SUMMARY:Zauzeto` / `Zatvoreno`), never guest names. Cache it for five
+minutes.
+
+Paste the URL into Booking.com or Airbnb as an import calendar. The other
+direction — importing their feeds into Podinario — still needs the real OTA iCal
+URLs and a scheduled sync job.
+
 ## Not built yet
 
-- iCal import/export and scheduled OTA sync (POD-45).
+- iCal export is live; import and scheduled OTA sync still need the real
+  Booking/Airbnb feed URLs (POD-45).
 - Owner-editable prices, seasons, min stay, fees and email templates.
 - Automatic expiry of stale pending requests.
 - eVisitor / tourist tax workflow.

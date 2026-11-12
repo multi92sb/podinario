@@ -17,6 +17,7 @@ import {
   getUnitCalendar,
   listClosures,
 } from './adminCalendar';
+import { getIcal, getIcalUrl } from './ical';
 
 const routeKey = (event: APIGatewayProxyEventV2): string =>
   event.routeKey ?? `${event.requestContext.http.method} ${event.rawPath}`;
@@ -38,6 +39,8 @@ export const handler = async (
         return await getAvailability(event);
       case 'POST /api/booking-requests':
         return await createBookingRequest(event);
+      case 'GET /api/ical/{unitId}/{file}':
+        return await getIcal(event);
 
       case 'POST /api/admin/login':
         return await adminLogin(event);
@@ -61,6 +64,8 @@ export const handler = async (
         return await getUnitCalendar(event);
       case 'GET /api/admin/units/{unitId}/closures':
         return await listClosures(event);
+      case 'GET /api/admin/units/{unitId}/ical':
+        return await getIcalUrl(event);
       case 'POST /api/admin/units/{unitId}/closures':
         return await createClosure(event);
       case 'DELETE /api/admin/units/{unitId}/closures/{id}':

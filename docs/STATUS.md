@@ -44,7 +44,7 @@
 | POD-42 Booking request + SES | **Done** | PENDING request, honeypot, rate limit, owner + guest emails, validation tests |
 | POD-43 Auth and roles | **Done** | bcrypt admin, 12 h JWT in HttpOnly cookie, API Gateway authorizer, login rate limit |
 | POD-44 Booking UI | **Done** | Two-month calendar, range selection, price summary, form, success/error states, mobile layout |
-| POD-45 iCal import/export | Not started | Needs Booking/Airbnb iCal URLs |
+| POD-45 iCal import/export | **Partial** | Tokenised export feed per unit and admin copy link done; import/scheduled sync needs OTA feed URLs |
 | POD-46 Confirm/decline/cancel | **Done** | Transactional night blocking, 409 on overlap, audit events, guest status emails |
 
 ## M4 task board
@@ -70,7 +70,9 @@
   - approve blocked exactly the three nights, availability reflected it;
   - cancel freed them;
   - AP5 closure created and deleted;
-  - SES `email_sent` logs show MessageIds for guest and owner.
+  - SES `email_sent` logs show MessageIds for guest and owner;
+  - iCal export returns `text/calendar`, hides guest data and reflects closures.
+- Unit page with the booking calendar: Lighthouse mobile **100 / 100 / 100 / 100**, LCP 1.3 s, CLS 0.
 - `backend`: `npm test` 16 tests pass; `npm run typecheck` clean.
 - 51 curated photos imported from the old site, resized to 1600 px with EXIF/GPS stripped.
 - Gallery lightbox works with mouse and keyboard (arrows, Escape), no console errors.
@@ -79,7 +81,7 @@
 ## Next
 
 1. Confirm booking policy inputs with the owner: check-in/out times, min stay, fees, tourist tax, deposit, cancellation text, iCal URLs.
-2. Add iCal import/export and scheduled sync (POD-45).
+2. Add iCal import from Booking/Airbnb and scheduled sync (export is done).
 3. M2 remaining: walking/cycling routes, POI directory, news, English mirror, FAQ.
 4. Production: DNS/ACM, Search Console/GA, Google Business Profile.
 5. Harden operations: backend deploy via GitHub Actions, budget alarm, uptime check.
