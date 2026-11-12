@@ -1,7 +1,7 @@
 import type { APIGatewayProxyEventV2, APIGatewayProxyResultV2 } from 'aws-lambda';
 import { forbidden, notFound, serverError } from '../lib/response';
 import { isOriginAllowed } from '../lib/response';
-import { getAvailability, health } from './availability';
+import { getAvailability, health, searchAvailability } from './availability';
 import { createBookingRequest } from './createBookingRequest';
 import { adminLogin, adminLogout, adminSession } from './adminAuth';
 import {
@@ -37,6 +37,8 @@ export const handler = async (
         return await health(event);
       case 'GET /api/availability':
         return await getAvailability(event);
+      case 'GET /api/availability/all':
+        return await searchAvailability(event);
       case 'POST /api/booking-requests':
         return await createBookingRequest(event);
       case 'GET /api/ical/{unitId}/{file}':

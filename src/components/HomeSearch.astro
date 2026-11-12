@@ -1,0 +1,232 @@
+---
+import Container from './Container.astro';
+import { site } from '../lib/site';
+
+const today = new Date().toISOString().slice(0, 10);
+const max = new Date();
+max.setUTCMonth(max.getUTCMonth() + 18);
+const maxDate = max.toISOString().slice(0, 10);
+---
+
+<section class="border-b border-ink/10 bg-paper" aria-labelledby="home-availability-title">
+  <Container class="py-8 sm:py-10">
+    <div class="grid grid-cols-1 gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-clay-dark">
+          Slobodni termini
+        </p>
+        <h2 id="home-availability-title" class="mt-2 text-2xl sm:text-3xl">
+          Proverite dostupnost pre rezervacije
+        </h2>
+      </div>
+
+      <form
+        data-home-search
+        data-api="/api"
+        data-today={today}
+        data-max={maxDate}
+        class="grid grid-cols-1 gap-3 rounded-3xl bg-cream p-4 ring-1 ring-ink/10 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto_auto] lg:items-end sm:p-5"
+        novalidate
+      >
+        <div>
+          <label for="search-check-in" class="block text-[11px] font-medium text-ink-soft">Dolazak</label>
+          <input
+            id="search-check-in"
+            name="checkIn"
+            type="date"
+            required
+            min={today}
+            max={maxDate}
+            class="mt-1 w-full rounded-xl border border-ink/15 bg-paper px-3 py-2 text-sm"
+          />
+        </div>
+        <div>
+          <label for="search-check-out" class="block text-[11px] font-medium text-ink-soft">Odlazak</label>
+          <input
+            id="search-check-out"
+            name="checkOut"
+            type="date"
+            required
+            min={today}
+            max={maxDate}
+            class="mt-1 w-full rounded-xl border border-ink/15 bg-paper px-3 py-2 text-sm"
+          />
+        </div>
+        <div>
+          <label for="search-guests" class="block text-[11px] font-medium text-ink-soft">Gosti</label>
+          <select
+            id="search-guests"
+            name="guests"
+            class="mt-1 w-full rounded-xl border border-ink/15 bg-paper px-3 py-2 text-sm lg:w-24"
+          >
+            {Array.from({ length: 7 }, (_, index) => index + 1).map((count) => (
+              <option value={count} selected={count === 2}>{count}</option>
+            ))}
+          </select>
+        </div>
+        <button
+          type="submit"
+          data-search-submit
+          class="h-[42px] rounded-full bg-forest px-5 text-sm font-semibold text-cream transition hover:bg-forest-deep disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          Proveri
+        </button>
+      </form>
+    </div>
+
+    <div data-search-results hidden class="mt-5">
+      <p data-search-status class="text-sm font-medium" aria-live="polite"></p>
+      <div data-search-list class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div data-search-empty hidden class="rounded-2xl bg-sand/50 px-4 py-3 text-sm text-ink-soft">
+        Nema slobodnih apartmana za izabrane datume. Pošaljite upit na
+        <a class="font-semibold text-forest underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a>
+        ili pozovite <a class="font-semibold text-forest underline underline-offset-4" href={`tel:${site.phoneHref}`}>{site.phone}</a>
+        — proverićemo i kombinacije.
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-home-search]').forEach((form) => {
+    const section = form.closest('section');
+    const apiBase = (form.dataset.api ?? '/api').replace(/\/$/, '');
+    const today = form.dataset.today ?? '';
+    const max = form.dataset.max ?? '';
+    const checkIn = form.querySelector<HTMLInputElement>('[name="checkIn"]');
+    const checkOut = form.querySelector<HTMLInputElement>('[name="checkOut"]');
+    const guests = form.querySelector<HTMLSelectElement>('[name="guests"]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-search-submit]');
+    const results = section?.querySelector<HTMLElement>('[data-search-results]');
+    const status = results?.querySelector<HTMLElement>('[data-search-status]');
+    const list = results?.querySelector<HTMLElement>('[data-search-list]');
+    const empty = results?.querySelector<HTMLElement>('[data-search-empty]');
+
+    if (!checkIn || !checkOut || !submit || !results || !status || !list || !empty) return;
+
+    const pad = (value: number) => String(value).padStart(2, '0');
+    const toIso = (date: Date) => `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
+    const parseIso = (value: string) => {
+      const [year, month, day] = value.split('-').map(Number);
+      return new Date(Date.UTC(year, month - 1, day));
+    };
+    const nightsBetween = (from: string, to: string) =>
+      Math.round((parseIso(to).getTime() - parseIso(from).getTime()) / 86400000);
+    const nightsLabel = (count: number) => `${count} ${count === 1 ? 'noć' : 'noći'}`;
+
+    const setError = (message: string) => {
+      results.hidden = false;
+      status.textContent = message;
+      status.className = 'text-sm font-medium text-clay-dark';
+      list.innerHTML = '';
+      empty.hidden = true;
+    };
+
+    checkIn.addEventListener('change', () => {
+      if (!checkIn.value) return;
+      const next = new Date(parseIso(checkIn.value).getTime() + 86400000);
+      checkOut.min = toIso(next);
+      if (checkOut.value && checkOut.value <= checkIn.value) checkOut.value = '';
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!checkIn.value || !checkOut.value) {
+        setError('Izaberite datum dolaska i odlaska.');
+        return;
+      }
+      const nights = nightsBetween(checkIn.value, checkOut.value);
+      if (nights <= 0) {
+        setError('Datum odlaska mora biti posle datuma dolaska.');
+        return;
+      }
+      if (nights > 30) {
+        setError('Za online zahtev najduži boravak je 30 noći.');
+        return;
+      }
+      if (checkIn.value < today || checkOut.value > max) {
+        setError('Izaberite datum u narednih 18 meseci.');
+        return;
+      }
+
+      submit.disabled = true;
+      submit.textContent = 'Proveravam…';
+
+      try {
+        const params = new URLSearchParams({
+          from: checkIn.value,
+          to: checkOut.value,
+          guests: guests?.value ?? '2',
+        });
+        const response = await fetch(`${apiBase}/availability/all?${params}`, {
+          headers: { Accept: 'application/json' },
+        });
+        const data = (await response.json().catch(() => ({}))) as {
+          error?: string;
+          units?: Array<{
+            slug: string;
+            name: string;
+            capacity: number;
+            price: number;
+            total: number;
+            available: boolean;
+            free: boolean;
+            fitsGuests: boolean;
+          }>;
+        };
+        if (!response.ok) throw new Error(data.error ?? 'Pretraga nije uspela.');
+
+        const available = (data.units ?? []).filter((unit) => unit.available);
+        const tooSmall = (data.units ?? []).filter((unit) => unit.free && !unit.fitsGuests);
+
+        results.hidden = false;
+        list.innerHTML = '';
+        empty.hidden = available.length > 0;
+
+        status.className = 'text-sm font-medium text-forest';
+        status.textContent = available.length
+          ? `Slobodno za ${nightsLabel(nights)}: ${available.length} ${available.length === 1 ? 'apartman' : 'apartmana'}.`
+          : `Nema slobodnih apartmana za ${nightsLabel(nights)}.`;
+
+        for (const unit of available) {
+          const card = document.createElement('a');
+          card.href = `/smestaj/${unit.slug}/?checkIn=${checkIn.value}&checkOut=${checkOut.value}&guests=${guests?.value ?? '2'}#rezervacija`;
+          card.className =
+            'group rounded-2xl border border-ink/10 bg-paper p-4 transition hover:border-forest/40 hover:shadow-card';
+
+          const name = document.createElement('p');
+          name.className = 'font-display text-lg transition group-hover:text-clay-dark';
+          name.textContent = unit.name;
+
+          const facts = document.createElement('p');
+          facts.className = 'mt-1 text-xs text-ink-soft';
+          facts.textContent = `do ${unit.capacity} gostiju · ${unit.price} € / noć`;
+
+          const total = document.createElement('p');
+          total.className = 'mt-3 text-sm font-semibold';
+          total.textContent = `${unit.total} € ukupno · ${nightsLabel(nights)}`;
+
+          const cta = document.createElement('span');
+          cta.className = 'mt-2 inline-block text-xs font-semibold text-forest';
+          cta.textContent = 'Izaberi i rezerviši →';
+
+          card.append(name, facts, total, cta);
+          list.appendChild(card);
+        }
+
+        if (tooSmall.length && !available.length) {
+          empty.hidden = false;
+          empty.textContent = `Za ${guests?.value ?? ''} gostiju nema dovoljno velikog slobodnog apartmana. Pošaljite upit — proverićemo kombinacije.`;
+        }
+
+        results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } catch (error) {
+        setError((error as Error).message);
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'Proveri';
+      }
+    });
+  });
+</script>

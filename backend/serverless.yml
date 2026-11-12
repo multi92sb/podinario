@@ -16,7 +16,7 @@ provider:
     JWT_SECRET: ${env:JWT_SECRET}
     ICAL_SECRET: ${env:ICAL_SECRET}
     ADMIN_EMAIL: ${env:ADMIN_EMAIL}
-    SES_FROM_EMAIL: ${env:SES_FROM_EMAIL, 'rezervacije@podinario.rs'}
+    SES_FROM_EMAIL: ${env:SES_FROM_EMAIL, 'noreply@podinario.rs'}
     OWNER_EMAIL: ${env:OWNER_EMAIL}
     SITE_URL: ${env:SITE_URL, 'https://podinario.rs'}
     ADMIN_URL: ${env:ADMIN_URL, 'https://podinario.rs/admin/'}
@@ -87,6 +87,7 @@ functions:
     events:
       - httpApi: 'GET /api/health'
       - httpApi: 'GET /api/availability'
+      - httpApi: 'GET /api/availability/all'
       - httpApi: 'POST /api/booking-requests'
       - httpApi: 'GET /api/ical/{unitId}/{file}'
       - httpApi: 'POST /api/admin/login'

@@ -4,7 +4,7 @@ import { formatDateSr, formatRangeSr } from '../lib/dates';
 
 const ses = new SESClient({ region: process.env.AWS_REGION ?? 'eu-west-1' });
 
-const fromEmail = process.env.SES_FROM_EMAIL ?? 'rezervacije@podinario.rs';
+const fromEmail = process.env.SES_FROM_EMAIL ?? 'noreply@podinario.rs';
 const ownerEmail = process.env.OWNER_EMAIL ?? '';
 const siteUrl = process.env.SITE_URL ?? 'https://podinario.rs';
 const adminUrl = process.env.ADMIN_URL ?? `${siteUrl}/admin/`;

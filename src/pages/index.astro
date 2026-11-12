@@ -8,6 +8,7 @@ import Header from '../components/Header.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import UnitCard from '../components/UnitCard.astro';
 import FeatureIcon from '../components/FeatureIcon.astro';
+import HomeSearch from '../components/HomeSearch.astro';
 import { units } from '../data/units';
 import { lodgingBusinessSchema, websiteSchema } from '../lib/schema';
 import { mailtoInquiry, site } from '../lib/site';
@@ -139,6 +140,8 @@ const jsonLd = [lodgingBusinessSchema, websiteSchema];
         </div>
       </Container>
     </section>
+
+    <HomeSearch />
 
     <section class="border-y border-ink/10 bg-paper">
       <Container class="py-10">
