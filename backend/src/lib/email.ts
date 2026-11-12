@@ -82,7 +82,9 @@ const send = async (payload: EmailPayload): Promise<void> => {
     new SendEmailCommand({
       Source: `Podinario <${fromEmail}>`,
       Destination: { ToAddresses: [payload.to] },
-      ReplyToAddresses: payload.replyTo ? [payload.replyTo] : [fromEmail],
+      ReplyToAddresses: payload.replyTo
+        ? [payload.replyTo]
+        : [ownerEmail || fromEmail],
       Message: {
         Subject: { Data: payload.subject, Charset: 'UTF-8' },
         Body: {
