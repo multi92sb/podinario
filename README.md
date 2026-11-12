@@ -46,6 +46,8 @@ Read first:
   calendar and owner closures (maintenance, owner stay, off-season).
 - **Emails:** guest confirmation of request, owner notification, confirmed,
   declined and cancelled status emails via SES.
+- **iCal export:** a tokenised read-only feed per unit for Booking.com/Airbnb,
+  containing blocked dates only, with a copy link in the admin calendar.
 - SEO plumbing: per-page titles/descriptions, canonical URLs, Open Graph/Twitter,
   `LodgingBusiness` + `WebSite` JSON-LD, `robots.txt`, sitemap, 404 page.
 - Self-hosted variable fonts and optimized images (Astro image pipeline), 51 curated

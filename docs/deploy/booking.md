@@ -28,7 +28,8 @@ overlapping confirmations cannot both succeed.
 
 The CloudFront behaviour forwards cookies and all headers except `Host`, so the
 admin session cookie works on the same domain and no CORS setup is needed in the
-browser.
+browser. The production distribution will need the same `/api/*` behaviour when
+it is created; the frontend always calls `/api` relative to the current host.
 
 ## Data model
 
