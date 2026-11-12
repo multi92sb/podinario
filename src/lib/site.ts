@@ -18,8 +18,16 @@ export const site = {
     instagram: 'https://www.instagram.com/podinario_sokobanja/',
     booking: 'https://www.booking.com/hotel/rs/podinario-sokobanja.sr.html',
   },
-  bookingRating: '9.3',
-  hostRating: '9.9',
+  bookingRating: '9.8',
+  hostRating: '10',
+  reviewCount: '26',
+  policies: {
+    checkIn: '13:30–23:30',
+    checkOut: '10:00–11:00',
+    payment: 'Samo gotovina',
+    pets: 'Ljubimci dobrodošli, bez doplate',
+    smoking: 'Zabranjeno pušenje',
+  },
   years: '20+',
   coordinates: {
     latitude: 43.645204,

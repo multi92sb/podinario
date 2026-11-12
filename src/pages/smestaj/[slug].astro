@@ -167,8 +167,16 @@ const facts = [
           <h2 class="text-lg">Cena i uslovi</h2>
           <ul class="mt-4 space-y-3 text-sm text-ink-soft">
             <li>Cena važi po apartmanu za noć, za celu sezonu.</li>
+            <li>Prijava: <strong>{site.policies.checkIn}</strong>, odjava: <strong>{site.policies.checkOut}</strong>.</li>
+            <li>Plaćanje: <strong>{site.policies.payment.toLowerCase()}</strong>.</li>
+            <li>{site.policies.pets}.</li>
+            <li>{site.policies.smoking}.</li>
             <li>Za duži boravak i tačne datume pošaljite upit.</li>
           </ul>
+          <a
+            class="mt-5 inline-block text-xs font-semibold uppercase tracking-[0.14em] text-forest underline decoration-clay/50 underline-offset-4 hover:text-clay-dark"
+            href="/uslovi-rezervacije">Svi uslovi rezervacije →</a
+          >
         </div>
       </div>
     </Container>

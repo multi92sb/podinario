@@ -141,9 +141,10 @@ export const sendGuestRequestReceived = async (booking: Booking): Promise<void> 
     <p style="margin:0 0 12px;"><strong>Datumi još nisu potvrđeni.</strong> Javljamo se čim proverimo dostupnost, obično u roku od jednog dana.</p>
     ${detailsTable(booking)}
     <p style="margin:16px 0 0;font-size:13px;color:#4b5148;">Cena se odnosi na smeštaj. Eventualne doplate i boravišnu taksu potvrđujemo u odgovoru.</p>
+    <p style="margin:12px 0 0;font-size:13px;color:#4b5148;">Prijava je od 13:30 do 23:30, odjava od 10:00 do 11:00. Plaćanje u objektu je gotovinom.</p>
     <p style="margin:16px 0 0;">Ako nešto promenite, odgovorite na ovaj email ili pozovite ${escapeHtml(phone)}.</p>`;
 
-  const text = `Hvala, ${booking.name}.\n\nVaš zahtev je zaveden, ali datumi još nisu potvrđeni. Javljamo se čim proverimo dostupnost.\n\n${booking.unitName}\n${formatRangeSr(booking.checkIn, booking.checkOut)}\n${booking.nightsCount} noći · ${booking.guests} gostiju\nUkupno: ${booking.total} €\nReferenca: ${booking.id}${textFooter}`;
+  const text = `Hvala, ${booking.name}.\n\nVaš zahtev je zaveden, ali datumi još nisu potvrđeni. Javljamo se čim proverimo dostupnost.\n\n${booking.unitName}\n${formatRangeSr(booking.checkIn, booking.checkOut)}\n${booking.nightsCount} noći · ${booking.guests} gostiju\nUkupno: ${booking.total} €\nReferenca: ${booking.id}\n\nPrijava: 13:30–23:30, odjava: 10:00–11:00. Plaćanje gotovinom.${textFooter}`;
 
   await safeSend(
     {
@@ -161,9 +162,10 @@ export const sendGuestConfirmed = async (booking: Booking): Promise<void> => {
     <p style="margin:0 0 12px;">Dobri vesti — vaš boravak u ${escapeHtml(booking.unitName)} je <strong>potvrđen</strong>.</p>
     ${detailsTable(booking)}
     <p style="margin:16px 0 0;">Adresa: Gavrila Principa 2, Sokobanja. Parking je u dvorištu.</p>
-    <p style="margin:12px 0 0;">Detalje o plaćanju i dolasku dogovaramo direktno. Za sva pitanja pozovite ${escapeHtml(phone)} ili odgovorite na ovaj email.</p>`;
+    <p style="margin:12px 0 0;"><strong>Prijava:</strong> 13:30–23:30 · <strong>odjava:</strong> 10:00–11:00. Javite nam okvirno vreme dolaska.</p>
+    <p style="margin:12px 0 0;"><strong>Plaćanje:</strong> gotovina. Za sva pitanja pozovite ${escapeHtml(phone)} ili odgovorite na ovaj email.</p>`;
 
-  const text = `Vaš boravak je potvrđen.\n\n${booking.unitName}\n${formatRangeSr(booking.checkIn, booking.checkOut)}\n${booking.nightsCount} noći · ${booking.guests} gostiju\nUkupno: ${booking.total} €\nReferenca: ${booking.id}\n\nAdresa: Gavrila Principa 2, Sokobanja. Parking je u dvorištu.\nDetalje o plaćanju i dolasku dogovaramo direktno.\n${phone}${textFooter}`;
+  const text = `Vaš boravak je potvrđen.\n\n${booking.unitName}\n${formatRangeSr(booking.checkIn, booking.checkOut)}\n${booking.nightsCount} noći · ${booking.guests} gostiju\nUkupno: ${booking.total} €\nReferenca: ${booking.id}\n\nAdresa: Gavrila Principa 2, Sokobanja. Parking je u dvorištu.\nPrijava: 13:30–23:30, odjava: 10:00–11:00. Javite okvirno vreme dolaska.\nPlaćanje: gotovina.\n${phone}${textFooter}`;
 
   await safeSend(
     {

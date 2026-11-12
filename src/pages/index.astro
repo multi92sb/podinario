@@ -135,7 +135,7 @@ const jsonLd = [lodgingBusinessSchema, websiteSchema];
             <p class="mt-1 font-display text-3xl leading-none">
               {site.bookingRating}<span class="text-base text-ink-soft">/10</span>
             </p>
-            <p class="mt-1 text-xs text-ink-soft">Booking.com · domaćin {site.hostRating}</p>
+            <p class="mt-1 text-xs text-ink-soft">Booking.com · {site.reviewCount} recenzija</p>
           </div>
         </div>
       </Container>
@@ -211,7 +211,7 @@ const jsonLd = [lodgingBusinessSchema, websiteSchema];
               [
                 'Pet apartmana i studio, od 30 do 70 m²',
                 'Wi-Fi, terasa i obezbeđen parking u svakoj jedinici',
-                'Domaćini sa ocenom 9,9 na Booking-u',
+                `Ocena gostiju ${site.bookingRating}/10 na Booking.com-u`,
               ].map((item) => (
                 <li class="flex gap-3 text-sm text-ink-soft">
                   <span class="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-forest text-[10px] text-cream">

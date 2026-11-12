@@ -37,6 +37,11 @@ export const lodgingBusinessSchema = {
     amenity('Trampolina'),
   ],
   numberOfRooms: 5,
+  checkinTime: '13:30',
+  checkoutTime: '10:00',
+  paymentAccepted: site.policies.payment,
+  petsAllowed: true,
+  smokingAllowed: false,
   sameAs: [site.social.facebook, site.social.instagram, site.social.booking],
 };
 
