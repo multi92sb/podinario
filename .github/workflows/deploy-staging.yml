@@ -43,13 +43,11 @@ jobs:
 
       - name: Upload immutable assets
         run: |
-          aws s3 sync dist/_astro/ s3://podinario-frontend-staging/_astro/ \
-            --cache-control "public,max-age=31536000,immutable"
-          # `sync` ignores metadata-only changes, so refresh cache headers on
-          # assets that are already in the bucket.
-          aws s3 cp s3://podinario-frontend-staging/_astro/ s3://podinario-frontend-staging/_astro/ \
-            --recursive --metadata-directive REPLACE \
-            --cache-control "public,max-age=31536000,immutable"
+          # `sync` ignores metadata-only changes, and copying objects onto
+          # themselves drops the Content-Type. Upload from dist instead so the
+          # CLI sets both the MIME type and the long-lived cache header.
+          aws s3 cp dist/_astro/ s3://podinario-frontend-staging/_astro/ \
+            --recursive --cache-control "public,max-age=31536000,immutable"
 
       - name: Upload pages
         run: |

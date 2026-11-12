@@ -39,8 +39,8 @@ to the distribution ARN.
 - HTML → 5 minute cache (`max-age=300`)
 
 `aws s3 sync` does not update metadata for objects that already exist with the
-same size, so the deploy workflow uploads `_astro` first and then refreshes its
-cache headers with `aws s3 cp --metadata-directive REPLACE`.
+same size, so the deploy workflow uploads `_astro` with `aws s3 cp --recursive`
+(correct MIME type and long cache header) and syncs HTML separately.
 
 ## Deploy an update
 
