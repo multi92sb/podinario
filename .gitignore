@@ -26,6 +26,7 @@ Thumbs.db
 
 # Local admin credentials and database copies
 backend/.admin-credentials.txt
+backend/.ota-ical-urls.json
 backend/.dynamodb/
 
 # Local coverage
