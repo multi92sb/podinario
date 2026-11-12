@@ -82,7 +82,9 @@ returns the guest name or closure note as `summary`.
 
 - Admin password is bcrypt-hashed (cost 12) in DynamoDB.
 - Session is a 12-hour JWT in an `HttpOnly`, `Secure`, `SameSite=Lax` cookie.
-- API Gateway request authorizer validates the cookie before admin routes run.
+- API Gateway request authorizer is attached to every admin route except login,
+  logout and the session probe. Without a valid cookie those routes return 401
+  before Lambda runs.
 - Mutation routes also check the `Origin` header against the allowlist.
 - Login is rate-limited to 8 attempts per 15 minutes per IP; requests to
   `/api/booking-requests` to 10 per hour per IP.
@@ -152,7 +154,14 @@ DynamoDB endpoint is configured, so treat it as a staging tool.
 4. Approve → nights blocked; public availability returned the three dates.
 5. Cancel → dates free again.
 6. Closure for AP5 → written to the calendar; delete → dates free.
-7. Emails: earlier sends failed with SES `AccessDenied` on the configuration set;
+7. Browser flow: selected 10–13 May 2027 on AP4, submitted the form, got
+   `POD-57J6RM`, approved it in `/admin/`, saw the three booked nights in the
+   admin calendar, created and deleted a closure, then cancelled the test booking.
+8. Security: `/api/admin/bookings`, `/api/admin/units/ap4/calendar` and
+   `POST /api/admin/units/ap4/closures` return 401 without the session cookie;
+   the same requests succeed with it. `GET /api/admin/session` returns
+   `{ "email": null }` when signed out.
+9. Emails: earlier sends failed with SES `AccessDenied` on the configuration set;
    after adding the IAM resource, `email_sent` logs show MessageIds for both the
    guest and the owner.
 

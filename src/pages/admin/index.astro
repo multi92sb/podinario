@@ -819,7 +819,11 @@ import { site } from '../../lib/site';
 
     const boot = async () => {
       try {
-        await api('/admin/session');
+        const session = await api<{ email: string | null }>('/admin/session');
+        if (!session.email) {
+          setLoggedIn(false);
+          return;
+        }
         setLoggedIn(true);
         await loadBookings();
       } catch {

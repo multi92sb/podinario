@@ -65,6 +65,5 @@ export const adminSession = async (
   event: APIGatewayProxyEventV2,
 ): Promise<APIGatewayProxyResultV2> => {
   const email = adminEmail(event);
-  if (!email) return unauthorized(event);
-  return ok(event, { email });
+  return ok(event, { email: email ?? null });
 };

@@ -90,15 +90,51 @@ functions:
       - httpApi: 'POST /api/admin/login'
       - httpApi: 'POST /api/admin/logout'
       - httpApi: 'GET /api/admin/session'
-      - httpApi: 'GET /api/admin/bookings'
-      - httpApi: 'GET /api/admin/bookings/{id}'
-      - httpApi: 'POST /api/admin/bookings/{id}/approve'
-      - httpApi: 'POST /api/admin/bookings/{id}/decline'
-      - httpApi: 'POST /api/admin/bookings/{id}/cancel'
-      - httpApi: 'GET /api/admin/units/{unitId}/calendar'
-      - httpApi: 'GET /api/admin/units/{unitId}/closures'
-      - httpApi: 'POST /api/admin/units/{unitId}/closures'
-      - httpApi: 'DELETE /api/admin/units/{unitId}/closures/{id}'
+      - httpApi:
+          path: /api/admin/bookings
+          method: GET
+          authorizer:
+            name: adminAuthorizer
+      - httpApi:
+          path: /api/admin/bookings/{id}
+          method: GET
+          authorizer:
+            name: adminAuthorizer
+      - httpApi:
+          path: /api/admin/bookings/{id}/approve
+          method: POST
+          authorizer:
+            name: adminAuthorizer
+      - httpApi:
+          path: /api/admin/bookings/{id}/decline
+          method: POST
+          authorizer:
+            name: adminAuthorizer
+      - httpApi:
+          path: /api/admin/bookings/{id}/cancel
+          method: POST
+          authorizer:
+            name: adminAuthorizer
+      - httpApi:
+          path: /api/admin/units/{unitId}/calendar
+          method: GET
+          authorizer:
+            name: adminAuthorizer
+      - httpApi:
+          path: /api/admin/units/{unitId}/closures
+          method: GET
+          authorizer:
+            name: adminAuthorizer
+      - httpApi:
+          path: /api/admin/units/{unitId}/closures
+          method: POST
+          authorizer:
+            name: adminAuthorizer
+      - httpApi:
+          path: /api/admin/units/{unitId}/closures/{id}
+          method: DELETE
+          authorizer:
+            name: adminAuthorizer
 
   authorizer:
     handler: src/handlers/authorizer.handler
