@@ -7,7 +7,8 @@ and a curated guide to bars, cafes and attractions in Sokobanja.
 **Current site:** https://podinario.rs (WordPress — to be replaced)  
 **Planned domain:** https://podinario.rs (same domain, with 301 redirects)  
 **Staging preview:** https://d1haypedkb7pws.cloudfront.net  
-**Status:** M1 foundation live; M2 content in progress (galleries + Sokobanja guide)
+**Admin:** https://d1haypedkb7pws.cloudfront.net/admin/  
+**Status:** M3 booking system live on staging; content and production DNS in progress
 
 ## Why this repository exists
 
@@ -38,6 +39,13 @@ Read first:
 - `/sokobanja` guide hub and seven attraction pages (Ripaljka, Ozren, Rtanj,
   Sokograd, Vrmdža, Akva park, Šest Kace) with `TouristAttraction` and breadcrumb
   structured data.
+- **Booking:** two-month availability calendar on every unit, date-range request
+  form, price estimate and reference number. Requests go to the owner, who
+  approves or declines in `/admin/`; approval blocks nights transactionally.
+- **Admin:** login, booking inbox, filters, approve/decline/cancel, per-unit
+  calendar and owner closures (maintenance, owner stay, off-season).
+- **Emails:** guest confirmation of request, owner notification, confirmed,
+  declined and cancelled status emails via SES.
 - SEO plumbing: per-page titles/descriptions, canonical URLs, Open Graph/Twitter,
   `LodgingBusiness` + `WebSite` JSON-LD, `robots.txt`, sitemap, 404 page.
 - Self-hosted variable fonts and optimized images (Astro image pipeline), 51 curated
@@ -60,9 +68,11 @@ src/
   styles/        Tailwind theme and base styles
 docs/
   plan/          project plan and ticket breakdown
+  deploy/        AWS, staging and booking runbooks
   discovery/     M0 outputs: SEO baseline, keywords, assets, decisions
     data/        raw crawl, price/unit data, images and keyword data
-tools/           reproducible discovery scripts (Node.js)
+backend/         Serverless booking API (separate stack from NailsAv)
+tools/           reproducible discovery and photo import scripts
 public/          favicon, robots.txt, default OG image
 ```
 
@@ -90,6 +100,26 @@ node tools/dns-check.mjs          # DNS records for the domain decision
 ```
 
 Outputs are written to `docs/discovery/data/`.
+
+## Booking backend
+
+`backend/` is a separate Serverless Framework service (`podinario-booking`) with
+its own DynamoDB table. It is **not** coupled to NailsAv.
+
+```bash
+cd backend
+cp .env.example .env      # fill JWT_SECRET, ADMIN_EMAIL, OWNER_EMAIL, SES sender
+npm install
+npm test
+npm run typecheck
+npx serverless deploy --stage stage
+npm run admin:set-password -- <email> <password>
+```
+
+The frontend calls `/api/*`, which CloudFront routes to API Gateway on the same
+domain. Local development proxies `/api` to `serverless-offline` on port 4000.
+
+Full runbook, data model and API list: [booking deploy](docs/deploy/booking.md).
 
 ## Architecture
 

@@ -1,7 +1,7 @@
 # Project status
 
 **Updated:** 12 Nov 2026  
-**Current milestone:** M1 — foundation (partly done)  
+**Current milestone:** M3 — booking system (core flow live on staging)  
 **Live site:** https://podinario.rs (old WordPress still running)
 
 ---
@@ -11,10 +11,10 @@
 | Milestone | Status | Notes |
 |---|---|---|
 | M0 Discovery | **Mostly done** | Baseline, keyword map, photo audit, DNS decision and unit catalog complete; Search Console/GA baseline still blocked |
-| M1 Foundation | **In progress** | App scaffold, design system, SEO plumbing and CI done; AWS deploy and analytics blocked on access |
+| M1 Foundation | **Done for staging** | App scaffold, design system, SEO plumbing, CI and staging deploy done; analytics and production DNS remain |
 | M2 Public site + content | **In progress** | Home, units, unit galleries, gallery page and the Sokobanja guide with seven attraction pages done; routes, POIs, news and EN remain |
-| M3 Booking backend | Not started | Needs AWS account access and iCal URLs |
-| M4 Admin | Not started | |
+| M3 Booking backend | **In progress** | Availability, request API, emails, transactional confirm, owner closures and admin calendar live on staging; iCal and policies remain |
+| M4 Admin | **Partial** | Login, booking inbox, approve/decline/cancel and closure calendar done; units/rates, media and settings remain |
 | M5 Migration + launch | Not started | 301 map prepared conceptually in the plan |
 | M6 Post-launch | Not started | |
 
@@ -31,34 +31,55 @@
 | POD-14 Analytics, consent, GSC | **Blocked** | Site Kit/GTM exist on the old site; access needed |
 | POD-15 Base SEO | **Done** | Titles, descriptions, canonicals, OG/Twitter, JSON-LD, sitemap, robots, 404 |
 | POD-20 Home | **Done (early)** | Real copy, five units, trust stats, contact; guide cards now link to attraction pages |
-| POD-21 Units list/detail | **Partial** | Galleries with lightbox and alt text done; availability calendar and booking CTA still to come |
+| POD-21 Units list/detail | **Done** | Galleries, live availability calendar and request form with price estimate |
 | POD-22 Gallery page | **Done** | `/galerija` with shared yard set and links to per-unit galleries |
 | POD-23 Guide hub | **Done** | `/sokobanja` with seven attraction pages, `TouristAttraction` schema and internal links |
+
+## M3 task board
+
+| Task | Status | Evidence / note |
+|---|---|---|
+| POD-40 DynamoDB table + repositories | **Done** | `PodinarioBooking-stage`, PITR on, bookings/nights/closures/admin/rate-limit/audit repositories |
+| POD-41 Availability + quote | **Done** | `GET /api/availability`; nightly price × nights; blocked dates; unit tests for date boundaries |
+| POD-42 Booking request + SES | **Done** | PENDING request, honeypot, rate limit, owner + guest emails, validation tests |
+| POD-43 Auth and roles | **Done** | bcrypt admin, 12 h JWT in HttpOnly cookie, API Gateway authorizer, login rate limit |
+| POD-44 Booking UI | **Done** | Two-month calendar, range selection, price summary, form, success/error states, mobile layout |
+| POD-45 iCal import/export | Not started | Needs Booking/Airbnb iCal URLs |
+| POD-46 Confirm/decline/cancel | **Done** | Transactional night blocking, 409 on overlap, audit events, guest status emails |
+
+## M4 task board
+
+| Task | Status | Evidence / note |
+|---|---|---|
+| POD-50 Admin shell + login | **Done** | `/admin/`, session check, logout, mobile-friendly |
+| POD-52 Bookings inbox + calendar | **Partial** | Status filters, approve/decline/cancel, month calendar, owner closures; guest notes on bookings still to come |
+| POD-51 Units and rates | Not started | Prices remain in code for now |
+| POD-53 Media | Not started | |
+| POD-54 Settings | Not started | Policies, fees and email templates |
 
 ---
 
 ## Verified
 
 - `npm run check`: 0 errors, 0 warnings.
-- `npm run build`: 17 static pages, sitemap generated.
-- Lighthouse mobile on **staging (CloudFront)** — all four categories **100**:
-  - `/` home, LCP 1.7 s, CLS 0;
-  - `/smestaj/apartman-4/`, LCP 1.0 s, CLS 0;
-  - `/sokobanja/`, LCP 1.0 s;
-  - `/galerija/`, LCP 0.9 s.
+- `npm run build`: 19 static pages, sitemap generated; `/admin` and `/privatnost` excluded or noindexed as appropriate.
+- Lighthouse mobile on **staging (CloudFront)** — all four categories **100** on home, unit, guide and gallery at the time of the M2 release; re-run after the booking UI.
+- Booking flow tested on staging through CloudFront:
+  - request created (`PENDING`, 3 nights, 150 € for AP4);
+  - owner login, session cookie valid;
+  - approve blocked exactly the three nights, availability reflected it;
+  - cancel freed them;
+  - AP5 closure created and deleted;
+  - SES `email_sent` logs show MessageIds for guest and owner.
+- `backend`: `npm test` 16 tests pass; `npm run typecheck` clean.
 - 51 curated photos imported from the old site, resized to 1600 px with EXIF/GPS stripped.
 - Gallery lightbox works with mouse and keyboard (arrows, Escape), no console errors.
 - No horizontal overflow at 390 px, 1000 px or 1440 px.
-- CI and staging deploy pass on `main`; the deploy runs through GitHub OIDC without
-  long-lived AWS keys.
-- No console errors on home or unit pages.
-- No horizontal overflow at 390 px; mobile menu opens and closes on outside click /
-  Escape.
-- Images are served optimized by Astro (WebP, responsive `srcset`).
 
 ## Next
 
-1. M2 remaining: walking/cycling routes, POI directory (bars, cafes, restaurants), news, English mirror, FAQ/legal pages.
-2. Owner access: DNS, Search Console/GA, Google Business Profile.
-3. M3: booking API with per-unit availability and owner closures.
-4. M1 remaining: production domain/DNS/ACM, consent + analytics.
+1. Confirm booking policy inputs with the owner: check-in/out times, min stay, fees, tourist tax, deposit, cancellation text, iCal URLs.
+2. Add iCal import/export and scheduled sync (POD-45).
+3. M2 remaining: walking/cycling routes, POI directory, news, English mirror, FAQ.
+4. Production: DNS/ACM, Search Console/GA, Google Business Profile.
+5. Harden operations: backend deploy via GitHub Actions, budget alarm, uptime check.

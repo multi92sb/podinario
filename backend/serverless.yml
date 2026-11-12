@@ -1,0 +1,146 @@
+service: podinario-booking
+frameworkVersion: '3'
+useDotenv: true
+
+provider:
+  name: aws
+  runtime: nodejs22.x
+  region: ${opt:region, 'eu-west-1'}
+  stage: ${opt:stage, 'stage'}
+  memorySize: 512
+  timeout: 15
+  logRetentionInDays: 30
+  environment:
+    APP_STAGE: ${sls:stage}
+    TABLE_NAME: ${self:custom.tableName}
+    JWT_SECRET: ${env:JWT_SECRET}
+    ADMIN_EMAIL: ${env:ADMIN_EMAIL}
+    SES_FROM_EMAIL: ${env:SES_FROM_EMAIL, 'rezervacije@podinario.rs'}
+    OWNER_EMAIL: ${env:OWNER_EMAIL}
+    SITE_URL: ${env:SITE_URL, 'https://podinario.rs'}
+    ADMIN_URL: ${env:ADMIN_URL, 'https://podinario.rs/admin/'}
+    CONTACT_PHONE: ${env:CONTACT_PHONE, '+381 64 27 18 637'}
+    CORS_ORIGINS: ${env:CORS_ORIGINS, 'http://localhost:4321'}
+    AWS_NODEJS_CONNECTION_REUSE_ENABLED: '1'
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:GetItem
+            - dynamodb:PutItem
+            - dynamodb:UpdateItem
+            - dynamodb:DeleteItem
+            - dynamodb:Query
+            - dynamodb:TransactWriteItems
+          Resource:
+            - Fn::GetAtt: [BookingTable, Arn]
+            - Fn::Sub: '${BookingTable.Arn}/index/*'
+        - Effect: Allow
+          Action:
+            - ses:SendEmail
+            - ses:SendRawEmail
+          Resource:
+            - Fn::Sub: 'arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/podinario.rs'
+            - Fn::Sub: 'arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:configuration-set/my-first-configuration-set'
+  httpApi:
+    cors:
+      allowedOrigins:
+        - https://podinario.rs
+        - https://www.podinario.rs
+        - https://d1haypedkb7pws.cloudfront.net
+        - http://localhost:4321
+      allowedHeaders:
+        - Content-Type
+      allowedMethods:
+        - GET
+        - POST
+        - DELETE
+        - OPTIONS
+      maxAge: 3600
+      allowCredentials: true
+    authorizers:
+      adminAuthorizer:
+        type: request
+        functionName: authorizer
+        identitySource: $request.header.Cookie
+        enableSimpleResponses: true
+        resultTtlInSeconds: 0
+
+custom:
+  tableName: ${env:TABLE_NAME, 'PodinarioBooking-${sls:stage}'}
+  esbuild:
+    bundle: true
+    minify: false
+    sourcemap: true
+    target: node22
+    platform: node
+    exclude: ['aws-sdk']
+  serverless-offline:
+    httpPort: 4000
+    noPrependStageInUrl: true
+
+functions:
+  api:
+    handler: src/handlers/router.handler
+    events:
+      - httpApi: 'GET /api/health'
+      - httpApi: 'GET /api/availability'
+      - httpApi: 'POST /api/booking-requests'
+      - httpApi: 'POST /api/admin/login'
+      - httpApi: 'POST /api/admin/logout'
+      - httpApi: 'GET /api/admin/session'
+      - httpApi: 'GET /api/admin/bookings'
+      - httpApi: 'GET /api/admin/bookings/{id}'
+      - httpApi: 'POST /api/admin/bookings/{id}/approve'
+      - httpApi: 'POST /api/admin/bookings/{id}/decline'
+      - httpApi: 'POST /api/admin/bookings/{id}/cancel'
+      - httpApi: 'GET /api/admin/units/{unitId}/calendar'
+      - httpApi: 'GET /api/admin/units/{unitId}/closures'
+      - httpApi: 'POST /api/admin/units/{unitId}/closures'
+      - httpApi: 'DELETE /api/admin/units/{unitId}/closures/{id}'
+
+  authorizer:
+    handler: src/handlers/authorizer.handler
+
+resources:
+  Resources:
+    BookingTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:custom.tableName}
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: PK
+            AttributeType: S
+          - AttributeName: SK
+            AttributeType: S
+          - AttributeName: GSI1PK
+            AttributeType: S
+          - AttributeName: GSI1SK
+            AttributeType: S
+        KeySchema:
+          - AttributeName: PK
+            KeyType: HASH
+          - AttributeName: SK
+            KeyType: RANGE
+        GlobalSecondaryIndexes:
+          - IndexName: BookingsByCreated
+            KeySchema:
+              - AttributeName: GSI1PK
+                KeyType: HASH
+              - AttributeName: GSI1SK
+                KeyType: RANGE
+            Projection:
+              ProjectionType: ALL
+        PointInTimeRecoverySpecification:
+          PointInTimeRecoveryEnabled: true
+        TimeToLiveSpecification:
+          AttributeName: expiresAt
+          Enabled: true
+        SSESpecification:
+          SSEEnabled: true
+
+plugins:
+  - serverless-esbuild
+  - serverless-offline

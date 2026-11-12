@@ -24,5 +24,9 @@ Thumbs.db
 .serverless/
 .aws-sam/
 
+# Local admin credentials and database copies
+backend/.admin-credentials.txt
+backend/.dynamodb/
+
 # Local coverage
 coverage/

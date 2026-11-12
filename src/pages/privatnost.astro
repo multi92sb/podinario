@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { mailtoInquiry, site } from '../lib/site';
+
+const title = 'Politika privatnosti';
+---
+
+<BaseLayout
+  title={title}
+  description="Kako Podinario prikuplja i koristi podatke iz zahteva za rezervaciju, ko ima pristup i kako možete tražiti brisanje."
+>
+  <Header />
+
+  <main id="main">
+    <Container class="py-12 sm:py-16">
+      <nav aria-label="Putanja" class="mb-6 text-xs text-ink-soft">
+        <a class="hover:text-forest" href="/">Početna</a>
+        <span class="mx-2" aria-hidden="true">/</span>
+        <span aria-current="page">{title}</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-clay-dark">Pravne informacije</p>
+        <h1 class="mt-4 text-balance text-4xl leading-[1.05] sm:text-5xl">{title}</h1>
+        <p class="mt-4 text-sm text-ink-soft">Poslednja izmena: 12. novembar 2026.</p>
+
+        <div class="mt-10 space-y-8 text-pretty leading-relaxed text-ink-soft">
+          <section>
+            <h2 class="text-2xl text-ink">Ko obrađuje podatke</h2>
+            <p class="mt-3">
+              Podatke obrađuje <strong>Podinario</strong>, privatni smeštaj u Sokobanji,
+              Gavrila Principa 2, 18230 Sokobanja, Srbija. Kontakt za pitanja o
+              privatnosti: <a class="text-forest underline underline-offset-4" href={mailtoInquiry('Pitanje o privatnosti')}>{site.email}</a>,
+              telefon <a class="text-forest underline underline-offset-4" href={`tel:${site.phoneHref}`}>{site.phone}</a>.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-2xl text-ink">Koje podatke prikupljamo</h2>
+            <p class="mt-3">Kada pošaljete zahtev za rezervaciju, prikupljamo:</p>
+            <ul class="mt-3 list-disc space-y-2 pl-5">
+              <li>ime i prezime, email adresu i broj telefona;</li>
+              <li>datum dolaska i odlaska, broj gostiju i apartman;</li>
+              <li>poruku koju nam dobrovoljno napišete;</li>
+              <li>vreme slanja zahteva i referencu zahteva.</li>
+            </ul>
+            <p class="mt-3">
+              Ne prikupljamo podatke o platnim karticama i ne obrađujemo plaćanje na
+              sajtu. Ako nam kasnije pošaljete podatke potrebne za prijavu gostiju,
+              obrađujemo ih radi ispunjenja zakonskih obaveza.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-2xl text-ink">Zašto ih koristimo</h2>
+            <p class="mt-3">
+              Podatke koristimo isključivo da odgovorimo na zahtev, proverimo
+              dostupnost, potvrdimo ili odbijemo termin i komuniciramo o dolasku.
+              Ne koristimo ih za newsletter i ne prodajemo ih trećim licima.
+            </p>
+            <p class="mt-3">
+              Osnov za obradu je vaša saglasnost, koju dajete slanjem zahteva, i
+              preduzimanje koraka pre zaključenja ugovora o smeštaju. Za potvrđene
+              rezervacije podatke čuvamo i radi ispunjenja zakonskih obaveza
+              (evidencija gostiju i boravišna taksa).
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-2xl text-ink">Koliko dugo ih čuvamo</h2>
+            <p class="mt-3">
+              Zahteve koji nisu potvrđeni čuvamo do 12 meseci, a zatim ih brišemo.
+              Podatke iz potvrđenih rezervacija čuvamo u roku koji zahtevaju propisi o
+              evidenciji gostiju i računovodstvu. Ako tražite brisanje pre isteka tog
+              roka, učinićemo to kada više ne postoji zakonska obaveza da ih čuvamo.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-2xl text-ink">Ko ima pristup</h2>
+            <p class="mt-3">
+              Podacima pristupaju domaćini Podinaria. Tehnički ih obrađuju pružaoci
+              usluga koje koristimo za hosting i slanje emaila (Amazon Web Services),
+              isključivo po našem nalogu i uz odgovarajuće mere zaštite. Podaci se ne
+              prenose van Evropskog ekonomskog prostora bez odgovarajućih garancija.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-2xl text-ink">Kolačići</h2>
+            <p class="mt-3">
+              Javni deo sajta ne koristi reklamne kolačiće. Admin panel koristi jedan
+              neophodan, HttpOnly kolačić za prijavu domaćina; on se ne postavlja
+              posetiocima sajta i ne koristi se za praćenje.
+            </p>
+            <p class="mt-3">
+              Ako kasnije uključimo analitiku, postavićemo je tek uz vašu saglasnost i
+              ovu stranicu ćemo ažurirati.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-2xl text-ink">Vaša prava</h2>
+            <p class="mt-3">
+              Možete tražiti pristup svojim podacima, ispravku, brisanje ili ograničenje
+              obrade, kao i da povučete saglasnost. Odgovaramo u zakonskom roku. Ako
+              smatrate da obradu nismo uredili, možete se obratiti Povereniku za
+              informacije od javnog značaja i zaštitu podataka o ličnosti Republike
+              Srbije.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-2xl text-ink">Izmene</h2>
+            <p class="mt-3">
+              Ovu politiku menjamo kada se promeni način obrade podataka. Datum
+              poslednje izmene je naveden na vrhu stranice.
+            </p>
+          </section>
+        </div>
+      </div>
+    </Container>
+  </main>
+
+  <Footer />
+</BaseLayout>

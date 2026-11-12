@@ -1,0 +1,702 @@
+---
+import type { Unit } from '../data/units';
+import { site } from '../lib/site';
+
+interface Props {
+  unit: Unit;
+}
+
+const { unit } = Astro.props;
+const maxDate = new Date();
+maxDate.setUTCMonth(maxDate.getUTCMonth() + 18);
+const maxDateValue = maxDate.toISOString().slice(0, 10);
+---
+
+<section id="rezervacija" class="mt-16 scroll-mt-28" aria-labelledby="rezervacija-title">
+  <div class="max-w-2xl">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-clay-dark">Rezervacija</p>
+    <h2 id="rezervacija-title" class="mt-2 text-2xl sm:text-3xl">
+      Proverite dostupnost i pošaljite zahtev
+    </h2>
+    <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+      Zauzeti datumi su označeni. Izaberite dolazak i odlazak, a mi potvrđujemo
+      termin direktno — bez plaćanja na sajtu.
+    </p>
+  </div>
+
+  <div
+    class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start"
+    data-booking
+    data-unit-id={unit.id}
+    data-unit-name={unit.name}
+    data-price={unit.price}
+    data-capacity={unit.guests}
+    data-api="/api"
+    data-max-date={maxDateValue}
+  >
+    <div class="rounded-3xl bg-paper p-4 shadow-card ring-1 ring-ink/5 sm:p-6">
+      <div class="flex items-center justify-between gap-3">
+        <button
+          type="button"
+          data-cal-prev
+          class="grid size-10 place-items-center rounded-full border border-ink/10 text-forest transition hover:bg-sand disabled:cursor-not-allowed disabled:opacity-40"
+          aria-label="Prethodni meseci"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <p data-cal-status class="text-xs font-medium text-ink-soft" aria-live="polite">
+          Učitavanje kalendara…
+        </p>
+        <button
+          type="button"
+          data-cal-next
+          class="grid size-10 place-items-center rounded-full border border-ink/10 text-forest transition hover:bg-sand disabled:cursor-not-allowed disabled:opacity-40"
+          aria-label="Sledeći meseci"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2" data-cal-months></div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink/10 pt-4 text-[11px] text-ink-soft">
+        <span class="inline-flex items-center gap-2">
+          <span class="size-3 rounded-full bg-forest" aria-hidden="true"></span> Izabrano
+        </span>
+        <span class="inline-flex items-center gap-2">
+          <span class="size-3 rounded-full bg-sand" aria-hidden="true"></span> U opsegu
+        </span>
+        <span class="inline-flex items-center gap-2">
+          <span class="size-3 rounded-full border border-ink/20 bg-cream text-center text-[9px] leading-3" aria-hidden="true">×</span>
+          Zauzeto
+        </span>
+      </div>
+
+      <p
+        data-cal-message
+        class="mt-4 hidden rounded-2xl border border-clay/30 bg-clay/10 px-4 py-3 text-sm text-clay-dark"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <div class="mt-5 rounded-2xl bg-sand/50 p-4">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-ink-soft">Vaš izbor</p>
+        <p data-cal-summary class="mt-1 text-sm font-medium" aria-live="polite">
+          Izaberite datum dolaska i odlaska.
+        </p>
+      </div>
+    </div>
+
+    <div class="rounded-3xl bg-paper p-6 shadow-card ring-1 ring-ink/5 sm:p-8">
+      <form data-booking-form class="space-y-4" novalidate>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="booking-check-in" class="block text-xs font-medium text-ink-soft">Dolazak</label>
+            <input
+              id="booking-check-in"
+              name="checkIn"
+              type="date"
+              readonly
+              class="mt-1 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm"
+              data-field="checkIn"
+            />
+          </div>
+          <div>
+            <label for="booking-check-out" class="block text-xs font-medium text-ink-soft">Odlazak</label>
+            <input
+              id="booking-check-out"
+              name="checkOut"
+              type="date"
+              readonly
+              class="mt-1 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm"
+              data-field="checkOut"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="booking-guests" class="block text-xs font-medium text-ink-soft">Broj gostiju</label>
+          <select
+            id="booking-guests"
+            name="guests"
+            class="mt-1 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm"
+            data-field="guests"
+          >
+            {Array.from({ length: unit.guests }, (_, index) => index + 1).map((count) => (
+              <option value={count} selected={count === 2}>{count}</option>
+            ))}
+          </select>
+          <p class="mt-1 text-[11px] text-ink-soft">Maksimalno {unit.guests} gostiju.</p>
+        </div>
+
+        <div>
+          <label for="booking-name" class="block text-xs font-medium text-ink-soft">Ime i prezime</label>
+          <input
+            id="booking-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            minlength="2"
+            maxlength="80"
+            class="mt-1 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm"
+            data-field="name"
+          />
+          <p data-error-for="name" class="mt-1 hidden text-xs text-clay-dark"></p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label for="booking-email" class="block text-xs font-medium text-ink-soft">Email</label>
+            <input
+              id="booking-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="120"
+              class="mt-1 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm"
+              data-field="email"
+            />
+            <p data-error-for="email" class="mt-1 hidden text-xs text-clay-dark"></p>
+          </div>
+          <div>
+            <label for="booking-phone" class="block text-xs font-medium text-ink-soft">Telefon</label>
+            <input
+              id="booking-phone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              required
+              minlength="6"
+              maxlength="30"
+              class="mt-1 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm"
+              data-field="phone"
+            />
+            <p data-error-for="phone" class="mt-1 hidden text-xs text-clay-dark"></p>
+          </div>
+        </div>
+
+        <div>
+          <label for="booking-message" class="block text-xs font-medium text-ink-soft">
+            Poruka <span class="font-normal">(opciono)</span>
+          </label>
+          <textarea
+            id="booking-message"
+            name="message"
+            rows="3"
+            maxlength="1500"
+            class="mt-1 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm"
+            data-field="message"
+            placeholder="Vreme dolaska, deca, dodatna pitanja…"
+          ></textarea>
+          <p data-error-for="message" class="mt-1 hidden text-xs text-clay-dark"></p>
+        </div>
+
+        <div class="hidden" aria-hidden="true">
+          <label for="booking-website">Website</label>
+          <input id="booking-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <label class="flex items-start gap-3 text-xs leading-relaxed text-ink-soft">
+          <input
+            type="checkbox"
+            name="consent"
+            required
+            class="mt-0.5 size-4 shrink-0 rounded border-ink/30"
+            data-field="consent"
+          />
+          <span>
+            Saglasan/na sam da Podinario koristi ove podatke radi obrade zahteva za
+            rezervaciju, u skladu sa <a class="text-forest underline underline-offset-4" href="/privatnost">politikom privatnosti</a>.
+          </span>
+        </label>
+        <p data-error-for="consent" class="hidden text-xs text-clay-dark"></p>
+
+        <p data-form-message class="hidden rounded-2xl border border-clay/30 bg-clay/10 px-4 py-3 text-sm text-clay-dark" role="alert"></p>
+
+        <button
+          type="submit"
+          data-booking-submit
+          class="w-full rounded-full bg-forest px-5 py-3 text-sm font-semibold text-cream transition hover:bg-forest-deep disabled:cursor-not-allowed disabled:opacity-50"
+          disabled
+        >
+          Pošalji zahtev
+        </button>
+
+        <p class="text-center text-[11px] leading-relaxed text-ink-soft">
+          Zahtev ne blokira datume dok ga ne potvrdimo. Odgovaramo emailom ili telefonom.
+        </p>
+      </form>
+
+      <div data-booking-success hidden class="text-center" tabindex="-1">
+        <span class="mx-auto grid size-12 place-items-center rounded-full bg-forest text-cream">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <h3 class="mt-4 text-xl">Zahtev je poslat</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+          Hvala! Javljamo se čim proverimo dostupnost. Potvrda je poslata na vaš email.
+        </p>
+        <dl class="mt-5 space-y-2 rounded-2xl bg-sand/50 p-4 text-left text-sm">
+          <div class="flex justify-between gap-4">
+            <dt class="text-ink-soft">Referenca</dt>
+            <dd class="font-mono font-semibold" data-success-ref></dd>
+          </div>
+          <div class="flex justify-between gap-4">
+            <dt class="text-ink-soft">Termin</dt>
+            <dd class="text-right font-medium" data-success-dates></dd>
+          </div>
+          <div class="flex justify-between gap-4">
+            <dt class="text-ink-soft">Ukupno</dt>
+            <dd class="font-semibold" data-success-total></dd>
+          </div>
+        </dl>
+        <p class="mt-4 text-xs text-ink-soft">
+          Hitno? Pozovite <a class="text-forest underline underline-offset-4" href={`tel:${site.phoneHref}`}>{site.phone}</a>.
+        </p>
+        <button
+          type="button"
+          data-booking-reset
+          class="mt-5 rounded-full border border-forest/25 px-5 py-2 text-xs font-semibold text-forest transition hover:bg-sand"
+        >
+          Pošalji novi zahtev
+        </button>
+      </div>
+
+      <noscript>
+        <p class="mt-4 text-sm text-ink-soft">
+          Kalendar zahteva JavaScript. Pošaljite upit na
+          <a class="text-forest underline" href={`mailto:${site.email}`}>{site.email}</a> ili pozovite
+          <a class="text-forest underline" href={`tel:${site.phoneHref}`}>{site.phone}</a>.
+        </p>
+      </noscript>
+    </div>
+  </div>
+</section>
+
+<script>
+  const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+  const DAY_MS = 24 * 60 * 60 * 1000;
+
+  const pad = (value: number) => String(value).padStart(2, '0');
+
+  const parseIso = (value: string): Date => {
+    const [year, month, day] = value.split('-').map(Number);
+    return new Date(Date.UTC(year, month - 1, day));
+  };
+
+  const toIso = (date: Date): string =>
+    `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
+
+  const addDays = (iso: string, days: number): string =>
+    toIso(new Date(parseIso(iso).getTime() + days * DAY_MS));
+
+  const diffDays = (from: string, to: string): number =>
+    Math.round((parseIso(to).getTime() - parseIso(from).getTime()) / DAY_MS);
+
+  const addMonths = (iso: string, months: number): string => {
+    const date = parseIso(iso);
+    const day = date.getUTCDate();
+    date.setUTCDate(1);
+    date.setUTCMonth(date.getUTCMonth() + months);
+    const lastDay = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
+    date.setUTCDate(Math.min(day, lastDay));
+    return toIso(date);
+  };
+
+  const todayIso = (): string =>
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Belgrade',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date());
+
+  const formatSr = (iso: string): string => {
+    const date = new Date(parseIso(iso).getTime() + 12 * 60 * 60 * 1000);
+    return new Intl.DateTimeFormat('sr-Latn-RS', {
+      timeZone: 'UTC',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(date);
+  };
+
+  const monthLabel = (year: number, month: number): string =>
+    new Intl.DateTimeFormat('sr-Latn-RS', {
+      timeZone: 'UTC',
+      month: 'long',
+      year: 'numeric',
+    }).format(new Date(Date.UTC(year, month, 1)));
+
+  const nightsLabel = (count: number): string => {
+    if (count === 1) return '1 noć';
+    if (count >= 2 && count <= 4) return `${count} noći`;
+    return `${count} noći`;
+  };
+
+  const weekdayLabels = ['pon', 'uto', 'sre', 'čet', 'pet', 'sub', 'ned'];
+
+  document.querySelectorAll<HTMLElement>('[data-booking]').forEach((root) => {
+    const unitId = root.dataset.unitId ?? '';
+    const price = Number(root.dataset.price ?? 0);
+    const capacity = Number(root.dataset.capacity ?? 1);
+    const apiBase = (root.dataset.api ?? '/api').replace(/\/$/, '');
+    const maxDate = root.dataset.maxDate || addMonths(todayIso(), 18);
+
+    const monthsEl = root.querySelector<HTMLElement>('[data-cal-months]');
+    const statusEl = root.querySelector<HTMLElement>('[data-cal-status]');
+    const summaryEl = root.querySelector<HTMLElement>('[data-cal-summary]');
+    const messageEl = root.querySelector<HTMLElement>('[data-cal-message]');
+    const prevButton = root.querySelector<HTMLButtonElement>('[data-cal-prev]');
+    const nextButton = root.querySelector<HTMLButtonElement>('[data-cal-next]');
+    const form = root.querySelector<HTMLFormElement>('[data-booking-form]');
+    const successEl = root.querySelector<HTMLElement>('[data-booking-success]');
+    const submitButton = root.querySelector<HTMLButtonElement>('[data-booking-submit]');
+    const formMessage = root.querySelector<HTMLElement>('[data-form-message]');
+    const checkInInput = root.querySelector<HTMLInputElement>('[data-field="checkIn"]');
+    const checkOutInput = root.querySelector<HTMLInputElement>('[data-field="checkOut"]');
+    const guestsSelect = root.querySelector<HTMLSelectElement>('[data-field="guests"]');
+
+    if (
+      !monthsEl ||
+      !statusEl ||
+      !summaryEl ||
+      !form ||
+      !successEl ||
+      !submitButton ||
+      !checkInInput ||
+      !checkOutInput
+    ) {
+      return;
+    }
+
+    const today = todayIso();
+    const blocked = new Set<string>();
+    let checkIn: string | null = null;
+    let checkOut: string | null = null;
+    let offset = 0;
+    let ready = false;
+
+    const showMessage = (message: string) => {
+      if (!messageEl) return;
+      messageEl.textContent = message;
+      messageEl.classList.toggle('hidden', !message);
+    };
+
+    const nightsBetween = (start: string, end: string) => {
+      const nights: string[] = [];
+      for (let index = 0; index < diffDays(start, end); index += 1) {
+        nights.push(addDays(start, index));
+      }
+      return nights;
+    };
+
+    const updateSummary = () => {
+      checkInInput.value = checkIn ?? '';
+      checkOutInput.value = checkOut ?? '';
+
+      const complete = Boolean(checkIn && checkOut);
+      submitButton.disabled = !complete || !ready;
+
+      if (!checkIn) {
+        summaryEl.textContent = 'Izaberite datum dolaska i odlaska.';
+        return;
+      }
+
+      if (!checkOut) {
+        summaryEl.textContent = `Dolazak ${formatSr(checkIn)} — izaberite datum odlaska.`;
+        return;
+      }
+
+      const nights = diffDays(checkIn, checkOut);
+      summaryEl.textContent = `${formatSr(checkIn)} → ${formatSr(checkOut)} · ${nightsLabel(nights)} · ${nights * price} €`;
+    };
+
+    const selectDate = (date: string) => {
+      if (!ready || date < today || blocked.has(date)) return;
+      showMessage('');
+
+      if (!checkIn || checkOut || date <= checkIn) {
+        checkIn = date;
+        checkOut = null;
+        updateSummary();
+        render();
+        return;
+      }
+
+      const nights = nightsBetween(checkIn, date);
+      if (nights.length > 30) {
+        showMessage('Najduži boravak je 30 noći. Izaberite kraći period.');
+        return;
+      }
+      const unavailable = nights.find((night) => blocked.has(night));
+      if (unavailable) {
+        showMessage(`Period sadrži zauzet datum (${formatSr(unavailable)}). Izaberite drugi termin.`);
+        return;
+      }
+
+      checkOut = date;
+      updateSummary();
+      render();
+    };
+
+    const renderMonth = (year: number, month: number): HTMLElement => {
+      const wrapper = document.createElement('div');
+      const label = document.createElement('p');
+      label.className = 'mb-2 text-center text-sm font-semibold first-letter:uppercase';
+      label.textContent = monthLabel(year, month);
+      wrapper.appendChild(label);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-7 gap-1 text-center';
+
+      for (const day of weekdayLabels) {
+        const header = document.createElement('span');
+        header.className = 'pb-1 text-[10px] font-semibold uppercase tracking-wide text-ink-soft';
+        header.textContent = day;
+        grid.appendChild(header);
+      }
+
+      const first = new Date(Date.UTC(year, month, 1));
+      const leading = (first.getUTCDay() + 6) % 7;
+      for (let index = 0; index < leading; index += 1) {
+        grid.appendChild(document.createElement('span'));
+      }
+
+      const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const iso = toIso(new Date(Date.UTC(year, month, day)));
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = String(day);
+        button.className =
+          'flex h-10 w-full items-center justify-center rounded-xl text-sm transition';
+
+        const isPast = iso < today;
+        const isBlocked = blocked.has(iso);
+        const isStart = checkIn === iso;
+        const isEnd = checkOut === iso;
+        const inRange =
+          Boolean(checkIn && checkOut) && iso > checkIn! && iso < checkOut!;
+
+        if (isPast || isBlocked) {
+          button.disabled = true;
+          button.className += isBlocked
+            ? ' cursor-not-allowed text-ink-soft/35 line-through'
+            : ' cursor-not-allowed text-ink-soft/25';
+          button.setAttribute(
+            'aria-label',
+            `${formatSr(iso)} — ${isBlocked ? 'zauzeto' : 'prošli datum'}`,
+          );
+        } else {
+          button.className += ' hover:bg-sand';
+          button.setAttribute('aria-label', `${formatSr(iso)} — slobodno`);
+          button.addEventListener('click', () => selectDate(iso));
+        }
+
+        if (isStart || isEnd) {
+          button.className += ' bg-forest font-semibold text-cream hover:bg-forest';
+          button.setAttribute('aria-pressed', 'true');
+        } else if (inRange) {
+          button.className += ' bg-sand text-forest';
+        }
+
+        if (iso === today) {
+          button.className += ' ring-1 ring-clay/60';
+        }
+
+        grid.appendChild(button);
+      }
+
+      wrapper.appendChild(grid);
+      return wrapper;
+    };
+
+    const render = () => {
+      monthsEl.innerHTML = '';
+      const first = parseIso(today);
+      first.setUTCDate(1);
+      const start = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + offset, 1));
+      monthsEl.appendChild(renderMonth(start.getUTCFullYear(), start.getUTCMonth()));
+
+      const second = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 1));
+      const secondIso = toIso(second);
+      if (secondIso <= maxDate) {
+        monthsEl.appendChild(renderMonth(second.getUTCFullYear(), second.getUTCMonth()));
+      }
+
+      if (prevButton) prevButton.disabled = offset <= 0;
+      if (nextButton) nextButton.disabled = addMonths(today, offset + 2) > maxDate;
+    };
+
+    const load = async () => {
+      try {
+        const response = await fetch(
+          `${apiBase}/availability?unit=${encodeURIComponent(unitId)}&from=${today}&to=${maxDate}`,
+          { headers: { Accept: 'application/json' } },
+        );
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = (await response.json()) as { blocked?: string[]; price?: number };
+        for (const date of data.blocked ?? []) {
+          if (ISO_DATE.test(date)) blocked.add(date);
+        }
+        ready = true;
+        statusEl.textContent = 'Zeleni datumi su slobodni';
+        render();
+        updateSummary();
+      } catch (error) {
+        console.error('availability_failed', error);
+        statusEl.textContent = 'Kalendar trenutno nije dostupan';
+        showMessage(
+          'Ne možemo da učitamo kalendar. Pošaljite upit telefonom ili emailom, ili pokušajte kasnije.',
+        );
+        ready = false;
+        render();
+      }
+    };
+
+    prevButton?.addEventListener('click', () => {
+      offset = Math.max(0, offset - 1);
+      render();
+    });
+
+    nextButton?.addEventListener('click', () => {
+      offset = Math.min(16, offset + 1);
+      render();
+    });
+
+    const clearErrors = () => {
+      root.querySelectorAll<HTMLElement>('[data-error-for]').forEach((element) => {
+        element.textContent = '';
+        element.classList.add('hidden');
+      });
+      if (formMessage) {
+        formMessage.textContent = '';
+        formMessage.classList.add('hidden');
+      }
+    };
+
+    const showFieldError = (field: string, message: string) => {
+      const target = root.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
+      if (target) {
+        target.textContent = message;
+        target.classList.remove('hidden');
+        return true;
+      }
+      return false;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      if (!checkIn || !checkOut) {
+        showMessage('Izaberite datum dolaska i odlaska u kalendaru.');
+        return;
+      }
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const formData = new FormData(form);
+      const payload = {
+        unitId,
+        checkIn,
+        checkOut,
+        guests: Number(formData.get('guests') ?? 1),
+        name: String(formData.get('name') ?? '').trim(),
+        email: String(formData.get('email') ?? '').trim(),
+        phone: String(formData.get('phone') ?? '').trim(),
+        message: String(formData.get('message') ?? '').trim(),
+        consent: formData.get('consent') === 'on',
+        website: String(formData.get('website') ?? ''),
+      };
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Šaljem…';
+
+      try {
+        const response = await fetch(`${apiBase}/booking-requests`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = (await response.json().catch(() => ({}))) as {
+          error?: string;
+          details?: Record<string, string>;
+          id?: string;
+        };
+
+        if (!response.ok) {
+          if (data.details) {
+            for (const [field, message] of Object.entries(data.details)) {
+              showFieldError(field, message);
+            }
+          }
+          if (formMessage) {
+            formMessage.textContent =
+              data.error ?? 'Zahtev nije poslat. Proverite podatke i pokušajte ponovo.';
+            formMessage.classList.remove('hidden');
+          }
+          submitButton.textContent = 'Pošalji zahtev';
+          updateSummary();
+          return;
+        }
+
+        const nights = diffDays(checkIn, checkOut);
+        root.querySelector<HTMLElement>('[data-success-ref]')!.textContent = data.id ?? '';
+        root.querySelector<HTMLElement>('[data-success-dates]')!.textContent =
+          `${formatSr(checkIn)} → ${formatSr(checkOut)}`;
+        root.querySelector<HTMLElement>('[data-success-total]')!.textContent =
+          `${nights * price} €`;
+
+        form.hidden = true;
+        successEl.hidden = false;
+        successEl.focus();
+
+        const tracker = window as unknown as { dataLayer?: unknown[] };
+        tracker.dataLayer = tracker.dataLayer || [];
+        tracker.dataLayer.push({
+          event: 'booking_request',
+          unit: unitId,
+          value: nights * price,
+          currency: 'EUR',
+          nights,
+        });
+      } catch (error) {
+        console.error('booking_submit_failed', error);
+        if (formMessage) {
+          formMessage.textContent =
+            'Veza nije uspela. Proverite internet i pokušajte ponovo ili nas pozovite.';
+          formMessage.classList.remove('hidden');
+        }
+        submitButton.textContent = 'Pošalji zahtev';
+        updateSummary();
+      }
+    });
+
+    root.querySelector<HTMLButtonElement>('[data-booking-reset]')?.addEventListener('click', () => {
+      form.reset();
+      form.hidden = false;
+      successEl.hidden = true;
+      submitButton.textContent = 'Pošalji zahtev';
+      checkIn = null;
+      checkOut = null;
+      if (guestsSelect) guestsSelect.value = String(Math.min(2, capacity));
+      updateSummary();
+      render();
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    render();
+    void load();
+  });
+</script>

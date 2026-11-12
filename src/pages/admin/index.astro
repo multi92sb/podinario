@@ -1,0 +1,832 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/Container.astro';
+import { site } from '../../lib/site';
+---
+
+<BaseLayout
+  title="Admin panel"
+  description="Upravljanje zahtevima i kalendarom dostupnosti."
+  noindex
+>
+  <header class="border-b border-ink/10 bg-paper">
+    <Container class="flex h-20 items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3">
+        <span class="grid size-10 place-items-center rounded-full bg-forest font-display text-xl text-cream" aria-hidden="true">P</span>
+        <span class="leading-tight">
+          <span class="block font-display text-xl">{site.name}</span>
+          <span class="block text-[10px] font-semibold uppercase tracking-[0.26em] text-ink-soft">Admin panel</span>
+        </span>
+      </a>
+      <div class="flex items-center gap-3">
+        <a href="/" class="text-xs font-semibold text-ink-soft transition hover:text-forest">Nazad na sajt</a>
+        <button
+          type="button"
+          data-logout
+          hidden
+          class="rounded-full border border-forest/25 px-4 py-2 text-xs font-semibold text-forest transition hover:bg-sand"
+        >
+          Odjava
+        </button>
+      </div>
+    </Container>
+  </header>
+
+  <main id="main" class="min-h-[70vh]">
+    <Container class="py-10 sm:py-14">
+      <section data-login class="mx-auto max-w-md">
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-clay-dark">Pristup</p>
+        <h1 class="mt-3 text-3xl">Prijava za domaćina</h1>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          Zahtevi za rezervaciju i kalendar dostupnosti.
+        </p>
+
+        <form data-login-form class="mt-8 space-y-4 rounded-3xl bg-paper p-6 shadow-card ring-1 ring-ink/5" novalidate>
+          <div>
+            <label for="admin-email" class="block text-xs font-medium text-ink-soft">Email</label>
+            <input
+              id="admin-email"
+              name="email"
+              type="email"
+              autocomplete="username"
+              required
+              class="mt-1 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm"
+            />
+          </div>
+          <div>
+            <label for="admin-password" class="block text-xs font-medium text-ink-soft">Lozinka</label>
+            <input
+              id="admin-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              minlength="8"
+              class="mt-1 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm"
+            />
+          </div>
+          <p data-login-error class="hidden rounded-xl border border-clay/30 bg-clay/10 px-3 py-2 text-sm text-clay-dark" role="alert"></p>
+          <button
+            type="submit"
+            class="w-full rounded-full bg-forest px-5 py-3 text-sm font-semibold text-cream transition hover:bg-forest-deep disabled:opacity-60"
+          >
+            Prijavi se
+          </button>
+        </form>
+      </section>
+
+      <section data-dashboard hidden>
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-clay-dark">Pregled</p>
+            <h1 class="mt-2 text-3xl">Zahtevi i kalendar</h1>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="rounded-full bg-paper px-4 py-2 shadow-sm ring-1 ring-ink/10">
+              Na čekanju: <strong data-stat-pending>0</strong>
+            </span>
+            <span class="rounded-full bg-paper px-4 py-2 shadow-sm ring-1 ring-ink/10">
+              Potvrđeno: <strong data-stat-confirmed>0</strong>
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-8 inline-flex rounded-full bg-sand/60 p-1" role="tablist" aria-label="Admin sekcije">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-tab="requests"
+            class="rounded-full px-5 py-2 text-sm font-semibold transition data-[active=true]:bg-paper data-[active=true]:text-forest data-[active=true]:shadow-sm"
+            data-active="true"
+          >
+            Zahtevi
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-tab="calendar"
+            class="rounded-full px-5 py-2 text-sm font-semibold transition data-[active=true]:bg-paper data-[active=true]:text-forest data-[active=true]:shadow-sm"
+          >
+            Kalendar
+          </button>
+        </div>
+
+        <div data-panel="requests" class="mt-6">
+          <div class="flex flex-wrap items-center gap-2" data-status-filters>
+            <button type="button" data-status="" data-active="true" class="rounded-full border border-ink/10 px-4 py-2 text-xs font-semibold transition data-[active=true]:bg-forest data-[active=true]:text-cream">Svi</button>
+            <button type="button" data-status="PENDING" class="rounded-full border border-ink/10 px-4 py-2 text-xs font-semibold transition data-[active=true]:bg-forest data-[active=true]:text-cream">Na čekanju</button>
+            <button type="button" data-status="CONFIRMED" class="rounded-full border border-ink/10 px-4 py-2 text-xs font-semibold transition data-[active=true]:bg-forest data-[active=true]:text-cream">Potvrđeni</button>
+            <button type="button" data-status="DECLINED" class="rounded-full border border-ink/10 px-4 py-2 text-xs font-semibold transition data-[active=true]:bg-forest data-[active=true]:text-cream">Odbijeni</button>
+            <button type="button" data-status="CANCELLED" class="rounded-full border border-ink/10 px-4 py-2 text-xs font-semibold transition data-[active=true]:bg-forest data-[active=true]:text-cream">Otkazani</button>
+          </div>
+
+          <p data-requests-empty hidden class="mt-8 rounded-3xl bg-paper p-8 text-center text-sm text-ink-soft shadow-card ring-1 ring-ink/5">
+            Nema zahteva u ovoj kategoriji.
+          </p>
+          <div data-requests-list class="mt-6 space-y-4"></div>
+        </div>
+
+        <div data-panel="calendar" class="mt-6" hidden>
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+            <div class="rounded-3xl bg-paper p-4 shadow-card ring-1 ring-ink/5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <label class="flex items-center gap-2 text-xs font-medium text-ink-soft">
+                  Apartman
+                  <select data-admin-unit class="rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm text-ink"></select>
+                </label>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-admin-prev class="grid size-10 place-items-center rounded-full border border-ink/10 text-forest transition hover:bg-sand disabled:opacity-40" aria-label="Prethodni meseci">←</button>
+                  <button type="button" data-admin-next class="grid size-10 place-items-center rounded-full border border-ink/10 text-forest transition hover:bg-sand disabled:opacity-40" aria-label="Sledeći meseci">→</button>
+                </div>
+              </div>
+
+              <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2" data-admin-months></div>
+
+              <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-ink/10 pt-4 text-[11px] text-ink-soft">
+                <span class="inline-flex items-center gap-2"><span class="size-3 rounded-full bg-forest" aria-hidden="true"></span> Izabrano</span>
+                <span class="inline-flex items-center gap-2"><span class="size-3 rounded-full bg-clay/70" aria-hidden="true"></span> Rezervisano</span>
+                <span class="inline-flex items-center gap-2"><span class="size-3 rounded-full bg-ink/25" aria-hidden="true"></span> Zatvoreno</span>
+              </div>
+
+              <p data-admin-cal-message class="mt-4 hidden rounded-2xl border border-clay/30 bg-clay/10 px-4 py-3 text-sm text-clay-dark" role="status" aria-live="polite"></p>
+              <p data-admin-cal-summary class="mt-4 rounded-2xl bg-sand/50 px-4 py-3 text-sm">Izaberite slobodne datume za zatvaranje.</p>
+            </div>
+
+            <div class="space-y-6">
+              <form data-closure-form class="rounded-3xl bg-paper p-6 shadow-card ring-1 ring-ink/5" novalidate>
+                <h2 class="text-lg">Zatvori datume</h2>
+                <p class="mt-1 text-xs leading-relaxed text-ink-soft">
+                  Za odmor domaćina, renoviranje ili periode kada jedinica nije u ponudi.
+                </p>
+
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="closure-start" class="block text-xs font-medium text-ink-soft">Od</label>
+                    <input id="closure-start" name="start" type="date" readonly class="mt-1 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm" />
+                  </div>
+                  <div>
+                    <label for="closure-end" class="block text-xs font-medium text-ink-soft">Do</label>
+                    <input id="closure-end" name="end" type="date" readonly class="mt-1 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm" />
+                  </div>
+                </div>
+
+                <div class="mt-3">
+                  <label for="closure-note" class="block text-xs font-medium text-ink-soft">Napomena (opciono)</label>
+                  <input id="closure-note" name="note" type="text" maxlength="200" placeholder="npr. Renoviranje kupatila" class="mt-1 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm" />
+                </div>
+
+                <p data-closure-message class="mt-3 hidden rounded-xl border border-clay/30 bg-clay/10 px-3 py-2 text-sm text-clay-dark" role="alert"></p>
+
+                <button type="submit" data-closure-submit class="mt-4 w-full rounded-full bg-forest px-5 py-3 text-sm font-semibold text-cream transition hover:bg-forest-deep disabled:opacity-50" disabled>
+                  Zatvori izabrane datume
+                </button>
+              </form>
+
+              <div class="rounded-3xl bg-paper p-6 shadow-card ring-1 ring-ink/5">
+                <h2 class="text-lg">Aktivna zatvaranja</h2>
+                <ul data-closures-list class="mt-4 space-y-3 text-sm"></ul>
+                <p data-closures-empty class="mt-3 text-xs text-ink-soft">Nema zatvaranja za ovaj apartman.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p data-toast hidden class="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-forest px-6 py-3 text-sm font-medium text-cream shadow-soft" role="status" aria-live="polite"></p>
+      </section>
+    </Container>
+  </main>
+
+  <dialog data-decline-dialog class="m-auto w-[min(94vw,34rem)] rounded-3xl bg-paper p-0 shadow-soft">
+    <form method="dialog" class="p-6" data-decline-form>
+      <h2 class="text-xl">Odbij zahtev</h2>
+      <p data-decline-summary class="mt-2 text-sm text-ink-soft"></p>
+      <label for="decline-reason" class="mt-4 block text-xs font-medium text-ink-soft">Napomena gostu (opciono)</label>
+      <textarea id="decline-reason" rows="3" maxlength="500" class="mt-1 w-full rounded-xl border border-ink/15 bg-cream px-3 py-2 text-sm"></textarea>
+      <p data-decline-error class="mt-2 hidden text-sm text-clay-dark" role="alert"></p>
+      <div class="mt-5 flex justify-end gap-3">
+        <button type="button" data-decline-cancel class="rounded-full border border-ink/15 px-5 py-2 text-sm font-semibold">Otkaži</button>
+        <button type="button" data-decline-confirm class="rounded-full bg-clay px-5 py-2 text-sm font-semibold text-cream">Odbij zahtev</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    interface AdminBooking {
+      id: string;
+      unitId: string;
+      unitName: string;
+      checkIn: string;
+      checkOut: string;
+      nightsCount: number;
+      guests: number;
+      name: string;
+      email: string;
+      phone: string;
+      message: string;
+      status: 'PENDING' | 'CONFIRMED' | 'DECLINED' | 'CANCELLED';
+      total: number;
+      currency: string;
+      createdAt: string;
+      declineReason?: string;
+    }
+
+    interface Closure {
+      id: string;
+      unitId: string;
+      start: string;
+      end: string;
+      note: string;
+      nights: string[];
+    }
+
+    interface CalendarNight {
+      date: string;
+      kind: 'BOOKING' | 'CLOSURE';
+      refId: string;
+      summary: string;
+    }
+
+    const UNITS = [
+      { id: 'ap4', name: 'Apartman 4' },
+      { id: 'ap2', name: 'Apartman 2' },
+      { id: 'ap1', name: 'Apartman 1' },
+      { id: 'ap5', name: 'Apartman 5' },
+      { id: 'studio', name: 'Studio' },
+    ];
+
+    const API = '/api';
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    const pad = (value: number) => String(value).padStart(2, '0');
+    const parseIso = (value: string): Date => {
+      const [year, month, day] = value.split('-').map(Number);
+      return new Date(Date.UTC(year, month - 1, day));
+    };
+    const toIso = (date: Date): string =>
+      `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
+    const addDays = (iso: string, days: number): string =>
+      toIso(new Date(parseIso(iso).getTime() + days * DAY_MS));
+    const diffDays = (from: string, to: string): number =>
+      Math.round((parseIso(to).getTime() - parseIso(from).getTime()) / DAY_MS);
+    const addMonths = (iso: string, months: number): string => {
+      const date = parseIso(iso);
+      const day = date.getUTCDate();
+      date.setUTCDate(1);
+      date.setUTCMonth(date.getUTCMonth() + months);
+      const last = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
+      date.setUTCDate(Math.min(day, last));
+      return toIso(date);
+    };
+    const todayIso = (): string =>
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Europe/Belgrade',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(new Date());
+    const formatSr = (iso: string): string => {
+      const date = new Date(parseIso(iso).getTime() + 12 * 60 * 60 * 1000);
+      return new Intl.DateTimeFormat('sr-Latn-RS', {
+        timeZone: 'UTC',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }).format(date);
+    };
+    const formatShort = (iso: string): string => {
+      const date = new Date(parseIso(iso).getTime() + 12 * 60 * 60 * 1000);
+      return new Intl.DateTimeFormat('sr-Latn-RS', {
+        timeZone: 'UTC',
+        day: 'numeric',
+        month: 'numeric',
+        year: 'numeric',
+      }).format(date);
+    };
+    const monthLabel = (year: number, month: number): string =>
+      new Intl.DateTimeFormat('sr-Latn-RS', {
+        timeZone: 'UTC',
+        month: 'long',
+        year: 'numeric',
+      }).format(new Date(Date.UTC(year, month, 1)));
+    const nightsLabel = (count: number): string => `${count} ${count === 1 ? 'noć' : 'noći'}`;
+
+    const el = <K extends keyof HTMLElementTagNameMap>(
+      tag: K,
+      className = '',
+      text = '',
+    ): HTMLElementTagNameMap[K] => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    };
+
+    const statusLabel: Record<AdminBooking['status'], string> = {
+      PENDING: 'Na čekanju',
+      CONFIRMED: 'Potvrđeno',
+      DECLINED: 'Odbijeno',
+      CANCELLED: 'Otkazano',
+    };
+
+    const statusClass: Record<AdminBooking['status'], string> = {
+      PENDING: 'bg-gold/20 text-clay-dark',
+      CONFIRMED: 'bg-forest/10 text-forest',
+      DECLINED: 'bg-clay/15 text-clay-dark',
+      CANCELLED: 'bg-ink/10 text-ink-soft',
+    };
+
+    const loginSection = document.querySelector<HTMLElement>('[data-login]');
+    const dashboard = document.querySelector<HTMLElement>('[data-dashboard]');
+    const loginForm = document.querySelector<HTMLFormElement>('[data-login-form]');
+    const loginError = document.querySelector<HTMLElement>('[data-login-error]');
+    const logoutButton = document.querySelector<HTMLButtonElement>('[data-logout]');
+    const requestsList = document.querySelector<HTMLElement>('[data-requests-list]');
+    const requestsEmpty = document.querySelector<HTMLElement>('[data-requests-empty]');
+    const toastEl = document.querySelector<HTMLElement>('[data-toast]');
+    const declineDialog = document.querySelector<HTMLDialogElement>('[data-decline-dialog]');
+    const declineSummary = document.querySelector<HTMLElement>('[data-decline-summary]');
+    const declineReason = document.querySelector<HTMLTextAreaElement>('#decline-reason');
+    const declineError = document.querySelector<HTMLElement>('[data-decline-error]');
+    const declineConfirm = document.querySelector<HTMLButtonElement>('[data-decline-confirm]');
+    const declineCancel = document.querySelector<HTMLButtonElement>('[data-decline-cancel]');
+
+    let bookings: AdminBooking[] = [];
+    let statusFilter = '';
+    let declineTarget: AdminBooking | null = null;
+
+    const showToast = (message: string) => {
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.hidden = false;
+      window.setTimeout(() => {
+        toastEl.hidden = true;
+      }, 4000);
+    };
+
+    const api = async <T,>(path: string, options: RequestInit = {}): Promise<T> => {
+      const response = await fetch(`${API}${path}`, {
+        ...options,
+        credentials: 'include',
+        headers: {
+          Accept: 'application/json',
+          ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+          ...(options.headers ?? {}),
+        },
+      });
+      const data = (await response.json().catch(() => ({}))) as T & { error?: string };
+      if (!response.ok) throw new Error(data.error ?? `HTTP ${response.status}`);
+      return data;
+    };
+
+    const setLoggedIn = (loggedIn: boolean) => {
+      if (loginSection) loginSection.hidden = loggedIn;
+      if (dashboard) dashboard.hidden = !loggedIn;
+      if (logoutButton) logoutButton.hidden = !loggedIn;
+    };
+
+    const loadBookings = async () => {
+      const data = await api<{ bookings: AdminBooking[] }>('/admin/bookings');
+      bookings = data.bookings;
+      const pending = bookings.filter((booking) => booking.status === 'PENDING').length;
+      const confirmed = bookings.filter((booking) => booking.status === 'CONFIRMED').length;
+      const pendingEl = document.querySelector('[data-stat-pending]');
+      const confirmedEl = document.querySelector('[data-stat-confirmed]');
+      if (pendingEl) pendingEl.textContent = String(pending);
+      if (confirmedEl) confirmedEl.textContent = String(confirmed);
+      renderBookings();
+    };
+
+    const actionButton = (label: string, className: string, onClick: () => void) => {
+      const button = el('button', className, label);
+      button.type = 'button';
+      button.addEventListener('click', onClick);
+      return button;
+    };
+
+    const renderBookings = () => {
+      if (!requestsList) return;
+      requestsList.innerHTML = '';
+      const filtered = statusFilter
+        ? bookings.filter((booking) => booking.status === statusFilter)
+        : bookings;
+
+      if (requestsEmpty) requestsEmpty.hidden = filtered.length > 0;
+
+      for (const booking of filtered) {
+        const card = el('article', 'rounded-3xl bg-paper p-5 shadow-card ring-1 ring-ink/5');
+
+        const top = el('div', 'flex flex-col justify-between gap-3 sm:flex-row sm:items-start');
+        const titleWrap = el('div');
+        const meta = el('p', 'text-[11px] uppercase tracking-[0.14em] text-ink-soft',
+          `${booking.unitName} · ${formatShort(booking.createdAt.slice(0, 10))}`);
+        const name = el('h2', 'mt-1 text-xl', booking.name);
+        titleWrap.append(meta, name);
+
+        const badge = el('span', `rounded-full px-3 py-1 text-[11px] font-semibold ${statusClass[booking.status]}`, statusLabel[booking.status]);
+        top.append(titleWrap, badge);
+        card.appendChild(top);
+
+        const details = el('p', 'mt-3 text-sm text-ink-soft',
+          `${formatSr(booking.checkIn)} → ${formatSr(booking.checkOut)} · ${nightsLabel(booking.nightsCount)} · ${booking.guests} gostiju · ${booking.total} €`);
+        card.appendChild(details);
+
+        const contact = el('p', 'mt-2 text-sm');
+        const emailLink = el('a', 'text-forest underline underline-offset-4', booking.email);
+        emailLink.href = `mailto:${booking.email}`;
+        const sep = document.createTextNode(' · ');
+        const phoneLink = el('a', 'text-forest underline underline-offset-4', booking.phone);
+        phoneLink.href = `tel:${booking.phone.replace(/\s/g, '')}`;
+        contact.append(emailLink, sep, phoneLink);
+        card.appendChild(contact);
+
+        const ref = el('p', 'mt-1 font-mono text-[11px] text-ink-soft', booking.id);
+        card.appendChild(ref);
+
+        if (booking.message) {
+          const message = el('p', 'mt-3 whitespace-pre-wrap rounded-2xl bg-cream px-4 py-3 text-sm text-ink-soft', booking.message);
+          card.appendChild(message);
+        }
+
+        if (booking.status === 'DECLINED' && booking.declineReason) {
+          card.appendChild(el('p', 'mt-2 text-xs text-ink-soft', `Napomena: ${booking.declineReason}`));
+        }
+
+        if (booking.status === 'PENDING' || booking.status === 'CONFIRMED') {
+          const actions = el('div', 'mt-4 flex flex-wrap gap-2');
+          if (booking.status === 'PENDING') {
+            actions.append(
+              actionButton('Potvrdi', 'rounded-full bg-forest px-4 py-2 text-xs font-semibold text-cream transition hover:bg-forest-deep disabled:opacity-50', () => approve(booking)),
+              actionButton('Odbij', 'rounded-full border border-ink/15 px-4 py-2 text-xs font-semibold text-ink-soft transition hover:bg-sand', () => openDecline(booking)),
+            );
+          } else {
+            actions.append(
+              actionButton('Otkaži rezervaciju', 'rounded-full border border-clay/40 px-4 py-2 text-xs font-semibold text-clay-dark transition hover:bg-clay/10', () => cancelBooking(booking)),
+            );
+          }
+          card.appendChild(actions);
+        }
+
+        requestsList.appendChild(card);
+      }
+    };
+
+    const approve = async (booking: AdminBooking) => {
+      try {
+        await api(`/admin/bookings/${booking.id}/approve`, { method: 'POST', body: '{}' });
+        showToast('Rezervacija je potvrđena i datumi su blokirani.');
+        await loadBookings();
+        await loadCalendar();
+      } catch (error) {
+        showToast((error as Error).message);
+      }
+    };
+
+    const openDecline = (booking: AdminBooking) => {
+      declineTarget = booking;
+      if (declineSummary) {
+        declineSummary.textContent = `${booking.name} · ${booking.unitName} · ${formatShort(booking.checkIn)}–${formatShort(booking.checkOut)}`;
+      }
+      if (declineReason) declineReason.value = '';
+      if (declineError) declineError.classList.add('hidden');
+      declineDialog?.showModal();
+    };
+
+    declineConfirm?.addEventListener('click', async () => {
+      if (!declineTarget) return;
+      try {
+        await api(`/admin/bookings/${declineTarget.id}/decline`, {
+          method: 'POST',
+          body: JSON.stringify({ reason: declineReason?.value.trim() ?? '' }),
+        });
+        declineDialog?.close();
+        declineTarget = null;
+        showToast('Zahtev je odbijen i gost je obavešten.');
+        await loadBookings();
+      } catch (error) {
+        if (declineError) {
+          declineError.textContent = (error as Error).message;
+          declineError.classList.remove('hidden');
+        }
+      }
+    });
+
+    declineCancel?.addEventListener('click', () => declineDialog?.close());
+
+    const cancelBooking = async (booking: AdminBooking) => {
+      if (!window.confirm(`Otkazati rezervaciju ${booking.id} i osloboditi datume?`)) return;
+      try {
+        await api(`/admin/bookings/${booking.id}/cancel`, { method: 'POST', body: '{}' });
+        showToast('Rezervacija je otkazana, datumi su slobodni.');
+        await loadBookings();
+        await loadCalendar();
+      } catch (error) {
+        showToast((error as Error).message);
+      }
+    };
+
+    // Calendar state
+    const unitSelect = document.querySelector<HTMLSelectElement>('[data-admin-unit]');
+    const monthsEl = document.querySelector<HTMLElement>('[data-admin-months]');
+    const calMessage = document.querySelector<HTMLElement>('[data-admin-cal-message]');
+    const calSummary = document.querySelector<HTMLElement>('[data-admin-cal-summary]');
+    const closureForm = document.querySelector<HTMLFormElement>('[data-closure-form]');
+    const closureStart = document.querySelector<HTMLInputElement>('#closure-start');
+    const closureEnd = document.querySelector<HTMLInputElement>('#closure-end');
+    const closureNote = document.querySelector<HTMLInputElement>('#closure-note');
+    const closureMessage = document.querySelector<HTMLElement>('[data-closure-message]');
+    const closureSubmit = document.querySelector<HTMLButtonElement>('[data-closure-submit]');
+    const closuresList = document.querySelector<HTMLElement>('[data-closures-list]');
+    const closuresEmpty = document.querySelector<HTMLElement>('[data-closures-empty]');
+    const adminPrev = document.querySelector<HTMLButtonElement>('[data-admin-prev]');
+    const adminNext = document.querySelector<HTMLButtonElement>('[data-admin-next]');
+
+    let calendarUnit = UNITS[0].id;
+    let calendarOffset = 0;
+    let calendarNights = new Map<string, CalendarNight>();
+    let calendarClosures: Closure[] = [];
+    let rangeStart: string | null = null;
+    let rangeEnd: string | null = null;
+
+    if (unitSelect) {
+      for (const unit of UNITS) {
+        const option = document.createElement('option');
+        option.value = unit.id;
+        option.textContent = unit.name;
+        unitSelect.appendChild(option);
+      }
+    }
+
+    const calendarMessage = (message: string) => {
+      if (!calMessage) return;
+      calMessage.textContent = message;
+      calMessage.classList.toggle('hidden', !message);
+    };
+
+    const rangeNights = (start: string, end: string): string[] => {
+      const nights: string[] = [];
+      for (let index = 0; index < diffDays(start, end); index += 1) {
+        nights.push(addDays(start, index));
+      }
+      return nights;
+    };
+
+    const updateClosureForm = () => {
+      if (closureStart) closureStart.value = rangeStart ?? '';
+      if (closureEnd) closureEnd.value = rangeEnd ?? '';
+      if (closureSubmit) closureSubmit.disabled = !(rangeStart && rangeEnd);
+      if (calSummary) {
+        calSummary.textContent =
+          rangeStart && rangeEnd
+            ? `${formatSr(rangeStart)} → ${formatSr(rangeEnd)} · ${nightsLabel(diffDays(rangeStart, rangeEnd))}`
+            : 'Izaberite slobodne datume za zatvaranje.';
+      }
+    };
+
+    const selectCalendarDate = (date: string) => {
+      if (calendarNights.has(date)) return;
+      calendarMessage('');
+
+      if (!rangeStart || rangeEnd || date <= rangeStart) {
+        rangeStart = date;
+        rangeEnd = null;
+      } else {
+        const nights = rangeNights(rangeStart, date);
+        const taken = nights.find((night) => calendarNights.has(night));
+        if (taken) {
+          calendarMessage(`Opseg sadrži zauzet datum (${formatSr(taken)}).`);
+          return;
+        }
+        rangeEnd = date;
+      }
+      updateClosureForm();
+      renderCalendarMonths();
+    };
+
+    const renderAdminMonth = (year: number, month: number): HTMLElement => {
+      const wrapper = el('div');
+      const label = el('p', 'mb-2 text-center text-sm font-semibold first-letter:uppercase', monthLabel(year, month));
+      wrapper.appendChild(label);
+
+      const grid = el('div', 'grid grid-cols-7 gap-1 text-center');
+      for (const day of ['pon', 'uto', 'sre', 'čet', 'pet', 'sub', 'ned']) {
+        grid.appendChild(el('span', 'pb-1 text-[10px] font-semibold uppercase tracking-wide text-ink-soft', day));
+      }
+
+      const first = new Date(Date.UTC(year, month, 1));
+      const leading = (first.getUTCDay() + 6) % 7;
+      for (let index = 0; index < leading; index += 1) grid.appendChild(el('span'));
+
+      const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const iso = toIso(new Date(Date.UTC(year, month, day)));
+        const night = calendarNights.get(iso);
+        const button = el('button', 'flex h-10 w-full items-center justify-center rounded-xl text-sm transition', String(day));
+        button.type = 'button';
+
+        if (night) {
+          button.disabled = true;
+          button.className += night.kind === 'BOOKING'
+            ? ' cursor-not-allowed bg-clay/15 text-clay-dark'
+            : ' cursor-not-allowed bg-ink/10 text-ink-soft';
+          button.title = night.summary;
+          button.setAttribute('aria-label', `${formatSr(iso)} — ${night.kind === 'BOOKING' ? 'rezervisano' : 'zatvoreno'}: ${night.summary}`);
+        } else {
+          button.className += ' hover:bg-sand';
+          button.setAttribute('aria-label', `${formatSr(iso)} — slobodno`);
+          button.addEventListener('click', () => selectCalendarDate(iso));
+        }
+
+        if (iso === rangeStart || iso === rangeEnd) {
+          button.className += ' bg-forest font-semibold text-cream hover:bg-forest';
+        } else if (rangeStart && rangeEnd && iso > rangeStart && iso < rangeEnd) {
+          button.className += ' bg-sand text-forest';
+        }
+
+        if (iso === todayIso()) button.className += ' ring-1 ring-clay/60';
+        grid.appendChild(button);
+      }
+
+      wrapper.appendChild(grid);
+      return wrapper;
+    };
+
+    const renderCalendarMonths = () => {
+      if (!monthsEl) return;
+      monthsEl.innerHTML = '';
+      const today = todayIso();
+      const base = parseIso(today);
+      base.setUTCDate(1);
+      const start = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth() + calendarOffset, 1));
+      monthsEl.appendChild(renderAdminMonth(start.getUTCFullYear(), start.getUTCMonth()));
+      const second = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 1));
+      monthsEl.appendChild(renderAdminMonth(second.getUTCFullYear(), second.getUTCMonth()));
+      if (adminPrev) adminPrev.disabled = calendarOffset <= 0;
+      if (adminNext) adminNext.disabled = calendarOffset >= 10;
+    };
+
+    const renderClosures = () => {
+      if (!closuresList) return;
+      closuresList.innerHTML = '';
+      if (closuresEmpty) closuresEmpty.hidden = calendarClosures.length > 0;
+
+      for (const closure of calendarClosures) {
+        const item = el('li', 'flex items-start justify-between gap-3 rounded-2xl bg-cream px-3 py-2');
+        const text = el('div');
+        text.append(
+          el('p', 'font-medium', `${formatShort(closure.start)} – ${formatShort(closure.end)}`),
+          el('p', 'text-xs text-ink-soft', closure.note || 'Zatvoreno'),
+        );
+        const remove = actionButton('Otvori', 'shrink-0 rounded-full border border-ink/15 px-3 py-1 text-[11px] font-semibold text-ink-soft transition hover:bg-sand', async () => {
+          if (!window.confirm('Ponovo otvoriti ove datume?')) return;
+          try {
+            await api(`/admin/units/${calendarUnit}/closures/${closure.id}`, { method: 'DELETE' });
+            showToast('Datumi su ponovo otvoreni.');
+            await loadCalendar();
+          } catch (error) {
+            showToast((error as Error).message);
+          }
+        });
+        item.append(text, remove);
+        closuresList.appendChild(item);
+      }
+    };
+
+    const loadCalendar = async () => {
+      if (!monthsEl || dashboard?.hidden) return;
+      try {
+        const from = todayIso();
+        const to = addMonths(from, 12);
+        const data = await api<{ nights: CalendarNight[]; closures: Closure[] }>(
+          `/admin/units/${calendarUnit}/calendar?from=${from}&to=${to}`,
+        );
+        calendarNights = new Map(data.nights.map((night) => [night.date, night]));
+        calendarClosures = data.closures;
+        renderCalendarMonths();
+        renderClosures();
+      } catch (error) {
+        calendarMessage((error as Error).message);
+      }
+    };
+
+    unitSelect?.addEventListener('change', () => {
+      calendarUnit = unitSelect.value;
+      calendarOffset = 0;
+      rangeStart = null;
+      rangeEnd = null;
+      updateClosureForm();
+      void loadCalendar();
+    });
+
+    adminPrev?.addEventListener('click', () => {
+      calendarOffset = Math.max(0, calendarOffset - 1);
+      renderCalendarMonths();
+    });
+
+    adminNext?.addEventListener('click', () => {
+      calendarOffset = Math.min(10, calendarOffset + 1);
+      renderCalendarMonths();
+    });
+
+    closureForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!rangeStart || !rangeEnd) return;
+      if (closureMessage) closureMessage.classList.add('hidden');
+
+      try {
+        await api(`/admin/units/${calendarUnit}/closures`, {
+          method: 'POST',
+          body: JSON.stringify({
+            start: rangeStart,
+            end: rangeEnd,
+            note: closureNote?.value.trim() ?? '',
+          }),
+        });
+        showToast('Datumi su zatvoreni.');
+        if (closureNote) closureNote.value = '';
+        rangeStart = null;
+        rangeEnd = null;
+        updateClosureForm();
+        await loadCalendar();
+      } catch (error) {
+        if (closureMessage) {
+          closureMessage.textContent = (error as Error).message;
+          closureMessage.classList.remove('hidden');
+        }
+      }
+    });
+
+    // Tabs and filters
+    document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((item) => {
+          const active = item === tab;
+          item.dataset.active = String(active);
+          item.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll<HTMLElement>('[data-panel]').forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== tab.dataset.tab;
+        });
+        if (tab.dataset.tab === 'calendar') void loadCalendar();
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-status]').forEach((button) => {
+      button.addEventListener('click', () => {
+        statusFilter = button.dataset.status ?? '';
+        document.querySelectorAll<HTMLButtonElement>('[data-status]').forEach((item) => {
+          item.dataset.active = String(item === button);
+        });
+        renderBookings();
+      });
+    });
+
+    loginForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!loginForm.checkValidity()) {
+        loginForm.reportValidity();
+        return;
+      }
+      if (loginError) loginError.classList.add('hidden');
+      const formData = new FormData(loginForm);
+      try {
+        await api('/admin/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            email: String(formData.get('email') ?? ''),
+            password: String(formData.get('password') ?? ''),
+          }),
+        });
+        setLoggedIn(true);
+        await loadBookings();
+      } catch (error) {
+        if (loginError) {
+          loginError.textContent = (error as Error).message;
+          loginError.classList.remove('hidden');
+        }
+      }
+    });
+
+    logoutButton?.addEventListener('click', async () => {
+      try {
+        await api('/admin/logout', { method: 'POST', body: '{}' });
+      } catch {
+        // Clearing the UI is enough even if the request fails.
+      }
+      setLoggedIn(false);
+    });
+
+    const boot = async () => {
+      try {
+        await api('/admin/session');
+        setLoggedIn(true);
+        await loadBookings();
+      } catch {
+        setLoggedIn(false);
+      }
+    };
+
+    void boot();
+  </script>
+</BaseLayout>

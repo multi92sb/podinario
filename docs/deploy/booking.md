@@ -1,0 +1,165 @@
+# Booking system
+
+**Status:** live on staging (request-to-book, no online payments)
+**API:** `https://d1haypedkb7pws.cloudfront.net/api` (same origin as the site)
+**Admin:** `https://d1haypedkb7pws.cloudfront.net/admin/`
+**Created:** 12 Nov 2026
+
+The booking flow is deliberately request-to-book: a guest asks for dates, the
+owner confirms in the admin panel, and only then are the nights blocked. Pending
+requests do not block dates. Approval uses a DynamoDB transaction, so two
+overlapping confirmations cannot both succeed.
+
+---
+
+## Resources
+
+| Resource | Value |
+|---|---|
+| DynamoDB table | `PodinarioBooking-stage` (eu-west-1), PITR enabled |
+| GSI | `BookingsByCreated` |
+| Stack | `podinario-booking-stage` |
+| HTTP API | `ukc133qimh` |
+| API origin | `ukc133qimh.execute-api.eu-west-1.amazonaws.com` |
+| Lambda `api` | `podinario-booking-stage-api` |
+| Lambda `authorizer` | `podinario-booking-stage-authorizer` |
+| CloudFront behaviour | `/api/*` → API Gateway, caching disabled |
+| SES sender | `rezervacije@podinario.rs` (domain `podinario.rs` verified, DKIM OK) |
+
+The CloudFront behaviour forwards cookies and all headers except `Host`, so the
+admin session cookie works on the same domain and no CORS setup is needed in the
+browser.
+
+## Data model
+
+Single table, `PK`/`SK`:
+
+| Entity | PK | SK | Notes |
+|---|---|---|---|
+| Booking | `BOOKING#<id>` | `META` | status, dates, guest, total |
+| Booking index | same item | `GSI1PK=BOOKINGS`, `GSI1SK=CREATED#<iso>#<id>` | inbox listing |
+| Night | `UNIT#<unitId>` | `NIGHT#<YYYY-MM-DD>` | `kind=BOOKING\|CLOSURE`, `refId`, `summary` |
+| Closure | `UNIT#<unitId>` | `CLOSURE#<start>#<id>` | owner block with note |
+| Admin | `ADMIN#<email>` | `PROFILE` | bcrypt password hash |
+| Rate limit | `RATE#<key>` | `WINDOW#<iso>` | TTL, fixed window |
+| Audit | `AUDIT` | `EVENT#<iso>#<random>` | 2-year TTL |
+
+A booking occupies every night from check-in up to, but not including, check-out.
+Closures are stored as one range item plus one night item per date, so
+availability is always a single query on `UNIT#<id>`.
+
+## Statuses
+
+`PENDING → CONFIRMED → CANCELLED`; `PENDING → DECLINED`.
+
+Pending requests can be approved or declined. A confirmed booking can be cancelled
+and frees its dates. There is no automatic expiration of pending requests yet.
+
+## API
+
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| GET | `/api/health` | – | smoke test |
+| GET | `/api/availability?unit=ap4&from=&to=` | – | blocked dates + unit facts |
+| POST | `/api/booking-requests` | – | create a PENDING request |
+| POST | `/api/admin/login` | – | sets HttpOnly session cookie |
+| POST | `/api/admin/logout` | cookie | clears cookie |
+| GET | `/api/admin/session` | cookie | current admin email |
+| GET | `/api/admin/bookings?status=` | cookie | inbox |
+| GET | `/api/admin/bookings/{id}` | cookie | one booking |
+| POST | `/api/admin/bookings/{id}/approve` | cookie | transactional confirm + block nights |
+| POST | `/api/admin/bookings/{id}/decline` | cookie | decline with optional note |
+| POST | `/api/admin/bookings/{id}/cancel` | cookie | cancel + free nights |
+| GET | `/api/admin/units/{unitId}/calendar?from=&to=` | cookie | nights + closures |
+| GET | `/api/admin/units/{unitId}/closures` | cookie | closure list |
+| POST | `/api/admin/units/{unitId}/closures` | cookie | close a date range |
+| DELETE | `/api/admin/units/{unitId}/closures/{id}` | cookie | reopen dates |
+
+Public availability returns only dates, never guest names. The admin calendar
+returns the guest name or closure note as `summary`.
+
+## Security
+
+- Admin password is bcrypt-hashed (cost 12) in DynamoDB.
+- Session is a 12-hour JWT in an `HttpOnly`, `Secure`, `SameSite=Lax` cookie.
+- API Gateway request authorizer validates the cookie before admin routes run.
+- Mutation routes also check the `Origin` header against the allowlist.
+- Login is rate-limited to 8 attempts per 15 minutes per IP; requests to
+  `/api/booking-requests` to 10 per hour per IP.
+- Booking requests validate dates, unit capacity, email, phone, consent and a
+  hidden honeypot field.
+- DynamoDB PITR is enabled. Lambda logs are kept for 30 days.
+
+## Emails
+
+SES sends HTML + plain text:
+
+- owner notification with guest contact, message and an admin link;
+- guest "request received" (explicitly says dates are not confirmed yet);
+- guest "confirmed" after approval;
+- guest "declined" with optional note;
+- guest "cancelled".
+
+Emails are best-effort: a send failure is logged but does not roll back a booking.
+Check `/aws/lambda/podinario-booking-stage-api` for `email_send_failed`.
+
+The account has a default SES configuration set (`my-first-configuration-set`);
+the Lambda role needs permission on both the domain identity and that
+configuration set.
+
+## Deploy
+
+```bash
+cd backend
+cp .env.example .env      # fill in JWT_SECRET, emails, table name
+npm install
+npm test
+npm run typecheck
+npx serverless deploy --stage stage
+```
+
+Production will use `.env` values for `podinario.rs` and a separate
+`PodinarioBooking-prod` table. The stack is independent from NailsAv.
+
+Set or reset the admin password after the table exists:
+
+```bash
+cd backend
+npm run admin:set-password -- milos92mijajlovic@gmail.com '<new-password>'
+```
+
+The generated staging password is in `backend/.admin-credentials.txt`, which is
+gitignored. Change it before production and keep it in a password manager.
+
+## Local development
+
+```bash
+# terminal 1
+cd backend && npm run dev     # serverless-offline on :4000
+
+# terminal 2
+npm run dev                   # Astro on :4321, /api proxied to :4000
+```
+
+`serverless-offline` still talks to the real DynamoDB table unless a local
+DynamoDB endpoint is configured, so treat it as a staging tool.
+
+## Verified on staging
+
+1. `GET /api/health` → 200.
+2. Created a request for AP4 (3 nights) → `PENDING`, total 150 €.
+3. Owner login via CloudFront → cookie set, session valid.
+4. Approve → nights blocked; public availability returned the three dates.
+5. Cancel → dates free again.
+6. Closure for AP5 → written to the calendar; delete → dates free.
+7. Emails: earlier sends failed with SES `AccessDenied` on the configuration set;
+   after adding the IAM resource, `email_sent` logs show MessageIds for both the
+   guest and the owner.
+
+## Not built yet
+
+- iCal import/export and scheduled OTA sync (POD-45).
+- Owner-editable prices, seasons, min stay, fees and email templates.
+- Automatic expiry of stale pending requests.
+- eVisitor / tourist tax workflow.
+- Backend deploy from GitHub Actions; staging deploys are currently manual.
