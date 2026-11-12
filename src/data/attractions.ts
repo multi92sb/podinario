@@ -249,7 +249,7 @@ export const attractions: Attraction[] = [
       'Akva park Podina je kompleks otvorenih bazena u sportsko-rekreativnoj zoni Podina, oko 1,5 kilometara od centra Sokobanje. Prostire se na oko 16.000 kvadratnih metara i u sezoni može da primi do 2.000 posetilaca.',
       'U kompleksu je šest bazena: poluolimpijski bazen od 25 metara, rekreativni bazen sa vodenim pečurkama, bazen sa toboganima i dečiji bazen sa vodenim atrakcijama. Tu su i ležaljke, suncobrani, bar sa pićem i prateći objekti — svlačionice, tuševi i toaleti.',
       'Sezona obično traje od sredine juna do početka septembra, a radno vreme se menja tokom leta. Cene ulaznica se menjaju iz godine u godinu, pa ih proverite na ulazu ili na zvaničnom sajtu pre dolaska. U julu i avgustu je najgušće; dolazak ujutru znači kraći red i bolje mesto.',
-      'Za goste Podinaria ovo je najjednostavniji izlet: do akva parka se stiže za pet do deset minuta hoda, pa nema brige o parkingu ni o prevozu mokre dece.',
+      'Za goste Podinaria ovo je najjednostavniji izlet: do akva parka se stiže za deset do petnaest minuta hoda, pa nema brige o parkingu ni o prevozu mokre dece.',
     ],
     highlights: [
       {

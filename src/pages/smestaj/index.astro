@@ -6,7 +6,7 @@ import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import UnitCard from '../../components/UnitCard.astro';
-import { units } from '../../data/units';
+import { commonAmenities, units } from '../../data/units';
 import { site } from '../../lib/site';
 
 const itemListSchema = {
@@ -58,16 +58,42 @@ const itemListSchema = {
       </div>
     </Container>
 
+    <Container class="pb-16">
+      <div class="rounded-3xl bg-paper p-8 shadow-card ring-1 ring-ink/5 sm:p-10">
+        <h2 class="text-2xl sm:text-3xl">Šta je uključeno u svaku jedinicu</h2>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
+          Isti osnovni komfor u svih pet jedinica, plus zajedničko dvorište sa
+          roštiljem i sadržajima za decu.
+        </p>
+        <ul class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 text-sm text-ink-soft sm:grid-cols-2 lg:grid-cols-3">
+          {
+            commonAmenities.map((amenity) => (
+              <li class="flex gap-2">
+                <span class="mt-0.5 text-forest" aria-hidden="true">✓</span>
+                {amenity}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-6 text-xs leading-relaxed text-ink-soft">
+          Prijava {site.policies.checkIn}, odjava {site.policies.checkOut}. Plaćanje
+          {site.policies.payment.toLowerCase()}. Aerodrom Konstantin Veliki je 51 km
+          od Sokobanje; transfer dogovaramo unapred. Detalji su u
+          <a class="text-forest underline underline-offset-4" href="/uslovi-rezervacije">uslovima rezervacije</a>.
+        </p>
+      </div>
+    </Container>
+
     <Container class="pb-20">
       <div class="rounded-3xl bg-sand/50 p-8 sm:p-10">
         <SectionHeading
           eyebrow="Rezervacija"
-          title="Pošaljite upit za slobodne termine"
-          text="Sistem online rezervacija sa kalendarom dostupnosti je u izradi. Do tada nas kontaktirajte direktno — potvrdićemo slobodne datume i cenu."
+          title="Proverite slobodne termine"
+          text="Izaberite datume i broj gostiju na početnoj strani, ili otvorite apartman i izaberite termin direktno u kalendaru. Zahtev potvrđujemo emailom ili telefonom."
         />
         <div class="mt-6 flex flex-wrap gap-3">
-          <Button href="/#kontakt">Pošalji upit</Button>
-          <Button href="/#smestaj" variant="ghost">Nazad na početnu</Button>
+          <Button href="/#dostupnost">Proveri dostupnost</Button>
+          <Button href="/#kontakt" variant="ghost">Pošalji upit</Button>
         </div>
       </div>
     </Container>

@@ -21,7 +21,20 @@ export interface Unit {
   coverAlt: string;
 }
 
-const commonAmenities = ['Wi-Fi', 'Terasa', 'Obezbeđen parking'];
+export const commonAmenities = [
+  'Wi-Fi',
+  'Terasa',
+  'Obezbeđen parking u dvorištu',
+  'Kuhinja sa frižiderom i šporetom',
+  'Flat-screen TV sa satelitskim kanalima',
+  'Sopstveno kupatilo sa tušem i toaletnim priborom',
+  'Posteljina i peškiri',
+  'Roštilj u dvorištu',
+  'Igralište i trampolina za decu',
+  'Transfer po dogovoru',
+  'Ljubimci dobrodošli, bez doplate',
+  'Zabranjeno pušenje',
+];
 
 export const units: Unit[] = [
   {
