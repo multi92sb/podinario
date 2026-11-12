@@ -1,0 +1,195 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { GalleryPhoto } from '../data/galleries';
+
+interface Props {
+  photos: GalleryPhoto[];
+  label?: string;
+  class?: string;
+}
+
+const { photos, label = 'Galerija fotografija', class: className = '' } = Astro.props;
+
+const slides = await Promise.all(
+  photos.map(async (photo) => ({
+    ...photo,
+    full: (
+      await getImage({
+        src: photo.src,
+        width: 1600,
+        quality: 82,
+        format: 'webp',
+      })
+    ).src,
+  })),
+);
+---
+
+<div class:list={['relative', className]} data-gallery-root>
+  <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+    {
+      slides.map((photo) => (
+        <button
+          type="button"
+          class="group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-2xl bg-sand ring-1 ring-ink/5"
+          data-gallery-item
+          data-full={photo.full}
+          data-alt={photo.alt}
+          aria-label={`Uvećaj fotografiju: ${photo.alt}`}
+        >
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            widths={[320, 480, 720]}
+            sizes="(min-width: 640px) 30vw, 46vw"
+            quality={70}
+            class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+            loading="lazy"
+          />
+          <span
+            class="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-ink/25 to-transparent p-3 opacity-0 transition group-hover:opacity-100"
+            aria-hidden="true"
+          >
+            <span class="grid size-8 place-items-center rounded-full bg-cream/95 text-forest">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path
+                  d="M5.5 1v3.5H2M8.5 13V9.5H12M1 5.5h3.5V2M13 8.5H9.5V12"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  <dialog
+    data-gallery-dialog
+    aria-label={label}
+    class="m-auto w-[min(96vw,70rem)] max-w-none bg-transparent p-0 backdrop:bg-ink/85"
+  >
+    <div class="relative">
+      <button
+        type="button"
+        data-gallery-close
+        class="absolute right-3 top-3 z-10 grid size-10 place-items-center rounded-full bg-cream/95 text-forest shadow-card transition hover:bg-cream"
+        aria-label="Zatvori galeriju"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M3 3l10 10M13 3L3 13"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+
+      <img
+        data-gallery-image
+        alt=""
+        class="mx-auto max-h-[78vh] w-auto max-w-full rounded-2xl bg-ink/20 object-contain"
+        decoding="async"
+      />
+
+      <div
+        class="mt-3 flex items-center justify-between gap-4 rounded-full bg-cream/95 px-3 py-2 text-forest shadow-card"
+      >
+        <button
+          type="button"
+          data-gallery-prev
+          class="grid size-9 place-items-center rounded-full transition hover:bg-sand"
+          aria-label="Prethodna fotografija"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M10 3L5 8l5 5"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <p data-gallery-counter class="text-xs font-semibold tracking-[0.14em]" aria-live="polite">
+          1 / {slides.length}
+        </p>
+
+        <button
+          type="button"
+          data-gallery-next
+          class="grid size-9 place-items-center rounded-full transition hover:bg-sand"
+          aria-label="Sledeća fotografija"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M6 3l5 5-5 5"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery-root]').forEach((root) => {
+    const dialog = root.querySelector<HTMLDialogElement>('[data-gallery-dialog]');
+    const image = root.querySelector<HTMLImageElement>('[data-gallery-image]');
+    const counter = root.querySelector<HTMLElement>('[data-gallery-counter]');
+    const closeButton = root.querySelector<HTMLButtonElement>('[data-gallery-close]');
+    const prevButton = root.querySelector<HTMLButtonElement>('[data-gallery-prev]');
+    const nextButton = root.querySelector<HTMLButtonElement>('[data-gallery-next]');
+    const items = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-gallery-item]'));
+
+    if (!dialog || !image || !counter || !closeButton || !prevButton || !nextButton || !items.length) {
+      return;
+    }
+
+    let current = 0;
+
+    const show = (index: number) => {
+      current = (index + items.length) % items.length;
+      const item = items[current];
+      image.src = item.dataset.full ?? '';
+      image.alt = item.dataset.alt ?? '';
+      counter.textContent = `${current + 1} / ${items.length}`;
+    };
+
+    items.forEach((item, index) => {
+      item.addEventListener('click', () => {
+        show(index);
+        dialog.showModal();
+        closeButton.focus();
+      });
+    });
+
+    closeButton.addEventListener('click', () => dialog.close());
+    prevButton.addEventListener('click', () => show(current - 1));
+    nextButton.addEventListener('click', () => show(current + 1));
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        show(current - 1);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(current + 1);
+      }
+    });
+  });
+</script>

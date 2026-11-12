@@ -44,21 +44,24 @@ const features = [
 const guideCards = [
   {
     title: 'Rtanj',
-    text: 'Mistična planina sa najvišim vrhom Šiljak, oko 15 km od Sokobanje.',
+    text: 'Mistična planina sa najvišim vrhom Šiljak, oko 1.565 m i oko 30 km od Sokobanje.',
     image: rtanjImage,
     alt: 'Planina Rtanj u večernjem svetlu',
+    href: '/sokobanja/atrakcije/rtanj/',
   },
   {
     title: 'Šest Kace',
-    text: 'Rečna plaža na Moravici, poznata po hladnoj vodi i letnjem kupanju.',
+    text: 'Rečna plaža na Moravici, poznata po hladnoj vodi i stenama za skokove.',
     image: sestKaceImage,
     alt: 'Plaža Šest Kace na reci Moravici',
+    href: '/sokobanja/atrakcije/sest-kace/',
   },
   {
     title: 'Akva park Podina',
-    text: 'Vodeni park na oko 1,5 km od centra Sokobanje, dobar izbor za porodice.',
+    text: 'Bazeni i tobogani na oko 1,5 km od centra Sokobanje, dobri za porodice.',
     image: akvaParkImage,
     alt: 'Akva park Podina u Sokobanji',
+    href: '/sokobanja/atrakcije/akva-park/',
   },
 ];
 
@@ -228,35 +231,43 @@ const jsonLd = [lodgingBusinessSchema, websiteSchema];
       <SectionHeading
         eyebrow="Sokobanja"
         title="Šta raditi van apartmana"
-        text="Sokobanja nije samo banja. U blizini su planine, reka, vidikovci i staze za pešačenje — a mi pripremamo vodič kroz sve što vredi posetiti."
+        text="Sokobanja nije samo banja. U blizini su planine, reka, vidikovci i staze za pešačenje — vodič objašnjava šta vredi posetiti i koliko se putuje."
         align="center"
       />
 
       <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
         {
           guideCards.map((card) => (
-            <article class="overflow-hidden rounded-3xl bg-paper shadow-card ring-1 ring-ink/5">
+            <a
+              href={card.href}
+              class="group overflow-hidden rounded-3xl bg-paper shadow-card ring-1 ring-ink/5 transition hover:ring-forest/30"
+            >
               <Image
                 src={card.image}
                 alt={card.alt}
                 widths={[400, 640]}
                 sizes="(min-width: 768px) 33vw, 100vw"
-                class="aspect-[16/10] w-full object-cover"
+                class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                 quality={72}
                 loading="lazy"
               />
               <div class="p-5">
-                <h3 class="text-xl">{card.title}</h3>
+                <h3 class="text-xl transition group-hover:text-clay-dark">{card.title}</h3>
                 <p class="mt-2 text-sm leading-relaxed text-ink-soft">{card.text}</p>
+                <span class="mt-4 inline-block text-xs font-semibold uppercase tracking-[0.16em] text-forest">
+                  Pročitaj više →
+                </span>
               </div>
-            </article>
+            </a>
           ))
         }
       </div>
 
       <p class="mt-8 text-center text-sm text-ink-soft">
-        Vodič kroz pešačke i biciklističke staze, kafiće i atrakcije uskoro je dostupan
-        na sajtu.
+        <a
+          class="font-semibold text-forest underline decoration-clay/50 underline-offset-8 hover:text-clay-dark"
+          href="/sokobanja">Ceo vodič kroz Sokobanju →</a
+        >
       </p>
     </Container>
 

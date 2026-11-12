@@ -79,3 +79,33 @@ export const unitSchema = (unit: Unit, imageUrl: string) => ({
     },
   },
 });
+
+export const breadcrumbSchema = (items: { name: string; path: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: `${site.url}${item.path}`,
+  })),
+});
+
+export const attractionSchema = (attraction: {
+  slug: string;
+  name: string;
+  metaDescription: string;
+}) => ({
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  name: attraction.name,
+  description: attraction.metaDescription,
+  url: `${site.url}/sokobanja/atrakcije/${attraction.slug}/`,
+  isAccessibleForFree: attraction.slug !== 'akva-park',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.address.city,
+    addressRegion: 'Srbija',
+    addressCountry: site.address.country,
+  },
+});
