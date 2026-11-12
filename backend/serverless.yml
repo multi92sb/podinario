@@ -21,6 +21,12 @@ provider:
     SITE_URL: ${env:SITE_URL, 'https://podinario.rs'}
     ADMIN_URL: ${env:ADMIN_URL, 'https://podinario.rs/admin/'}
     CONTACT_PHONE: ${env:CONTACT_PHONE, '+381 64 27 18 637'}
+    OTA_SYNC_ENABLED: ${env:OTA_SYNC_ENABLED, 'true'}
+    BOOKING_ICAL_AP1: ${env:BOOKING_ICAL_AP1, ''}
+    BOOKING_ICAL_AP2: ${env:BOOKING_ICAL_AP2, ''}
+    BOOKING_ICAL_AP4: ${env:BOOKING_ICAL_AP4, ''}
+    BOOKING_ICAL_AP5: ${env:BOOKING_ICAL_AP5, ''}
+    BOOKING_ICAL_STUDIO: ${env:BOOKING_ICAL_STUDIO, ''}
     CORS_ORIGINS: ${env:CORS_ORIGINS, 'http://localhost:4321'}
     AWS_NODEJS_CONNECTION_REUSE_ENABLED: '1'
   iam:
@@ -134,6 +140,11 @@ functions:
           authorizer:
             name: adminAuthorizer
       - httpApi:
+          path: /api/admin/ota/sync
+          method: POST
+          authorizer:
+            name: adminAuthorizer
+      - httpApi:
           path: /api/admin/units/{unitId}/closures
           method: POST
           authorizer:
@@ -146,6 +157,12 @@ functions:
 
   authorizer:
     handler: src/handlers/authorizer.handler
+
+  syncOta:
+    handler: src/handlers/syncOta.handler
+    timeout: 60
+    events:
+      - schedule: rate(30 minutes)
 
 resources:
   Resources:

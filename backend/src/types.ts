@@ -25,7 +25,7 @@ export interface Booking {
   declineReason?: string;
 }
 
-export type NightKind = 'BOOKING' | 'CLOSURE';
+export type NightKind = 'BOOKING' | 'CLOSURE' | 'OTA';
 
 export interface NightItem {
   date: string;

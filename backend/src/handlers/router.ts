@@ -18,6 +18,7 @@ import {
   listClosures,
 } from './adminCalendar';
 import { getIcal, getIcalUrl } from './ical';
+import { syncOtaNow } from './adminOta';
 
 const routeKey = (event: APIGatewayProxyEventV2): string =>
   event.routeKey ?? `${event.requestContext.http.method} ${event.rawPath}`;
@@ -68,6 +69,8 @@ export const handler = async (
         return await listClosures(event);
       case 'GET /api/admin/units/{unitId}/ical':
         return await getIcalUrl(event);
+      case 'POST /api/admin/ota/sync':
+        return await syncOtaNow(event);
       case 'POST /api/admin/units/{unitId}/closures':
         return await createClosure(event);
       case 'DELETE /api/admin/units/{unitId}/closures/{id}':

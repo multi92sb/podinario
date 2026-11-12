@@ -76,6 +76,7 @@ and frees its dates. There is no automatic expiration of pending requests yet.
 | GET | `/api/admin/units/{unitId}/calendar?from=&to=` | cookie | nights + closures |
 | GET | `/api/admin/units/{unitId}/closures` | cookie | closure list |
 | GET | `/api/admin/units/{unitId}/ical` | cookie | tokenised export URL |
+| POST | `/api/admin/ota/sync` | cookie | run Booking.com import now |
 | POST | `/api/admin/units/{unitId}/closures` | cookie | close a date range |
 | DELETE | `/api/admin/units/{unitId}/closures/{id}` | cookie | reopen dates |
 
@@ -186,14 +187,36 @@ button. The feed contains confirmed bookings and owner closures as all-day
 events (`SUMMARY:Zauzeto` / `Zatvoreno`), never guest names. Cache it for five
 minutes.
 
-Paste the URL into Booking.com or Airbnb as an import calendar. The other
-direction — importing their feeds into Podinario — still needs the real OTA iCal
-URLs and a scheduled sync job.
+Paste the URL into Booking.com or Airbnb as an import calendar.
+
+## iCal import from Booking.com
+
+Each unit has a Booking.com export URL stored in the Lambda environment
+(`BOOKING_ICAL_AP1`, `AP2`, `AP4`, `AP5`, `STUDIO`). The URLs are secrets: they
+live in `backend/.env` and `backend/.ota-ical-urls.json`, both gitignored.
+
+A scheduled Lambda (`syncOta`) runs **every 30 minutes** and mirrors each feed
+into DynamoDB:
+
+- every event becomes one `NIGHT` item with `kind=OTA`;
+- the sync replaces only OTA nights, so site bookings and owner closures are
+  never overwritten;
+- if Booking blocks a date that already has a site booking/closure, the date is
+  reported as a conflict and the site record wins;
+- removed Booking events free the dates on the next run;
+- the admin calendar shows OTA nights in gold with `Booking.com` as the summary.
+
+The owner can run it immediately with **Sinhronizuj Booking.com** in the admin
+calendar. `OTA_SYNC_ENABLED=false` turns the import off.
+
+Current Booking window (confirmed by the owner): the units are open only in the
+2027 summer/autumn window; everything else is intentionally closed in Booking and
+therefore also closed on the site.
 
 ## Not built yet
 
-- iCal export is live; import and scheduled OTA sync still need the real
-  Booking/Airbnb feed URLs (POD-45).
+- iCal import from Booking.com is live and runs every 30 minutes; export is also
+  live.
 - Owner-editable prices, seasons, min stay, fees and email templates.
 - Automatic expiry of stale pending requests.
 - eVisitor / tourist tax workflow.

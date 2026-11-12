@@ -48,6 +48,8 @@ Read first:
   declined and cancelled status emails via SES.
 - **iCal export:** a tokenised read-only feed per unit for Booking.com/Airbnb,
   containing blocked dates only, with a copy link in the admin calendar.
+- **Booking.com import:** each unit's Booking export feed is mirrored every 30
+  minutes, so OTA bookings and closures block the same dates on the site.
 - SEO plumbing: per-page titles/descriptions, canonical URLs, Open Graph/Twitter,
   `LodgingBusiness` + `WebSite` JSON-LD, `robots.txt`, sitemap, 404 page.
 - Self-hosted variable fonts and optimized images (Astro image pipeline), 51 curated

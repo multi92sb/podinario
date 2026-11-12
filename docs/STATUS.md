@@ -13,7 +13,7 @@
 | M0 Discovery | **Mostly done** | Baseline, keyword map, photo audit, DNS decision and unit catalog complete; Search Console/GA baseline still blocked |
 | M1 Foundation | **Done for staging** | App scaffold, design system, SEO plumbing, CI and staging deploy done; analytics and production DNS remain |
 | M2 Public site + content | **In progress** | Home, units, unit galleries, gallery page and the Sokobanja guide with seven attraction pages done; routes, POIs, news and EN remain |
-| M3 Booking backend | **In progress** | Availability, request API, emails, transactional confirm, owner closures and admin calendar live on staging; iCal and policies remain |
+| M3 Booking backend | **Done for v1** | Availability, request API, emails, transactional confirm, owner closures, admin calendar, iCal export and Booking.com import live; rates/settings editing remain in M4 |
 | M4 Admin | **Partial** | Login, booking inbox, approve/decline/cancel and closure calendar done; units/rates, media and settings remain |
 | M5 Migration + launch | Not started | 301 map prepared conceptually in the plan |
 | M6 Post-launch | Not started | |
@@ -44,7 +44,7 @@
 | POD-42 Booking request + SES | **Done** | PENDING request, honeypot, rate limit, owner + guest emails, validation tests |
 | POD-43 Auth and roles | **Done** | bcrypt admin, 12 h JWT in HttpOnly cookie, API Gateway authorizer, login rate limit |
 | POD-44 Booking UI | **Done** | Two-month calendar, range selection, price summary, form, success/error states, mobile layout |
-| POD-45 iCal import/export | **Partial** | Tokenised export feed per unit and admin copy link done; import/scheduled sync needs OTA feed URLs |
+| POD-45 iCal import/export | **Done** | Tokenised export per unit, Booking.com import every 30 min, manual sync in admin, OTA nights kept separate from site bookings/closures |
 | POD-46 Confirm/decline/cancel | **Done** | Transactional night blocking, 409 on overlap, audit events, guest status emails |
 
 ## M4 task board
@@ -72,6 +72,11 @@
   - AP5 closure created and deleted;
   - SES `email_sent` logs show MessageIds for guest and owner;
   - iCal export returns `text/calendar`, hides guest data and reflects closures.
+- Booking.com import tested on staging:
+  - 5 feeds fetched; 2.426 OTA nights written across the five units;
+  - Feb 2027 is now blocked on all units (matches Booking closures);
+  - Sep 2027 shows AP1, AP2 and AP5 free, AP4 and Studio blocked;
+  - no conflicts with site bookings or owner closures.
 - Unit page with the booking calendar: Lighthouse mobile **100 / 100 / 100 / 100**, LCP 1.3 s, CLS 0.
 - Home availability search tested with 10–14 July 2027 and 4 guests: returned four
   units, linked to AP2 with dates and guests prefilled and the booking form ready.
@@ -84,7 +89,7 @@
 ## Next
 
 1. Confirm booking policy inputs with the owner: check-in/out times, min stay, fees, tourist tax, deposit, cancellation text, iCal URLs.
-2. Add iCal import from Booking/Airbnb and scheduled sync (export is done).
+2. Finish Booking.com integration operations: first scheduled sync check, conflict review.
 3. M2 remaining: walking/cycling routes, POI directory, news, English mirror, FAQ.
 4. Production: DNS/ACM, Search Console/GA, Google Business Profile.
 5. Harden operations: backend deploy via GitHub Actions, budget alarm, uptime check.

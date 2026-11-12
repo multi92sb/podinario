@@ -148,6 +148,7 @@ import { site } from '../../lib/site';
                 <span class="inline-flex items-center gap-2"><span class="size-3 rounded-full bg-forest" aria-hidden="true"></span> Izabrano</span>
                 <span class="inline-flex items-center gap-2"><span class="size-3 rounded-full bg-clay/70" aria-hidden="true"></span> Rezervisano</span>
                 <span class="inline-flex items-center gap-2"><span class="size-3 rounded-full bg-ink/25" aria-hidden="true"></span> Zatvoreno</span>
+                <span class="inline-flex items-center gap-2"><span class="size-3 rounded-full bg-gold/60" aria-hidden="true"></span> Booking.com</span>
               </div>
 
               <p data-admin-cal-message class="mt-4 hidden rounded-2xl border border-clay/30 bg-clay/10 px-4 py-3 text-sm text-clay-dark" role="status" aria-live="polite"></p>
@@ -178,6 +179,15 @@ import { site } from '../../lib/site';
                   </button>
                 </div>
                 <p data-ical-message class="mt-2 hidden text-xs text-ink-soft" role="status"></p>
+
+                <button
+                  type="button"
+                  data-ota-sync
+                  class="mt-4 w-full rounded-full border border-forest/25 px-4 py-2.5 text-xs font-semibold text-forest transition hover:bg-sand disabled:opacity-50"
+                >
+                  Sinhronizuj Booking.com
+                </button>
+                <p data-ota-message class="mt-2 hidden text-xs text-ink-soft" role="status"></p>
               </div>
 
               <form data-closure-form class="rounded-3xl bg-paper p-6 shadow-card ring-1 ring-ink/5" novalidate>
@@ -268,7 +278,7 @@ import { site } from '../../lib/site';
 
     interface CalendarNight {
       date: string;
-      kind: 'BOOKING' | 'CLOSURE';
+      kind: 'BOOKING' | 'CLOSURE' | 'OTA';
       refId: string;
       summary: string;
     }
@@ -569,6 +579,8 @@ import { site } from '../../lib/site';
     const icalUrlInput = document.querySelector<HTMLInputElement>('[data-ical-url]');
     const icalCopy = document.querySelector<HTMLButtonElement>('[data-ical-copy]');
     const icalMessage = document.querySelector<HTMLElement>('[data-ical-message]');
+    const otaSync = document.querySelector<HTMLButtonElement>('[data-ota-sync]');
+    const otaMessage = document.querySelector<HTMLElement>('[data-ota-message]');
 
     let calendarUnit = UNITS[0].id;
     let calendarOffset = 0;
@@ -657,9 +669,12 @@ import { site } from '../../lib/site';
           button.disabled = true;
           button.className += night.kind === 'BOOKING'
             ? ' cursor-not-allowed bg-clay/15 text-clay-dark'
-            : ' cursor-not-allowed bg-ink/10 text-ink-soft';
+            : night.kind === 'OTA'
+              ? ' cursor-not-allowed bg-gold/25 text-clay-dark'
+              : ' cursor-not-allowed bg-ink/10 text-ink-soft';
           button.title = night.summary;
-          button.setAttribute('aria-label', `${formatSr(iso)} — ${night.kind === 'BOOKING' ? 'rezervisano' : 'zatvoreno'}: ${night.summary}`);
+          const kindLabel = night.kind === 'BOOKING' ? 'rezervisano' : night.kind === 'OTA' ? 'Booking.com' : 'zatvoreno';
+          button.setAttribute('aria-label', `${formatSr(iso)} - ${kindLabel}: ${night.summary}`);
         } else {
           button.className += ' hover:bg-sand';
           button.setAttribute('aria-label', `${formatSr(iso)} — slobodno`);
@@ -743,6 +758,57 @@ import { site } from '../../lib/site';
       } catch {
         icalUrlInput.select();
         showToast('Kopirajte link ručno (Ctrl+C).');
+      }
+    });
+
+    otaSync?.addEventListener('click', async () => {
+      if (!otaSync) return;
+      const original = otaSync.textContent;
+      otaSync.disabled = true;
+      otaSync.textContent = 'Sinhronizujem…';
+      if (otaMessage) otaMessage.classList.add('hidden');
+
+      try {
+        const data = await api<{
+          enabled: boolean;
+          results: Array<{
+            unitId: string;
+            ok: boolean;
+            added?: number;
+            removed?: number;
+            conflicts?: number;
+            failed?: number;
+            error?: string;
+          }>;
+        }>('/admin/ota/sync', { method: 'POST', body: '{}' });
+
+        if (!data.enabled) {
+          if (otaMessage) {
+            otaMessage.textContent = 'Sinhronizacija je isključena u podešavanjima.';
+            otaMessage.classList.remove('hidden');
+          }
+          return;
+        }
+
+        const ok = data.results.filter((item) => item.ok).length;
+        const added = data.results.reduce((sum, item) => sum + (item.added ?? 0), 0);
+        const removed = data.results.reduce((sum, item) => sum + (item.removed ?? 0), 0);
+        const conflicts = data.results.reduce((sum, item) => sum + (item.conflicts ?? 0), 0);
+
+        if (otaMessage) {
+          otaMessage.textContent = `Sinhronizovano ${ok}/5 jedinica · dodato ${added} · uklonjeno ${removed}${conflicts ? ` · konflikti ${conflicts}` : ''}.`;
+          otaMessage.classList.remove('hidden');
+        }
+        showToast('Booking.com kalendar je sinhronizovan.');
+        await loadCalendar();
+      } catch (error) {
+        if (otaMessage) {
+          otaMessage.textContent = (error as Error).message;
+          otaMessage.classList.remove('hidden');
+        }
+      } finally {
+        otaSync.disabled = false;
+        otaSync.textContent = original;
       }
     });
 
