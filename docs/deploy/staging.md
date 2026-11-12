@@ -38,6 +38,10 @@ to the distribution ARN.
 - assets under `/_astro/*` → long cache (`max-age=31536000, immutable`)
 - HTML → 5 minute cache (`max-age=300`)
 
+`aws s3 sync` does not update metadata for objects that already exist with the
+same size, so the deploy workflow uploads `_astro` first and then refreshes its
+cache headers with `aws s3 cp --metadata-directive REPLACE`.
+
 ## Deploy an update
 
 ```bash

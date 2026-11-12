@@ -98,7 +98,11 @@ const jsonLd = [
         {
           attractions.map((attraction, index) => (
             <article class="group flex flex-col overflow-hidden rounded-3xl bg-paper shadow-card ring-1 ring-ink/5">
-              <a href={attractionPath(attraction.slug)} class="block">
+              <a
+                href={attractionPath(attraction.slug)}
+                class="block"
+                aria-label={attraction.name}
+              >
                 {attraction.image ? (
                   <Image
                     src={attraction.image}

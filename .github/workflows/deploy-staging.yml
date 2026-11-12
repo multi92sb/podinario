@@ -41,12 +41,21 @@ jobs:
           role-to-assume: arn:aws:iam::277707135514:role/podinario-github-deploy
           aws-region: eu-west-1
 
-      - name: Upload static site
+      - name: Upload immutable assets
         run: |
-          aws s3 sync dist/ s3://podinario-frontend-staging/ --delete \
-            --cache-control "public,max-age=300"
           aws s3 sync dist/_astro/ s3://podinario-frontend-staging/_astro/ \
             --cache-control "public,max-age=31536000,immutable"
+          # `sync` ignores metadata-only changes, so refresh cache headers on
+          # assets that are already in the bucket.
+          aws s3 cp s3://podinario-frontend-staging/_astro/ s3://podinario-frontend-staging/_astro/ \
+            --recursive --metadata-directive REPLACE \
+            --cache-control "public,max-age=31536000,immutable"
+
+      - name: Upload pages
+        run: |
+          aws s3 sync dist/ s3://podinario-frontend-staging/ --delete \
+            --exclude "_astro/*" \
+            --cache-control "public,max-age=300"
 
       - name: Invalidate CloudFront
         run: |
