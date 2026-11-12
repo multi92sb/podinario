@@ -73,6 +73,9 @@
   - SES `email_sent` logs show MessageIds for guest and owner;
   - iCal export returns `text/calendar`, hides guest data and reflects closures.
 - Unit page with the booking calendar: Lighthouse mobile **100 / 100 / 100 / 100**, LCP 1.3 s, CLS 0.
+- Home availability search tested with 10–14 July 2027 and 4 guests: returned four
+  units, linked to AP2 with dates and guests prefilled and the booking form ready.
+- Home page with the search: Lighthouse mobile **100 / 100 / 100 / 100**, LCP 1.8 s, CLS 0.
 - `backend`: `npm test` 16 tests pass; `npm run typecheck` clean.
 - 51 curated photos imported from the old site, resized to 1600 px with EXIF/GPS stripped.
 - Gallery lightbox works with mouse and keyboard (arrows, Escape), no console errors.

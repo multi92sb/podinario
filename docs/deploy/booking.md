@@ -24,7 +24,7 @@ overlapping confirmations cannot both succeed.
 | Lambda `api` | `podinario-booking-stage-api` |
 | Lambda `authorizer` | `podinario-booking-stage-authorizer` |
 | CloudFront behaviour | `/api/*` → API Gateway, caching disabled |
-| SES sender | `rezervacije@podinario.rs` (domain `podinario.rs` verified, DKIM OK) |
+| SES sender | `noreply@podinario.rs` (domain `podinario.rs` verified, DKIM OK) |
 
 The CloudFront behaviour forwards cookies and all headers except `Host`, so the
 admin session cookie works on the same domain and no CORS setup is needed in the
@@ -62,6 +62,7 @@ and frees its dates. There is no automatic expiration of pending requests yet.
 |---|---|---|---|
 | GET | `/api/health` | – | smoke test |
 | GET | `/api/availability?unit=ap4&from=&to=` | – | blocked dates + unit facts |
+| GET | `/api/availability/all?from=&to=&guests=` | – | home search across all units |
 | POST | `/api/booking-requests` | – | create a PENDING request |
 | GET | `/api/ical/{unitId}/{file}` | token in URL | read-only ICS feed for OTA calendars |
 | POST | `/api/admin/login` | – | sets HttpOnly session cookie |
@@ -106,6 +107,9 @@ SES sends HTML + plain text:
 - guest "cancelled".
 
 Emails are best-effort: a send failure is logged but does not roll back a booking.
+Guest emails use `noreply@podinario.rs` as the sender (matching NailsAv) but set
+`Reply-To` to `OWNER_EMAIL`, so a guest who replies reaches the owner instead of a
+dead mailbox. Owner notifications use the guest address as `Reply-To`.
 Check `/aws/lambda/podinario-booking-stage-api` for `email_send_failed`.
 
 The account has a default SES configuration set (`my-first-configuration-set`);
