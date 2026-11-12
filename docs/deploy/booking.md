@@ -213,6 +213,12 @@ Current Booking window (confirmed by the owner): the units are open only in the
 2027 summer/autumn window; everything else is intentionally closed in Booking and
 therefore also closed on the site.
 
+The reverse direction is configured too: each Booking.com connection named
+`Podinario.rs` imports the unit's tokenised site feed, so confirmed direct
+bookings and owner closures block the same dates on Booking.com. The URLs
+currently point at the staging CloudFront host; update them to `podinario.rs`
+during the production cutover (keep `ICAL_SECRET` unchanged or the tokens change).
+
 ## Not built yet
 
 - iCal import from Booking.com is live and runs every 30 minutes; export is also

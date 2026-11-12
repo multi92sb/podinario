@@ -21,7 +21,10 @@ export const getIcal = async (
     const today = todayInBelgrade();
     const from = addMonths(today, -12);
     const to = addMonths(today, 24);
-    const nights = await OccupancyRepository.listNights(unitId, from, to);
+    const nights = (await OccupancyRepository.listNights(unitId, from, to)).filter(
+      // Do not send Booking's own imported blocks back to Booking.
+      (night) => night.kind !== 'OTA',
+    );
 
     return text(event, 200, buildIcal(unit.name, nights), 'text/calendar', {
       'Cache-Control': 'public, max-age=300',

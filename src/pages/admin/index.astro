@@ -673,8 +673,7 @@ import { site } from '../../lib/site';
               ? ' cursor-not-allowed bg-gold/25 text-clay-dark'
               : ' cursor-not-allowed bg-ink/10 text-ink-soft';
           button.title = night.summary;
-          const kindLabel = night.kind === 'BOOKING' ? 'rezervisano' : night.kind === 'OTA' ? 'Booking.com' : 'zatvoreno';
-          button.setAttribute('aria-label', `${formatSr(iso)} - ${kindLabel}: ${night.summary}`);
+          button.setAttribute('aria-label', `${formatSr(iso)} — ${night.summary}`);
         } else {
           button.className += ' hover:bg-sand';
           button.setAttribute('aria-label', `${formatSr(iso)} — slobodno`);

@@ -74,9 +74,13 @@
   - iCal export returns `text/calendar`, hides guest data and reflects closures.
 - Booking.com import tested on staging:
   - 5 feeds fetched; 2.426 OTA nights written across the five units;
+  - second run wrote 0 changes (idempotent);
   - Feb 2027 is now blocked on all units (matches Booking closures);
   - Sep 2027 shows AP1, AP2 and AP5 free, AP4 and Studio blocked;
-  - no conflicts with site bookings or owner closures.
+  - no conflicts with site bookings or owner closures;
+  - both directions are connected in Booking extranet and show `OK`.
+- Home search reflects the sync: Jul 2027 returns no units; 1–5 Sep 2027 returns
+  AP1, AP2 and AP5.
 - Unit page with the booking calendar: Lighthouse mobile **100 / 100 / 100 / 100**, LCP 1.3 s, CLS 0.
 - Home availability search tested with 10–14 July 2027 and 4 guests: returned four
   units, linked to AP2 with dates and guests prefilled and the booking form ready.
