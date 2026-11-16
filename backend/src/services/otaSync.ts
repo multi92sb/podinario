@@ -19,6 +19,8 @@ export interface OtaSyncResult {
   removed?: number;
   conflicts?: number;
   failed?: number;
+  skipped?: number;
+  pruned?: number;
   error?: string;
 }
 
@@ -66,7 +68,9 @@ export const syncOtaCalendars = async (): Promise<{
       let nightCount = 0;
 
       for (const event of events) {
-        const refId = `booking.com#${event.uid}`;
+        // Booking regenerates DTSTART/DTEND-independent UIDs on every export, so
+        // the ref has to be derived from the event content to stay stable.
+        const refId = `booking.com#${event.closed ? 'closed' : 'reserved'}#${event.start}#${event.end}`;
         const summary = event.closed
           ? 'Booking.com — zatvoreno'
           : 'Booking.com — rezervacija';
@@ -88,6 +92,7 @@ export const syncOtaCalendars = async (): Promise<{
         from,
         to,
       );
+      const pruned = await OccupancyRepository.pruneOtaNights(unit.unitId, from);
 
       results.push({
         unitId: unit.unitId,
@@ -95,6 +100,7 @@ export const syncOtaCalendars = async (): Promise<{
         events: events.length,
         nights: nightCount,
         ...applied,
+        pruned,
       });
     } catch (error) {
       console.error('ota_sync_failed', { unitId: unit.unitId, error });

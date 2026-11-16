@@ -75,6 +75,7 @@
 - Booking.com import tested on staging:
   - 5 feeds fetched; 2.426 OTA nights written across the five units;
   - second run wrote 0 changes (idempotent);
+  - scheduled runs verified in CloudWatch: 0 changes across all five units;
   - Feb 2027 is now blocked on all units (matches Booking closures);
   - Sep 2027 shows AP1, AP2 and AP5 free, AP4 and Studio blocked;
   - no conflicts with site bookings or owner closures;

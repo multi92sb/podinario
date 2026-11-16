@@ -200,7 +200,13 @@ into DynamoDB:
 
 - every event becomes one `NIGHT` item with `kind=OTA`;
 - the sync replaces only OTA nights, so site bookings and owner closures are
-  never overwritten;
+  never overwritten; deletes carry a `kind = OTA` condition, so a site booking
+  created mid-sync is never removed;
+- the event ref is derived from `CLOSED/RESERVED` + start + end, because Booking
+  regenerates iCal `UID`s on every export; a UID-based ref rewrote every night
+  on every run;
+- OTA nights older than the 30-day lookback are pruned, so the table does not
+  grow forever;
 - if Booking blocks a date that already has a site booking/closure, the date is
   reported as a conflict and the site record wins;
 - removed Booking events free the dates on the next run;

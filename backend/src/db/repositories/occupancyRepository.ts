@@ -1,5 +1,5 @@
 import {
-  BatchWriteCommand,
+  DeleteCommand,
   PutCommand,
   QueryCommand,
   TransactWriteCommand,
@@ -16,6 +16,58 @@ const toNight = (item: Record<string, unknown>): NightItem => ({
   summary: item.summary as string,
   createdAt: item.createdAt as string,
 });
+
+/**
+ * Deletes nights only while they are still OTA nights. The condition protects a
+ * site booking or owner closure that may have landed after the OTA diff was read.
+ */
+const deleteOtaNights = async (
+  unitId: string,
+  dates: string[],
+): Promise<{ deleted: number; skipped: number }> => {
+  const table = TABLE_NAME();
+  let deleted = 0;
+  let skipped = 0;
+
+  for (let index = 0; index < dates.length; index += 25) {
+    const chunk = dates.slice(index, index + 25);
+    try {
+      await docClient.send(
+        new TransactWriteCommand({
+          TransactItems: chunk.map((date) => ({
+            Delete: {
+              TableName: table,
+              Key: { PK: unitPK(unitId), SK: nightSK(date) },
+              ConditionExpression: 'kind = :ota',
+              ExpressionAttributeValues: { ':ota': 'OTA' },
+            },
+          })),
+        }),
+      );
+      deleted += chunk.length;
+    } catch (error) {
+      console.error('ota_delete_transaction_failed', { unitId, size: chunk.length, error });
+      const results = await Promise.allSettled(
+        chunk.map((date) =>
+          docClient.send(
+            new DeleteCommand({
+              TableName: table,
+              Key: { PK: unitPK(unitId), SK: nightSK(date) },
+              ConditionExpression: 'kind = :ota',
+              ExpressionAttributeValues: { ':ota': 'OTA' },
+            }),
+          ),
+        ),
+      );
+      for (const result of results) {
+        if (result.status === 'fulfilled') deleted += 1;
+        else skipped += 1;
+      }
+    }
+  }
+
+  return { deleted, skipped };
+};
 
 export const OccupancyRepository = {
   async listNights(unitId: string, from: string, to: string): Promise<NightItem[]> {
@@ -138,7 +190,7 @@ export const OccupancyRepository = {
     desired: Map<string, { refId: string; summary: string }>,
     from: string,
     to: string,
-  ): Promise<{ added: number; removed: number; conflicts: number; failed: number }> {
+  ): Promise<{ added: number; removed: number; conflicts: number; failed: number; skipped: number }> {
     const table = TABLE_NAME();
     const existing = await this.listNights(unitId, from, to);
 
@@ -161,17 +213,7 @@ export const OccupancyRepository = {
       return !current || current.refId !== desired.get(date)?.refId;
     });
 
-    for (let index = 0; index < toDelete.length; index += 25) {
-      let requestItems: Record<string, { DeleteRequest: { Key: Record<string, string> } }[]> = {
-        [table]: toDelete.slice(index, index + 25).map((date) => ({
-          DeleteRequest: { Key: { PK: unitPK(unitId), SK: nightSK(date) } },
-        })),
-      };
-      while (Object.keys(requestItems).length > 0) {
-        const response = await docClient.send(new BatchWriteCommand({ RequestItems: requestItems }));
-        requestItems = (response.UnprocessedItems ?? {}) as typeof requestItems;
-      }
-    }
+    const deleted = await deleteOtaNights(unitId, toDelete);
 
     let added = 0;
     let failed = 0;
@@ -234,6 +276,39 @@ export const OccupancyRepository = {
       }
     }
 
-    return { added, removed: toDelete.length, conflicts, failed };
+    return {
+      added,
+      removed: deleted.deleted,
+      conflicts,
+      failed,
+      skipped: deleted.skipped,
+    };
+  },
+
+  /**
+   * Removes OTA nights older than the sync window so the table does not grow
+   * forever as the window slides forward.
+   */
+  async pruneOtaNights(unitId: string, before: string): Promise<number> {
+    const result = await docClient.send(
+      new QueryCommand({
+        TableName: TABLE_NAME(),
+        KeyConditionExpression: 'PK = :pk AND SK < :before',
+        ExpressionAttributeValues: {
+          ':pk': unitPK(unitId),
+          ':before': nightSK(before),
+        },
+        ProjectionExpression: '#d, #k',
+        ExpressionAttributeNames: { '#d': 'date', '#k': 'kind' },
+      }),
+    );
+
+    const stale = (result.Items ?? [])
+      .filter((item) => item.kind === 'OTA' && typeof item.date === 'string')
+      .map((item) => item.date as string);
+
+    if (!stale.length) return 0;
+    const { deleted } = await deleteOtaNights(unitId, stale);
+    return deleted;
   },
 };
