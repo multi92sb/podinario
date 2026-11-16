@@ -70,3 +70,11 @@ export const parseIcs = (raw: string): IcsEvent[] => {
 
   return events;
 };
+
+/**
+ * Stable identity for an imported event. Booking regenerates iCal UIDs on every
+ * export, so the ref may only depend on the event content; otherwise every sync
+ * deletes and rewrites the whole calendar.
+ */
+export const otaEventRef = (provider: string, event: IcsEvent): string =>
+  `${provider}#${event.closed ? 'closed' : 'reserved'}#${event.start}#${event.end}`;

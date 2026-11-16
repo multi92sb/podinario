@@ -59,9 +59,25 @@ const deleteOtaNights = async (
           ),
         ),
       );
+      const failures: unknown[] = [];
       for (const result of results) {
         if (result.status === 'fulfilled') deleted += 1;
-        else skipped += 1;
+        else {
+          skipped += 1;
+          failures.push(result.reason);
+        }
+      }
+      if (failures.length) {
+        // A conditional check means the date became a site booking (expected);
+        // anything else (throttling, network, permissions) must not look healthy.
+        console.error('ota_delete_items_skipped', {
+          unitId,
+          attempted: chunk.length,
+          skipped: failures.length,
+          reasons: failures.slice(0, 3).map((reason) =>
+            reason instanceof Error ? `${reason.name}: ${reason.message}` : String(reason),
+          ),
+        });
       }
     }
   }
@@ -287,28 +303,37 @@ export const OccupancyRepository = {
 
   /**
    * Removes OTA nights older than the sync window so the table does not grow
-   * forever as the window slides forward.
+   * forever as the window slides forward. The range is paged: a unit with years
+   * of booking history easily exceeds the 1 MB single-page limit.
    */
-  async pruneOtaNights(unitId: string, before: string): Promise<number> {
-    const result = await docClient.send(
-      new QueryCommand({
-        TableName: TABLE_NAME(),
-        KeyConditionExpression: 'PK = :pk AND SK < :before',
-        ExpressionAttributeValues: {
-          ':pk': unitPK(unitId),
-          ':before': nightSK(before),
-        },
-        ProjectionExpression: '#d, #k',
-        ExpressionAttributeNames: { '#d': 'date', '#k': 'kind' },
-      }),
-    );
+  async pruneOtaNights(unitId: string, before: string): Promise<{ deleted: number; skipped: number }> {
+    const stale: string[] = [];
+    let startKey: Record<string, unknown> | undefined;
 
-    const stale = (result.Items ?? [])
-      .filter((item) => item.kind === 'OTA' && typeof item.date === 'string')
-      .map((item) => item.date as string);
+    do {
+      const result = await docClient.send(
+        new QueryCommand({
+          TableName: TABLE_NAME(),
+          KeyConditionExpression: 'PK = :pk AND SK < :before',
+          ExpressionAttributeValues: {
+            ':pk': unitPK(unitId),
+            ':before': nightSK(before),
+          },
+          ProjectionExpression: '#d, #k',
+          ExpressionAttributeNames: { '#d': 'date', '#k': 'kind' },
+          ExclusiveStartKey: startKey,
+        }),
+      );
 
-    if (!stale.length) return 0;
-    const { deleted } = await deleteOtaNights(unitId, stale);
-    return deleted;
+      for (const item of result.Items ?? []) {
+        if (item.kind === 'OTA' && typeof item.date === 'string') {
+          stale.push(item.date as string);
+        }
+      }
+      startKey = result.LastEvaluatedKey as Record<string, unknown> | undefined;
+    } while (startKey);
+
+    if (!stale.length) return { deleted: 0, skipped: 0 };
+    return deleteOtaNights(unitId, stale);
   },
 };

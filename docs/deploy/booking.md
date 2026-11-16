@@ -205,8 +205,13 @@ into DynamoDB:
 - the event ref is derived from `CLOSED/RESERVED` + start + end, because Booking
   regenerates iCal `UID`s on every export; a UID-based ref rewrote every night
   on every run;
-- OTA nights older than the 30-day lookback are pruned, so the table does not
-  grow forever;
+- OTA nights older than the 30-day lookback are pruned (paged query, so long
+  histories are fully covered), so the table does not grow forever;
+- a feed that is not a valid VCALENDAR (an HTML maintenance page served with
+  200, a truncated body) or that parses to zero events is treated as a failure
+  and changes nothing, because an empty result would otherwise wipe every block
+  and publish unavailable dates; set `OTA_ALLOW_EMPTY_FEED=true` only if the
+  whole calendar is genuinely opened on Booking;
 - if Booking blocks a date that already has a site booking/closure, the date is
   reported as a conflict and the site record wins;
 - removed Booking events free the dates on the next run;

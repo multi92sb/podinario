@@ -22,6 +22,7 @@ provider:
     ADMIN_URL: ${env:ADMIN_URL, 'https://podinario.rs/admin/'}
     CONTACT_PHONE: ${env:CONTACT_PHONE, '+381 64 27 18 637'}
     OTA_SYNC_ENABLED: ${env:OTA_SYNC_ENABLED, 'true'}
+    OTA_ALLOW_EMPTY_FEED: ${env:OTA_ALLOW_EMPTY_FEED, 'false'}
     BOOKING_ICAL_AP1: ${env:BOOKING_ICAL_AP1, ''}
     BOOKING_ICAL_AP2: ${env:BOOKING_ICAL_AP2, ''}
     BOOKING_ICAL_AP4: ${env:BOOKING_ICAL_AP4, ''}

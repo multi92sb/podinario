@@ -1,5 +1,5 @@
 import { addDays, addMonths, eachNight, todayInBelgrade } from '../lib/dates';
-import { parseIcs } from '../lib/ics';
+import { otaEventRef, parseIcs } from '../lib/ics';
 import { OccupancyRepository } from '../db/repositories/occupancyRepository';
 
 const OTA_UNITS = [
@@ -33,7 +33,14 @@ const fetchFeed = async (url: string): Promise<string> => {
     signal: AbortSignal.timeout(20_000),
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.text();
+
+  const body = await response.text();
+  // A proxy or maintenance page can answer 200 with HTML. Without this check an
+  // unparseable body looks like "no bookings" and would wipe every block.
+  if (!body.includes('BEGIN:VCALENDAR') || !body.includes('END:VCALENDAR')) {
+    throw new Error('not_ical');
+  }
+  return body;
 };
 
 /**
@@ -64,13 +71,17 @@ export const syncOtaCalendars = async (): Promise<{
     try {
       const raw = await fetchFeed(url);
       const events = parseIcs(raw);
+      // An empty booking calendar is possible in theory, but for these units it
+      // means Booking returned nothing usable. Wiping every block would publish
+      // unavailable dates, so fail closed unless explicitly allowed.
+      if (events.length === 0 && process.env.OTA_ALLOW_EMPTY_FEED !== 'true') {
+        throw new Error('empty_calendar');
+      }
       const desired = new Map<string, { refId: string; summary: string }>();
       let nightCount = 0;
 
       for (const event of events) {
-        // Booking regenerates DTSTART/DTEND-independent UIDs on every export, so
-        // the ref has to be derived from the event content to stay stable.
-        const refId = `booking.com#${event.closed ? 'closed' : 'reserved'}#${event.start}#${event.end}`;
+        const refId = otaEventRef('booking.com', event);
         const summary = event.closed
           ? 'Booking.com — zatvoreno'
           : 'Booking.com — rezervacija';
@@ -100,7 +111,8 @@ export const syncOtaCalendars = async (): Promise<{
         events: events.length,
         nights: nightCount,
         ...applied,
-        pruned,
+        skipped: applied.skipped + pruned.skipped,
+        pruned: pruned.deleted,
       });
     } catch (error) {
       console.error('ota_sync_failed', { unitId: unit.unitId, error });
