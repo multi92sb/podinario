@@ -1,0 +1,10 @@
+{
+  "HostedZoneId": "/hostedzone/Z02464461YKX7DNOY67YN",
+  "NameServers": [
+    "ns-262.awsdns-32.com",
+    "ns-1995.awsdns-57.co.uk",
+    "ns-629.awsdns-14.net",
+    "ns-1149.awsdns-15.org"
+  ],
+  "RecordCount": 24
+}

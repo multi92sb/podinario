@@ -1,0 +1,17 @@
+﻿{
+    "_cpanel-dcv-test-record.podinario.rs":  [
+                                                 "_cpanel-dcv-test-record=BXuaEza8OPpLa1PzxzZdMV9BNIQkeb_2EIO6cvTHlZ3tSnXm33lxl1O8ElFx_Ltm"
+                                             ],
+    "_acme-challenge.www.test.gastro.podinario.rs":  [
+                                                         "F7Hq7rxG2fDRmq155JmTOZD8ePIyTeNkq5kwYZ2jRFA"
+                                                     ],
+    "podinario.rs":  [
+                         "v=spf1 +a +mx +ip4:82.214.95.141 include:relay.mailbaby.net ~all"
+                     ],
+    "_acme-challenge.podinario.rs":  [
+                                         "tWZC98SC14pvZsD8odarr6hrR0hnkENOQXiFQaSjaCE"
+                                     ],
+    "default._domainkey.podinario.rs":  [
+                                            "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA35JOhLugPy9u0728mIpfy9bihp7EsK1rcx30MTccwVC2uM20rX9onWL/93buKgBKGEENrGe5qeILGZzCt/LgFEV6eKtH7WPFCyexlx8jZMNvCi/QX/FoZtmPdNxScos8VCVepn1pPjuTGI6JJi7+oBG/VHESgM1RSPaG+nOfZPCiFJAbegfSsoZh8VlOq9Q876ybaUZIPm4cfQLIVhJwtJArqFq2HUpni1IZxV/RPABBvdS0JAY/K5SeFFOV7sVIK76BXzgHjeHyzWS4x9CDUvOUGwHN7Lr/190FlFRPZsVBzxOiDt5nn3pGXXREsEENxOgU3xWNWl2s72ygi4eGHwIDAQAB;"
+                                        ]
+}
