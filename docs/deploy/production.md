@@ -46,9 +46,16 @@ nothing. The cutover is the apex/www record flip inside Route53:
 - `www.podinario.rs` CNAME `podinario.rs` → CNAME `d2ajctfkf3qsoq.cloudfront.net`
   (the function 301s www → apex)
 
-Preserved unchanged: MX (cPanel mail), SPF, cPanel DKIM, all three SES DKIM
-CNAMEs, cPanel service subdomains, nailsav records, ACM validation CNAMEs
-(kept for certificate auto-renewal).
+Preserved unchanged: SPF, cPanel DKIM, all three SES DKIM CNAMEs, cPanel
+service subdomains, nailsav records, ACM validation CNAMEs (kept for
+certificate auto-renewal).
+
+**Mail fix applied before cutover:** the old zone had MX → `podinario.rs` and
+`mail` as a CNAME to the apex, which would have pointed mail at CloudFront
+after the flip. In Route53, `mail.podinario.rs` is now an **A record**
+(82.214.95.141) and MX is `0 mail.podinario.rs`, so mail keeps working while
+the apex serves the new site. The cPanel zone still has the old MX shape —
+if nameservers are ever rolled back, mail works there as before.
 
 ## WordPress 301 map
 
@@ -101,6 +108,20 @@ cd backend
 $env:TABLE_NAME="PodinarioBooking-prod"; $env:AWS_REGION="eu-west-1"
 npx serverless deploy --stage prod
 ```
+
+## Shutdown of the old site (owner decision)
+
+The 301 map lives in CloudFront, so once DNS is flipped the old WordPress is
+not needed for redirects. Shutdown sequence:
+
+1. Cutover + full verification (redirects, booking flow, mail, sync).
+2. Keep the old hosting as a rollback safety net for ~2–4 weeks.
+3. Then shut down WordPress. **Mail caveat:** MX points at the old server
+   (82.214.95.141). If any `@podinario.rs` mailboxes are in use, either keep
+   the hosting account for mail or migrate mail first — cancelling hosting
+   kills those mailboxes. The domain registration/renewal (Akton, due
+   Jul 2027) must stay active regardless.
+4. `nailsav.podinario.rs` is independent (own CloudFront) and unaffected.
 
 ## Rollback
 
