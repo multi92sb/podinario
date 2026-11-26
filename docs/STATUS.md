@@ -1,8 +1,8 @@
 # Project status
 
-**Updated:** 12 Nov 2026  
-**Current milestone:** M3 — booking system (core flow live on staging)  
-**Live site:** https://podinario.rs (old WordPress still running)
+**Updated:** 26 Nov 2026  
+**Current milestone:** M5 — production cutover (AWS ready, waiting on registrar NS change)  
+**Live site:** https://podinario.rs (old WordPress still running until DNS flip)
 
 ---
 
@@ -15,7 +15,7 @@
 | M2 Public site + content | **In progress** | Home, units, unit galleries, gallery page and the Sokobanja guide with seven attraction pages done; routes, POIs, news and EN remain |
 | M3 Booking backend | **Done for v1** | Availability, request API, emails, transactional confirm, owner closures, admin calendar, iCal export and Booking.com import live; rates/settings editing remain in M4 |
 | M4 Admin | **Partial** | Login, booking inbox, approve/decline/cancel and closure calendar done; units/rates, media and settings remain |
-| M5 Migration + launch | Not started | 301 map prepared conceptually in the plan |
+| M5 Migration + launch | **In progress** | Prod CloudFront/ACM/backend/Route53 ready and verified; WordPress 301 map implemented and tested; NS change requested from Akton (ticket #XTH-530777); DNS flip + Booking URL update remain |
 | M6 Post-launch | Not started | |
 
 ---
