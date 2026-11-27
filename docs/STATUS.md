@@ -1,8 +1,8 @@
 # Project status
 
-**Updated:** 26 Nov 2026  
-**Current milestone:** M5 — production cutover (AWS ready, waiting on registrar NS change)  
-**Live site:** https://podinario.rs (old WordPress still running until DNS flip)
+**Updated:** 27 Nov 2026  
+**Current milestone:** M5 — live on `podinario.rs` (Booking connection URLs pending)  
+**Live site:** https://podinario.rs (new Astro site; old WordPress kept as rollback)
 
 ---
 
@@ -15,7 +15,7 @@
 | M2 Public site + content | **In progress** | Home, units, unit galleries, gallery page and the Sokobanja guide with seven attraction pages done; routes, POIs, news and EN remain |
 | M3 Booking backend | **Done for v1** | Availability, request API, emails, transactional confirm, owner closures, admin calendar, iCal export and Booking.com import live; rates/settings editing remain in M4 |
 | M4 Admin | **Partial** | Login, booking inbox, approve/decline/cancel and closure calendar done; units/rates, media and settings remain |
-| M5 Migration + launch | **In progress** | Prod CloudFront/ACM/backend/Route53 ready and verified; WordPress 301 map implemented and tested; NS change requested from Akton (ticket #XTH-530777); DNS flip + Booking URL update remain |
+| M5 Migration + launch | **Live** | `podinario.rs` serves the new site via CloudFront + Route53; 301 map verified, full booking flow tested in production, mail preserved (MX → mail.podinario.rs). Remaining: point the five Booking connections at the production feed URLs |
 | M6 Post-launch | Not started | |
 
 ---
@@ -80,6 +80,11 @@
   - Sep 2027 shows AP1, AP2 and AP5 free, AP4 and Studio blocked;
   - no conflicts with site bookings or owner closures;
   - both directions are connected in Booking extranet and show `OK`.
+- Production cutover (27 Nov 2026): DNS moved to Route53, apex on CloudFront,
+  `www` 301s to apex. Verified live: every page 200, all WordPress 301s, 410 for
+  WP infrastructure, custom 404, API health, booking request -> admin approve ->
+  availability -> iCal -> cancel (test booking cancelled afterwards), robots,
+  sitemap and canonicals. Mail preserved: MX -> `mail.podinario.rs` -> old server.
 - Home search reflects the sync: Jul 2027 returns no units; 1–5 Sep 2027 returns
   AP1, AP2 and AP5.
 - Unit page with the booking calendar: Lighthouse mobile **100 / 100 / 100 / 100**, LCP 1.3 s, CLS 0.
