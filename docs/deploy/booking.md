@@ -227,8 +227,9 @@ therefore also closed on the site.
 The reverse direction is configured too: each Booking.com connection named
 `Podinario.rs` imports the unit's tokenised site feed, so confirmed direct
 bookings and owner closures block the same dates on Booking.com. The URLs
-currently point at the staging CloudFront host; update them to `podinario.rs`
-during the production cutover (keep `ICAL_SECRET` unchanged or the tokens change).
+point at `https://podinario.rs/api/ical/<unit>/<token>.ics` (moved there at the
+27 Nov 2026 cutover; `ICAL_SECRET` is unchanged, so the tokens are the same as
+on staging).
 
 ## Not built yet
 
