@@ -18,8 +18,8 @@ provider:
     ADMIN_EMAIL: ${env:ADMIN_EMAIL}
     SES_FROM_EMAIL: ${env:SES_FROM_EMAIL, 'noreply@podinario.rs'}
     OWNER_EMAIL: ${env:OWNER_EMAIL}
-    SITE_URL: ${env:SITE_URL, 'https://podinario.rs'}
-    ADMIN_URL: ${env:ADMIN_URL, 'https://podinario.rs/admin/'}
+    SITE_URL: ${self:custom.siteUrl}
+    ADMIN_URL: ${self:custom.siteUrl}/admin/
     CONTACT_PHONE: ${env:CONTACT_PHONE, '+381 64 27 18 637'}
     OTA_SYNC_ENABLED: ${env:OTA_SYNC_ENABLED, 'true'}
     OTA_ALLOW_EMPTY_FEED: ${env:OTA_ALLOW_EMPTY_FEED, 'false'}
@@ -77,6 +77,10 @@ provider:
 
 custom:
   tableName: ${env:TABLE_NAME, 'PodinarioBooking-${sls:stage}'}
+  stageUrls:
+    stage: https://d1haypedkb7pws.cloudfront.net
+    prod: https://podinario.rs
+  siteUrl: ${self:custom.stageUrls.${sls:stage}, 'https://podinario.rs'}
   esbuild:
     bundle: true
     minify: false

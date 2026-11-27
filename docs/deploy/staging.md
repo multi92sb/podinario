@@ -58,6 +58,9 @@ aws cloudfront create-invalidation \
 
 - Staging uses the production canonical URLs (`https://podinario.rs/...`) on
   purpose; it is a preview of the final site.
+- The backend derives `SITE_URL`/`ADMIN_URL` from the stage
+  (`custom.stageUrls` in `backend/serverless.yml`), so staging emails link to
+  staging and production emails link to `podinario.rs`.
 - Do not add the staging URL to Search Console or link it publicly.
 - The distribution uses the default CloudFront certificate; the production domain
   will use an ACM certificate for `podinario.rs` and `www`.
