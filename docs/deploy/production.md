@@ -123,6 +123,12 @@ not needed for redirects. Shutdown sequence:
    Jul 2027) must stay active regardless.
 4. `nailsav.podinario.rs` is independent (own CloudFront) and unaffected.
 
+Mailboxes: none. cPanel has only the `podinari` system account and the
+default address points at it, so no real `@podinario.rs` mailbox exists and
+nothing needs migrating. Both sites only *send* (SES, `noreply@podinario.rs`).
+When the hosting is cancelled, set a null MX (`0 .`) unless a mailbox service
+is introduced first.
+
 ## Rollback
 
 1. In Route53: apex A → `82.214.95.141`, www CNAME → `podinario.rs` (TTL 300).
