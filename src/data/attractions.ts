@@ -1,7 +1,12 @@
 import type { ImageMetadata } from 'astro';
 import rtanjImage from '../assets/guide/rtanj.jpg';
 import akvaParkImage from '../assets/guide/akva-park.jpg';
+import akvaParkCardImage from '../assets/guide/akva-park-card.jpg';
 import sestKaceImage from '../assets/guide/sest-kace.jpg';
+import ripaljkaImage from '../assets/guide/ripaljka.jpg';
+import ozrenImage from '../assets/guide/ozren.jpg';
+import sokogradImage from '../assets/guide/sokograd.jpg';
+import vrmdzaImage from '../assets/guide/vrmdza.jpg';
 
 export interface Attraction {
   slug: string;
@@ -18,6 +23,7 @@ export interface Attraction {
   highlights: { title: string; text: string }[];
   practical: { label: string; value: string }[];
   image?: ImageMetadata;
+  cardImage?: ImageMetadata;
   imageAlt?: string;
   related: string[];
 }
@@ -59,6 +65,8 @@ export const attractions: Attraction[] = [
       { label: 'Ponesite', value: 'Vodu, obuću sa đonom, jaknu i zaštitu od sunca' },
       { label: 'Napomena', value: 'Leti vodotok zna da presuši — proverite pre dolaska' },
     ],
+    image: ripaljkaImage,
+    imageAlt: 'Vodopad Ripaljka u zelenoj šumi, sa stazom i drvenim mostićem',
     related: ['ozren', 'sokograd', 'rtanj'],
   },
   {
@@ -101,6 +109,8 @@ export const attractions: Attraction[] = [
       { label: 'Za vrh', value: 'Markirane staze, 3+ sata uspona, dobra oprema' },
       { label: 'Napomena', value: 'Planinski putevi su uski; izbegavajte noćnu vožnju' },
     ],
+    image: ozrenImage,
+    imageAlt: 'Pogled sa Ozrena na sokobanjsku kotlinu i planinu Rtanj',
     related: ['ripaljka', 'rtanj', 'vrmdza'],
   },
   {
@@ -189,6 +199,8 @@ export const attractions: Attraction[] = [
       { label: 'Ponesite', value: 'Vodu, obuću za stene, sredstvo protiv komaraca' },
       { label: 'Napomena', value: 'Nema stalne službe na lokalitetu; pazite na ivice' },
     ],
+    image: sokogradImage,
+    imageAlt: 'Bedemi srednjovekovnog Sokograda na steni iznad kanjona Moravice',
     related: ['ripaljka', 'sest-kace', 'ozren'],
   },
   {
@@ -232,6 +244,8 @@ export const attractions: Attraction[] = [
       { label: 'Ponesite', value: 'Gotovinu, vodu, obuću za makadam' },
       { label: 'Napomena', value: 'Nema velikih prodavnica; proverite radno vreme restorana' },
     ],
+    image: vrmdzaImage,
+    imageAlt: 'Vrmdžansko jezero u podnožju Rtnja u večernjem svetlu',
     related: ['rtanj', 'ozren', 'sokograd'],
   },
   {
@@ -249,7 +263,7 @@ export const attractions: Attraction[] = [
       'Akva park Podina je kompleks otvorenih bazena u sportsko-rekreativnoj zoni Podina, oko 1,5 kilometara od centra Sokobanje. Prostire se na oko 16.000 kvadratnih metara i u sezoni može da primi do 2.000 posetilaca.',
       'U kompleksu je šest bazena: poluolimpijski bazen od 25 metara, rekreativni bazen sa vodenim pečurkama, bazen sa toboganima i dečiji bazen sa vodenim atrakcijama. Tu su i ležaljke, suncobrani, bar sa pićem i prateći objekti — svlačionice, tuševi i toaleti.',
       'Sezona obično traje od sredine juna do početka septembra, a radno vreme se menja tokom leta. Cene ulaznica se menjaju iz godine u godinu, pa ih proverite na ulazu ili na zvaničnom sajtu pre dolaska. U julu i avgustu je najgušće; dolazak ujutru znači kraći red i bolje mesto.',
-      'Za goste Podinaria ovo je najjednostavniji izlet: do akva parka se stiže za deset do petnaest minuta hoda, pa nema brige o parkingu ni o prevozu mokre dece.',
+      'Za goste Podinaria ovo je najjednostavniji izlet: do akva parka se stiže za pet do deset minuta hoda, pa nema brige o parkingu ni o prevozu mokre dece.',
     ],
     highlights: [
       {
@@ -276,6 +290,7 @@ export const attractions: Attraction[] = [
       { label: 'Ponesite', value: 'Peškire, kupaće kostime, zaštitu od sunca, gotovinu' },
     ],
     image: akvaParkImage,
+    cardImage: akvaParkCardImage,
     imageAlt: 'Akva park Podina u Sokobanji',
     related: ['sest-kace', 'sokograd', 'ripaljka'],
   },

@@ -1,7 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import Button from './Button.astro';
 import Container from './Container.astro';
-import { navigation, site } from '../lib/site';
+import { navigation } from '../lib/site';
+import logoDark from '../assets/brand/podinario-logo-dark.png';
+import logoLight from '../assets/brand/podinario-logo-light.png';
 
 interface Props {
   /** Transparent header that sits over the hero (home page only). */
@@ -29,17 +32,27 @@ const isActive = (href: string) => {
   data-overlay={overlay ? '' : undefined}
 >
   <Container class="flex h-20 items-center justify-between gap-6">
-    <a href="/" class="flex items-center gap-3">
-      <span
-        class="logo-mark grid size-10 place-items-center rounded-full bg-forest font-display text-xl text-cream"
-        aria-hidden="true">P</span
-      >
-      <span class="logo-text leading-tight">
-        <span class="block font-display text-xl">{site.name}</span>
-        <span class="logo-sub block text-[10px] font-semibold uppercase tracking-[0.26em] text-ink-soft">
-          Sokobanja
-        </span>
-      </span>
+    <a href="/" class="flex shrink-0 items-center" aria-label="Podinario Sokobanja — početna">
+      <Image
+        src={logoDark}
+        alt=""
+        aria-hidden="true"
+        widths={[160, 240, 386]}
+        sizes="(min-width: 640px) 130px, 110px"
+        quality={90}
+        loading="eager"
+        class="site-logo site-logo-dark h-12 w-auto sm:h-14"
+      />
+      <Image
+        src={logoLight}
+        alt=""
+        aria-hidden="true"
+        widths={[160, 240, 386]}
+        sizes="(min-width: 640px) 130px, 110px"
+        quality={90}
+        loading="eager"
+        class="site-logo site-logo-light h-12 w-auto sm:h-14"
+      />
     </a>
 
     <nav class="hidden items-center gap-6 md:flex" aria-label="Glavna navigacija">
@@ -116,18 +129,25 @@ const isActive = (href: string) => {
     backdrop-filter: blur(12px);
   }
 
-  header[data-overlay]:not([data-scrolled]) .logo-mark {
-    background: rgb(248 244 234 / 0.94);
-    color: var(--color-forest);
+  .site-logo {
+    object-fit: contain;
   }
 
-  header[data-overlay]:not([data-scrolled]) .logo-text,
+  .site-logo-light {
+    display: none;
+  }
+
+  header[data-overlay]:not([data-scrolled]) .site-logo-dark {
+    display: none;
+  }
+
+  header[data-overlay]:not([data-scrolled]) .site-logo-light {
+    display: block;
+    filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.18));
+  }
+
   header[data-overlay]:not([data-scrolled]) .nav-link {
     color: var(--color-cream);
-  }
-
-  header[data-overlay]:not([data-scrolled]) .logo-sub {
-    color: rgb(248 244 234 / 0.65);
   }
 
   header[data-overlay]:not([data-scrolled]) .nav-link:hover {

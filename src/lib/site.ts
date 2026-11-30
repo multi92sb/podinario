@@ -3,7 +3,7 @@ export const site = {
   legalName: 'Podinario Sokobanja',
   url: 'https://podinario.rs',
   description:
-    'Privatni smeštaj u Sokobanji — pet apartmana i studio, Wi-Fi, terasa i obezbeđen parking, na desetak minuta od gradskog šetališta i blizu Akva parka.',
+    'Privatni smeštaj u Sokobanji — četiri apartmana i studio, Wi-Fi, terasa i obezbeđen parking, na desetak minuta od gradskog šetališta i blizu Akva parka.',
   address: {
     street: 'Gavrila Principa 2',
     city: 'Sokobanja',

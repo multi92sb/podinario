@@ -1,37 +1,37 @@
 ---
-import { Image } from 'astro:assets';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Button from '../../components/Button.astro';
-import Container from '../../components/Container.astro';
-import Footer from '../../components/Footer.astro';
-import Header from '../../components/Header.astro';
-import SectionHeading from '../../components/SectionHeading.astro';
-import { attractionPath, attractions } from '../../data/attractions';
-import { breadcrumbSchema } from '../../lib/schema';
-import { site } from '../../lib/site';
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/Button.astro";
+import Container from "../../components/Container.astro";
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import { attractionPath, attractions } from "../../data/attractions";
+import { breadcrumbSchema } from "../../lib/schema";
+import { site } from "../../lib/site";
 
 const facts = [
-  { label: 'Nadmorska visina', value: '400 m' },
-  { label: 'Termalni izvori', value: '28–45,5 °C' },
-  { label: 'Rtanj', value: '1.565 m' },
-  { label: 'Ozren', value: '1.174 m' },
+  { label: "Nadmorska visina", value: "400 m" },
+  { label: "Termalni izvori", value: "28–45,5 °C" },
+  { label: "Rtanj", value: "1.565 m" },
+  { label: "Ozren", value: "1.174 m" },
 ];
 
 const jsonLd = [
   breadcrumbSchema([
-    { name: 'Početna', path: '/' },
-    { name: 'Sokobanja', path: '/sokobanja/' },
+    { name: "Početna", path: "/" },
+    { name: "Sokobanja", path: "/sokobanja/" },
   ]),
   {
-    '@context': 'https://schema.org',
-    '@type': 'TouristDestination',
-    name: 'Sokobanja',
+    "@context": "https://schema.org",
+    "@type": "TouristDestination",
+    name: "Sokobanja",
     description:
-      'Banja i planinska destinacija u istočnoj Srbiji: termalni izvori, Ozren, Rtanj, Moravica i Sokograd.',
+      "Banja i planinska destinacija u istočnoj Srbiji: termalni izvori, Ozren, Rtanj, Moravica i Sokograd.",
     url: `${site.url}/sokobanja/`,
-    touristType: ['Porodice', 'Planinari', 'Ljubitelji prirode'],
+    touristType: ["Porodice", "Planinari", "Ljubitelji prirode"],
     includesAttraction: attractions.map((attraction) => ({
-      '@type': 'TouristAttraction',
+      "@type": "TouristAttraction",
       name: attraction.name,
       url: `${site.url}${attractionPath(attraction.slug)}`,
     })),
@@ -50,8 +50,12 @@ const jsonLd = [
     <section class="hero-wash border-b border-ink/10">
       <Container class="py-12 sm:py-16">
         <nav aria-label="Putanja" class="mb-6 text-xs text-ink-soft">
-          <a class="hover:text-forest" href="/">Početna</a>
-          <span class="mx-2" aria-hidden="true">/</span>
+          <a class="hover:text-forest" href="/">
+            Početna
+          </a>
+          <span class="mx-2" aria-hidden="true">
+            /
+          </span>
           <span aria-current="page">Sokobanja</span>
         </nav>
 
@@ -64,24 +68,22 @@ const jsonLd = [
               Sokobanja: banja, planine i reka na jednom mestu
             </h1>
             <p class="mt-6 max-w-2xl text-pretty leading-relaxed text-ink-soft sm:text-lg">
-              Sokobanja je poznata po termalnim izvorima i vazdušnoj banji, ali većina
-              gostiju ovde provede i po nekoliko dana u prirodi. Ovaj vodič objašnjava
-              gde se šta nalazi, koliko se putuje i koji izlet ima smisla za koliko
-              vremena.
+              Sokobanja je poznata po termalnim izvorima i vazdušnoj banji, ali
+              većina gostiju ovde provede i po nekoliko dana u prirodi. Ovaj
+              vodič objašnjava gde se šta nalazi, koliko se putuje i koji izlet
+              ima smisla za koliko vremena.
             </p>
           </div>
 
           <dl class="grid grid-cols-2 gap-4 rounded-3xl bg-paper p-6 shadow-card ring-1 ring-ink/10">
-            {
-              facts.map((fact) => (
-                <div>
-                  <dt class="text-[11px] uppercase tracking-[0.16em] text-ink-soft">
-                    {fact.label}
-                  </dt>
-                  <dd class="mt-1 font-display text-xl">{fact.value}</dd>
-                </div>
-              ))
-            }
+            {facts.map((fact) => (
+              <div>
+                <dt class="text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+                  {fact.label}
+                </dt>
+                <dd class="mt-1 font-display text-xl">{fact.value}</dd>
+              </div>
+            ))}
           </dl>
         </div>
       </Container>
@@ -95,59 +97,60 @@ const jsonLd = [
       />
 
       <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          attractions.map((attraction, index) => (
-            <article class="group flex flex-col overflow-hidden rounded-3xl bg-paper shadow-card ring-1 ring-ink/5">
-              <a
-                href={attractionPath(attraction.slug)}
-                class="block"
-                aria-label={attraction.name}
-              >
-                {attraction.image ? (
-                  <Image
-                    src={attraction.image}
-                    alt={attraction.imageAlt ?? attraction.name}
-                    widths={[400, 640]}
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.03]"
-                    quality={72}
-                    loading={index < 3 ? 'eager' : 'lazy'}
-                  />
-                ) : (
-                  <div
-                    class="relative grid aspect-[16/10] place-items-center overflow-hidden bg-forest-deep"
-                    aria-hidden="true"
-                  >
-                    <span class="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(199,154,91,0.35),transparent_60%),radial-gradient(circle_at_80%_80%,rgba(107,130,104,0.45),transparent_55%)]" />
-                    <span class="relative font-display text-6xl text-cream/85">
-                      {attraction.name.charAt(0)}
-                    </span>
-                  </div>
-                )}
-              </a>
+        {attractions.map((attraction, index) => (
+          <article class="group flex flex-col overflow-hidden rounded-3xl bg-paper shadow-card ring-1 ring-ink/5">
+            <a
+              href={attractionPath(attraction.slug)}
+              class="block"
+              aria-label={attraction.name}
+            >
+              {attraction.image ? (
+                <Image
+                  src={attraction.cardImage ?? attraction.image}
+                  alt={attraction.imageAlt ?? attraction.name}
+                  widths={[400, 640]}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+                  quality={72}
+                  loading={index < 3 ? "eager" : "lazy"}
+                />
+              ) : (
+                <div
+                  class="relative grid aspect-[16/10] place-items-center overflow-hidden bg-forest-deep"
+                  aria-hidden="true"
+                >
+                  <span class="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(199,154,91,0.35),transparent_60%),radial-gradient(circle_at_80%_80%,rgba(107,130,104,0.45),transparent_55%)]" />
+                  <span class="relative font-display text-6xl text-cream/85">
+                    {attraction.name.charAt(0)}
+                  </span>
+                </div>
+              )}
+            </a>
 
-              <div class="flex flex-1 flex-col p-5">
-                <p class="text-[11px] uppercase tracking-[0.18em] text-clay-dark">
-                  {attraction.distance}
-                </p>
-                <h2 class="mt-2 text-xl">
-                  <a class="transition hover:text-clay-dark" href={attractionPath(attraction.slug)}>
-                    {attraction.name}
-                  </a>
-                </h2>
-                <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">
-                  {attraction.tagline}
-                </p>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-[11px] uppercase tracking-[0.18em] text-clay-dark">
+                {attraction.distance}
+              </p>
+              <h2 class="mt-2 text-xl">
                 <a
-                  class="mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition hover:text-clay-dark"
+                  class="transition hover:text-clay-dark"
                   href={attractionPath(attraction.slug)}
                 >
-                  Detalji <span aria-hidden="true">→</span>
+                  {attraction.name}
                 </a>
-              </div>
-            </article>
-          ))
-        }
+              </h2>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">
+                {attraction.tagline}
+              </p>
+              <a
+                class="mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition hover:text-clay-dark"
+                href={attractionPath(attraction.slug)}
+              >
+                Detalji <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
     </Container>
 
@@ -157,24 +160,25 @@ const jsonLd = [
           <h2 class="text-2xl">Kako stići</h2>
           <p class="mt-3 text-sm leading-relaxed text-ink-soft">
             Autoputem E75 do Aleksinca, pa magistralnim putem još oko 30 km do
-            Sokobanje. Iz Niša vožnja traje oko sat vremena, iz Beograda oko tri.
-            Autobuska stanica je u centru, na pet minuta od smeštaja.
+            Sokobanje. Iz Niša vožnja traje oko sat vremena, iz Beograda oko
+            tri. Autobuska stanica je u centru, na pet minuta od smeštaja.
           </p>
         </div>
         <div>
           <h2 class="text-2xl">Kada doći</h2>
           <p class="mt-3 text-sm leading-relaxed text-ink-soft">
-            Jun i septembar su najprijatniji za izlete: manje gužve, prohodne staze i
-            toplo vreme. Jul i avgust su najživlji, sa akva parkom i plažama u punom
-            radu. Proleće je najbolje za Ripaljku, jesen za Rtanj i Ozren.
+            Jun i septembar su najprijatniji za izlete: manje gužve, prohodne
+            staze i toplo vreme. Jul i avgust su najživlji, sa akva parkom i
+            plažama u punom radu. Proleće je najbolje za Ripaljku, jesen za
+            Rtanj i Ozren.
           </p>
         </div>
         <div>
           <h2 class="text-2xl">Šta vredi znati</h2>
           <p class="mt-3 text-sm leading-relaxed text-ink-soft">
             Centar Sokobanje se obilazi peške. Za Rtanj, Vrmdžu i izvor Moravice
-            potreban je automobil. Cene, radno vreme i stanje staza se menjaju — pre
-            polaska proverite lokalne informacije, posebno van sezone.
+            potreban je automobil. Cene, radno vreme i stanje staza se menjaju —
+            pre polaska proverite lokalne informacije, posebno van sezone.
           </p>
         </div>
       </Container>
@@ -190,14 +194,18 @@ const jsonLd = [
             Vratite se sa izleta u mirno dvorište
           </h2>
           <p class="mt-4 max-w-xl text-pretty leading-relaxed text-cream/80">
-            Podinario je na pet do deset minuta hoda od centra, Akva parka i polaznih
-            tačaka za izlete. Pet apartmana i studio, parking u dvorištu i terasa za
-            jutarnju kafu.
+            Podinario je na pet do deset minuta hoda od centra, Akva parka i
+            polaznih tačaka za izlete. Četiri apartmana i studio, parking u
+            dvorištu i terasa za jutarnju kafu.
           </p>
         </div>
         <div class="flex flex-wrap gap-3 lg:justify-end">
-          <Button href="/smestaj" variant="light">Pogledaj apartmane</Button>
-          <Button href="/galerija" variant="outline-light">Galerija</Button>
+          <Button href="/smestaj" variant="light">
+            Pogledaj apartmane
+          </Button>
+          <Button href="/galerija" variant="outline-light">
+            Galerija
+          </Button>
         </div>
       </Container>
     </section>

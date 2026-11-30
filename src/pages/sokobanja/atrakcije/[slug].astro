@@ -1,14 +1,18 @@
 ---
-import { Image, getImage } from 'astro:assets';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Button from '../../../components/Button.astro';
-import Container from '../../../components/Container.astro';
-import Footer from '../../../components/Footer.astro';
-import Header from '../../../components/Header.astro';
-import type { Attraction } from '../../../data/attractions';
-import { attractionPath, attractions, getAttraction } from '../../../data/attractions';
-import { attractionSchema, breadcrumbSchema } from '../../../lib/schema';
-import { mailtoInquiry, site } from '../../../lib/site';
+import { Image, getImage } from "astro:assets";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Button from "../../../components/Button.astro";
+import Container from "../../../components/Container.astro";
+import Footer from "../../../components/Footer.astro";
+import Header from "../../../components/Header.astro";
+import type { Attraction } from "../../../data/attractions";
+import {
+  attractionPath,
+  attractions,
+  getAttraction,
+} from "../../../data/attractions";
+import { attractionSchema, breadcrumbSchema } from "../../../lib/schema";
+import { mailtoInquiry, site } from "../../../lib/site";
 
 export const getStaticPaths = () =>
   attractions.map((attraction) => ({
@@ -23,10 +27,10 @@ const related = attraction.related
   .filter((item): item is Attraction => Boolean(item));
 
 const facts = [
-  { label: 'Udaljenost', value: attraction.distance },
-  { label: 'Trajanje', value: attraction.duration },
-  { label: 'Najbolje vreme', value: attraction.bestTime },
-  { label: 'Ulaz', value: attraction.free },
+  { label: "Udaljenost", value: attraction.distance },
+  { label: "Trajanje", value: attraction.duration },
+  { label: "Najbolje vreme", value: attraction.bestTime },
+  { label: "Ulaz", value: attraction.free },
 ];
 
 const ogImageUrl = attraction.image
@@ -36,19 +40,19 @@ const ogImageUrl = attraction.image
           src: attraction.image,
           width: 1200,
           height: 630,
-          fit: 'cover',
+          fit: "cover",
           quality: 78,
         })
       ).src,
       Astro.site,
     ).toString()
-  : new URL('/og-default.jpg', Astro.site).toString();
+  : new URL("/og-default.jpg", Astro.site).toString();
 
 const jsonLd = [
   attractionSchema(attraction),
   breadcrumbSchema([
-    { name: 'Početna', path: '/' },
-    { name: 'Sokobanja', path: '/sokobanja/' },
+    { name: "Početna", path: "/" },
+    { name: "Sokobanja", path: "/sokobanja/" },
     { name: attraction.name, path: attractionPath(attraction.slug) },
   ]),
 ];
@@ -65,10 +69,18 @@ const jsonLd = [
   <main id="main">
     <Container class="py-10 sm:py-14">
       <nav aria-label="Putanja" class="mb-6 text-xs text-ink-soft">
-        <a class="hover:text-forest" href="/">Početna</a>
-        <span class="mx-2" aria-hidden="true">/</span>
-        <a class="hover:text-forest" href="/sokobanja">Sokobanja</a>
-        <span class="mx-2" aria-hidden="true">/</span>
+        <a class="hover:text-forest" href="/">
+          Početna
+        </a>
+        <span class="mx-2" aria-hidden="true">
+          /
+        </span>
+        <a class="hover:text-forest" href="/sokobanja">
+          Sokobanja
+        </a>
+        <span class="mx-2" aria-hidden="true">
+          /
+        </span>
         <span aria-current="page">{attraction.name}</span>
       </nav>
 
@@ -86,65 +98,69 @@ const jsonLd = [
         </div>
 
         <dl class="grid grid-cols-2 gap-4 rounded-3xl bg-paper p-6 shadow-card ring-1 ring-ink/10">
-          {
-            facts.map((fact) => (
-              <div>
-                <dt class="text-[11px] uppercase tracking-[0.14em] text-ink-soft">{fact.label}</dt>
-                <dd class="mt-1 text-sm font-medium leading-snug">{fact.value}</dd>
-              </div>
-            ))
-          }
+          {facts.map((fact) => (
+            <div>
+              <dt class="text-[11px] uppercase tracking-[0.14em] text-ink-soft">
+                {fact.label}
+              </dt>
+              <dd class="mt-1 text-sm font-medium leading-snug">
+                {fact.value}
+              </dd>
+            </div>
+          ))}
         </dl>
       </div>
 
-      {
-        attraction.image && (
-          <div class="mt-10 overflow-hidden rounded-[2rem] bg-sand shadow-soft ring-1 ring-ink/10">
-            <Image
-              src={attraction.image}
-              alt={attraction.imageAlt ?? attraction.name}
-              widths={[640, 960, 1440]}
-              sizes="(min-width: 1024px) 90vw, 100vw"
-              class="aspect-[16/9] w-full object-cover"
-              quality={74}
-              loading="eager"
-              fetchpriority="high"
-            />
-          </div>
-        )
-      }
+      {attraction.image && (
+        <div class="mt-10 overflow-hidden rounded-[2rem] bg-sand shadow-soft ring-1 ring-ink/10">
+          <Image
+            src={attraction.image}
+            alt={attraction.imageAlt ?? attraction.name}
+            widths={[640, 960, 1440]}
+            sizes="(min-width: 1024px) 90vw, 100vw"
+            class="aspect-[16/9] w-full object-cover"
+            quality={74}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      )}
 
       <div class="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[1.25fr_0.75fr]">
         <div class="max-w-2xl space-y-5 text-pretty leading-relaxed text-ink-soft">
-          {attraction.intro.map((paragraph) => <p>{paragraph}</p>)}
+          {attraction.intro.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
         </div>
 
         <aside class="self-start rounded-3xl bg-sand/50 p-6">
           <h2 class="text-lg">Praktično</h2>
           <dl class="mt-4 space-y-4 text-sm">
-            {
-              attraction.practical.map((item) => (
-                <div>
-                  <dt class="text-[11px] uppercase tracking-[0.14em] text-ink-soft">{item.label}</dt>
-                  <dd class="mt-1 leading-relaxed">{item.value}</dd>
-                </div>
-              ))
-            }
+            {attraction.practical.map((item) => (
+              <div>
+                <dt class="text-[11px] uppercase tracking-[0.14em] text-ink-soft">
+                  {item.label}
+                </dt>
+                <dd class="mt-1 leading-relaxed">{item.value}</dd>
+              </div>
+            ))}
           </dl>
         </aside>
       </div>
 
       <section class="mt-16" aria-labelledby="sta-videti">
-        <h2 id="sta-videti" class="text-2xl sm:text-3xl">Šta videti i uraditi</h2>
+        <h2 id="sta-videti" class="text-2xl sm:text-3xl">
+          Šta videti i uraditi
+        </h2>
         <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {
-            attraction.highlights.map((highlight) => (
-              <div class="rounded-3xl bg-paper p-6 shadow-card ring-1 ring-ink/5">
-                <h3 class="text-lg">{highlight.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-ink-soft">{highlight.text}</p>
-              </div>
-            ))
-          }
+          {attraction.highlights.map((highlight) => (
+            <div class="rounded-3xl bg-paper p-6 shadow-card ring-1 ring-ink/5">
+              <h3 class="text-lg">{highlight.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+                {highlight.text}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -155,49 +171,64 @@ const jsonLd = [
               Gde odsesti
             </p>
             <h2 class="mt-3 text-balance text-2xl sm:text-3xl">
-              Podinario — pet apartmana i studio u Sokobanji
+              Podinario — četiri apartmana i studio u Sokobanji
             </h2>
             <p class="mt-3 max-w-xl text-sm leading-relaxed text-cream/80">
-              Mirno dvorište, terasa i obezbeđen parking, na pet do deset minuta od
-              centra i Akva parka. Cene su po apartmanu za noć.
+              Mirno dvorište, terasa i obezbeđen parking, na pet do deset minuta
+              od centra i Akva parka. Cene su po apartmanu za noć.
             </p>
           </div>
           <div class="flex flex-wrap gap-3 md:justify-end">
-            <Button href="/smestaj" variant="light">Pogledaj smeštaj</Button>
-            <Button href={mailtoInquiry(`Upit — ${attraction.name}`)} variant="outline-light">
+            <Button href="/smestaj" variant="light">
+              Pogledaj smeštaj
+            </Button>
+            <Button
+              href={mailtoInquiry(`Upit — ${attraction.name}`)}
+              variant="outline-light"
+            >
               Pošalji upit
             </Button>
           </div>
         </div>
       </section>
 
-      {
-        related.length > 0 && (
-          <section class="mt-16 border-t border-ink/10 pt-12" aria-labelledby="povezano">
-            <h2 id="povezano" class="text-2xl">Još iz Sokobanje</h2>
-            <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {related.map((item) => (
-                <a
-                  class="group rounded-2xl bg-paper p-5 shadow-card ring-1 ring-ink/5 transition hover:ring-forest/30"
-                  href={attractionPath(item.slug)}
-                >
-                  <p class="text-[11px] uppercase tracking-[0.16em] text-ink-soft">
-                    {item.distance}
-                  </p>
-                  <p class="mt-1 font-display text-lg transition group-hover:text-clay-dark">
-                    {item.name}
-                  </p>
-                </a>
-              ))}
-            </div>
-            <p class="mt-8 text-xs text-ink-soft">
-              Informacije su pripremljene za goste Podinaria. Udaljenosti su
-              približne, a cene i radno vreme se menjaju — proverite pre polaska.
-              Kontakt: <a class="text-forest underline underline-offset-4" href={`tel:${site.phoneHref}`}>{site.phone}</a>.
-            </p>
-          </section>
-        )
-      }
+      {related.length > 0 && (
+        <section
+          class="mt-16 border-t border-ink/10 pt-12"
+          aria-labelledby="povezano"
+        >
+          <h2 id="povezano" class="text-2xl">
+            Još iz Sokobanje
+          </h2>
+          <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {related.map((item) => (
+              <a
+                class="group rounded-2xl bg-paper p-5 shadow-card ring-1 ring-ink/5 transition hover:ring-forest/30"
+                href={attractionPath(item.slug)}
+              >
+                <p class="text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+                  {item.distance}
+                </p>
+                <p class="mt-1 font-display text-lg transition group-hover:text-clay-dark">
+                  {item.name}
+                </p>
+              </a>
+            ))}
+          </div>
+          <p class="mt-8 text-xs text-ink-soft">
+            Informacije su pripremljene za goste Podinaria. Udaljenosti su
+            približne, a cene i radno vreme se menjaju — proverite pre polaska.
+            Kontakt:{" "}
+            <a
+              class="text-forest underline underline-offset-4"
+              href={`tel:${site.phoneHref}`}
+            >
+              {site.phone}
+            </a>
+            .
+          </p>
+        </section>
+      )}
     </Container>
   </main>
 

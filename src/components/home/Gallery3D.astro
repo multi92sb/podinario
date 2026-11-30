@@ -1,0 +1,334 @@
+---
+import { Image } from 'astro:assets';
+import Container from '../Container.astro';
+
+import yard from '../../assets/units/shared/yard-playground.jpg';
+import trampoline from '../../assets/units/shared/trampoline.jpg';
+import studioTerrace from '../../assets/units/studio/01-terrace.jpg';
+import lounge from '../../assets/units/ap2/02-terrace-lounge.jpg';
+import coffee from '../../assets/units/ap5/06-coffee-detail.jpg';
+import living from '../../assets/units/ap1/01-living-room.jpg';
+
+const photos = [
+  { src: yard, alt: 'Dvorište sa igralištem', caption: 'Dvorište' },
+  { src: trampoline, alt: 'Trampolina za decu', caption: 'Trampolina' },
+  { src: coffee, alt: 'Kafa na terasi', caption: 'Jutarnja kafa' },
+  { src: studioTerrace, alt: 'Terasa studija', caption: 'Terasa studija' },
+  { src: lounge, alt: 'Terasa apartmana 2', caption: 'Apartman 2' },
+  { src: living, alt: 'Dnevna soba apartmana 1', caption: 'Apartman 1' },
+];
+---
+
+<section id="galerija-3d" class="gallery-3d relative isolate overflow-hidden bg-forest-deep text-cream" aria-labelledby="gallery-3d-title">
+  <div class="gallery-3d__glow" aria-hidden="true"></div>
+  <Container class="relative z-10 py-20 sm:py-24">
+    <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+      <div class="max-w-2xl">
+        <p class="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.26em] text-gold-soft">
+          <span class="h-px w-8 bg-gold-soft/60" aria-hidden="true"></span>
+          Interaktivna galerija
+        </p>
+        <h2 id="gallery-3d-title" class="mt-4 text-balance text-3xl sm:text-5xl">
+          Podinario iz drugog ugla
+        </h2>
+        <p class="mt-4 max-w-xl text-pretty text-sm leading-relaxed text-cream/70 sm:text-base">
+          Dvorište, terase i enterijer — stvarne fotografije objekta, u galeriji
+          koju možete da rotirate.
+        </p>
+      </div>
+      <a
+        href="/galerija"
+        class="shrink-0 text-sm font-semibold text-cream underline decoration-gold-soft/50 underline-offset-8 transition hover:text-gold-soft"
+      >
+        Cela galerija →
+      </a>
+    </div>
+
+    <div
+      class="gallery-3d__viewport no-scrollbar mt-8"
+      data-gallery-3d
+      tabindex="0"
+      role="region"
+      aria-roledescription="3D karusel"
+      aria-label="Fotografije Podinaria. Koristite strelice na tastaturi ili prevucite za rotaciju."
+    >
+      <div class="gallery-3d__ring" data-gallery-ring>
+        {
+          photos.map((photo, index) => (
+            <figure
+              class="gallery-3d__card"
+              data-gallery-card
+              data-active={index === 0 ? 'true' : 'false'}
+              style={`--index: ${index};`}
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                widths={[360, 640]}
+                sizes="320px"
+                quality={76}
+                loading="lazy"
+                draggable="false"
+                class="gallery-3d__image"
+              />
+              <figcaption class="gallery-3d__caption">
+                <span class="text-[10px] tracking-[0.18em] text-cream/65">
+                  {String(index + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
+                </span>
+                <span class="mt-1 block font-display text-xl">{photo.caption}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mt-5 flex flex-col items-center justify-between gap-5 sm:flex-row" data-gallery-controls hidden>
+      <p class="text-center text-xs leading-relaxed text-cream/60 sm:text-left">
+        <span class="sm:hidden">Prevucite prstom za rotaciju</span>
+        <span class="hidden sm:inline">Prevucite mišem ili koristite ← → na tastaturi</span>
+      </p>
+
+      <div class="flex items-center gap-4">
+        <p class="min-w-32 text-center text-xs text-cream/70" aria-live="polite" aria-atomic="true">
+          <span data-gallery-current>01 / 06</span>
+          <span class="mx-2 text-cream/30" aria-hidden="true">·</span>
+          <span data-gallery-caption>Dvorište</span>
+        </p>
+        <div class="flex gap-2">
+          <button
+            type="button"
+            class="grid size-11 place-items-center rounded-full border border-cream/25 text-lg text-cream transition hover:border-gold-soft hover:text-gold-soft"
+            data-gallery-prev
+            aria-label="Prethodna fotografija"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            class="grid size-11 place-items-center rounded-full border border-cream/25 text-lg text-cream transition hover:border-gold-soft hover:text-gold-soft"
+            data-gallery-next
+            aria-label="Sledeća fotografija"
+          >
+            →
+          </button>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .gallery-3d {
+    contain: layout paint;
+  }
+
+  .gallery-3d__glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 50% 58%, rgb(248 244 234 / 0.1), transparent 48%),
+      linear-gradient(115deg, transparent 25%, rgb(231 199 149 / 0.035) 50%, transparent 75%);
+  }
+
+  .gallery-3d__viewport {
+    --card-w: min(64vw, 240px);
+    --card-h: min(84vw, 320px);
+    --depth: 330px;
+    --viewport-h: 420px;
+    position: relative;
+    overflow-x: auto;
+    padding: 1rem 0.25rem 1.75rem;
+  }
+
+  .gallery-3d__ring {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .gallery-3d__card {
+    position: relative;
+    flex: 0 0 min(78vw, 300px);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid rgb(248 244 234 / 0.14);
+    border-radius: 1.75rem;
+    background: var(--color-forest);
+    box-shadow: 0 30px 70px -28px rgb(0 0 0 / 0.7);
+  }
+
+  .gallery-3d__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .gallery-3d__caption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 4.5rem 1.25rem 1.25rem;
+    pointer-events: none;
+    background: linear-gradient(to top, rgb(20 30 24 / 0.9), transparent);
+  }
+
+  .gallery-3d__viewport[data-3d-ready] {
+    height: var(--viewport-h);
+    overflow: hidden;
+    padding: 0;
+    perspective: 1050px;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .gallery-3d__viewport[data-3d-ready][data-dragging] {
+    cursor: grabbing;
+  }
+
+  .gallery-3d__viewport[data-3d-ready] .gallery-3d__ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: var(--card-w);
+    height: var(--card-h);
+    margin-top: calc(var(--card-h) / -2);
+    margin-left: calc(var(--card-w) / -2);
+    transform: translateZ(calc(var(--depth) * -1)) rotateX(-4deg) rotateY(var(--rotation, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 700ms cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+
+  .gallery-3d__viewport[data-3d-ready][data-dragging] .gallery-3d__ring {
+    transition: none;
+  }
+
+  .gallery-3d__viewport[data-3d-ready] .gallery-3d__card {
+    position: absolute;
+    inset: 0;
+    width: var(--card-w);
+    height: var(--card-h);
+    aspect-ratio: auto;
+    opacity: 0.48;
+    filter: saturate(0.72) brightness(0.78);
+    transform: rotateY(calc(var(--index) * 60deg)) translateZ(var(--depth));
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    transition:
+      opacity 450ms ease,
+      filter 450ms ease;
+  }
+
+  .gallery-3d__viewport[data-3d-ready] .gallery-3d__card[data-active='true'] {
+    opacity: 1;
+    filter: none;
+  }
+
+  @media (min-width: 768px) {
+    .gallery-3d__viewport {
+      --card-w: 320px;
+      --card-h: 410px;
+      --depth: 480px;
+      --viewport-h: 540px;
+      perspective: 1400px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-3d__ring,
+    .gallery-3d__card {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const reduceGalleryMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduceGalleryMotion) {
+    document.querySelectorAll<HTMLElement>('[data-gallery-3d]').forEach((viewport) => {
+      const ring = viewport.querySelector<HTMLElement>('[data-gallery-ring]');
+      const cards = Array.from(viewport.querySelectorAll<HTMLElement>('[data-gallery-card]'));
+      const section = viewport.closest('section');
+      const controls = section?.querySelector<HTMLElement>('[data-gallery-controls]');
+      const previous = section?.querySelector<HTMLButtonElement>('[data-gallery-prev]');
+      const next = section?.querySelector<HTMLButtonElement>('[data-gallery-next]');
+      const current = section?.querySelector<HTMLElement>('[data-gallery-current]');
+      const caption = section?.querySelector<HTMLElement>('[data-gallery-caption]');
+
+      if (!ring || !cards.length || !controls || !previous || !next || !current || !caption) return;
+
+      const count = cards.length;
+      const step = 360 / count;
+      const captions = cards.map((card) => card.querySelector('figcaption span:last-child')?.textContent ?? '');
+      let position = 0;
+      let rotation = 0;
+      let startX = 0;
+      let startRotation = 0;
+      let dragging = false;
+
+      viewport.setAttribute('data-3d-ready', '');
+      controls.hidden = false;
+
+      const render = () => {
+        rotation = -position * step;
+        ring.style.setProperty('--rotation', `${rotation}deg`);
+        const active = ((position % count) + count) % count;
+
+        cards.forEach((card, index) => {
+          card.dataset.active = index === active ? 'true' : 'false';
+        });
+        current.textContent = `${String(active + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
+        caption.textContent = captions[active];
+      };
+
+      previous.addEventListener('click', () => {
+        position -= 1;
+        render();
+      });
+
+      next.addEventListener('click', () => {
+        position += 1;
+        render();
+      });
+
+      viewport.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        position += event.key === 'ArrowRight' ? 1 : -1;
+        render();
+      });
+
+      viewport.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        dragging = true;
+        startX = event.clientX;
+        startRotation = rotation;
+        viewport.setPointerCapture(event.pointerId);
+        viewport.setAttribute('data-dragging', '');
+      });
+
+      viewport.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        rotation = startRotation + (event.clientX - startX) * 0.22;
+        ring.style.setProperty('--rotation', `${rotation}deg`);
+      });
+
+      const finishDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        viewport.removeAttribute('data-dragging');
+        position = Math.round(-rotation / step);
+        render();
+      };
+
+      viewport.addEventListener('pointerup', finishDrag);
+      viewport.addEventListener('pointercancel', finishDrag);
+      render();
+    });
+  }
+</script>
