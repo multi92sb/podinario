@@ -43,6 +43,7 @@ const structuredData = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#2f4736" />
+    <script is:inline>document.documentElement.classList.add('js-reveal');</script>
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.legalName} />
@@ -74,5 +75,33 @@ const structuredData = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
       Preskoči na sadržaj
     </a>
     <slot />
+
+    <script>
+      const revealItems = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!('IntersectionObserver' in window) || reduceMotion) {
+        revealItems.forEach((item) => item.classList.add('is-in'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-in');
+              observer.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+        );
+
+        revealItems.forEach((item) => observer.observe(item));
+
+        // Safety net: never leave content hidden if the observer never fires
+        // (frozen tab, very old browser, script error elsewhere on the page).
+        window.setTimeout(() => {
+          revealItems.forEach((item) => item.classList.add('is-in'));
+        }, 4000);
+      }
+    </script>
   </body>
 </html>

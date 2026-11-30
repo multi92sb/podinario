@@ -3,6 +3,13 @@ import Button from './Button.astro';
 import Container from './Container.astro';
 import { navigation, site } from '../lib/site';
 
+interface Props {
+  /** Transparent header that sits over the hero (home page only). */
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+
 const path = Astro.url.pathname;
 
 const isActive = (href: string) => {
@@ -12,16 +19,24 @@ const isActive = (href: string) => {
 };
 ---
 
-<header class="sticky top-0 z-40 border-b border-ink/10 bg-cream/90 backdrop-blur-md">
+<header
+  class:list={[
+    'z-40',
+    overlay
+      ? 'fixed inset-x-0 top-0'
+      : 'sticky top-0 border-b border-ink/10 bg-cream/90 backdrop-blur-md',
+  ]}
+  data-overlay={overlay ? '' : undefined}
+>
   <Container class="flex h-20 items-center justify-between gap-6">
     <a href="/" class="flex items-center gap-3">
       <span
-        class="grid size-10 place-items-center rounded-full bg-forest font-display text-xl text-cream"
+        class="logo-mark grid size-10 place-items-center rounded-full bg-forest font-display text-xl text-cream"
         aria-hidden="true">P</span
       >
-      <span class="leading-tight">
+      <span class="logo-text leading-tight">
         <span class="block font-display text-xl">{site.name}</span>
-        <span class="block text-[10px] font-semibold uppercase tracking-[0.26em] text-ink-soft">
+        <span class="logo-sub block text-[10px] font-semibold uppercase tracking-[0.26em] text-ink-soft">
           Sokobanja
         </span>
       </span>
@@ -34,7 +49,7 @@ const isActive = (href: string) => {
             href={item.href}
             aria-current={isActive(item.href) ? 'page' : undefined}
             class:list={[
-              'text-sm font-medium transition hover:text-clay-dark',
+              'nav-link text-sm font-medium transition hover:text-clay-dark',
               isActive(item.href) ? 'text-clay-dark' : 'text-ink',
             ]}
           >
@@ -45,12 +60,12 @@ const isActive = (href: string) => {
     </nav>
 
     <div class="hidden lg:block">
-      <Button href="/#kontakt" variant="primary">Pošalji upit</Button>
+      <Button href="/#kontakt" variant="primary" class="header-cta">Pošalji upit</Button>
     </div>
 
     <details class="relative md:hidden" data-mobile-menu>
       <summary
-        class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-forest/20 px-4 py-2 text-sm font-semibold text-forest [&::-webkit-details-marker]:hidden"
+        class="menu-toggle flex cursor-pointer list-none items-center gap-2 rounded-full border border-forest/20 px-4 py-2 text-sm font-semibold text-forest [&::-webkit-details-marker]:hidden"
       >
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none">
           <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
@@ -58,7 +73,7 @@ const isActive = (href: string) => {
         Meni
       </summary>
       <div
-        class="absolute right-0 top-full z-50 mt-2 w-56 rounded-2xl border border-ink/10 bg-paper p-3 shadow-soft"
+        class="absolute right-0 top-full z-50 mt-2 w-56 rounded-2xl border border-ink/10 bg-paper p-3 text-ink shadow-soft"
       >
         <nav class="flex flex-col" aria-label="Mobilna navigacija">
           {
@@ -84,7 +99,71 @@ const isActive = (href: string) => {
   </Container>
 </header>
 
+<style>
+  header[data-overlay] {
+    background: transparent;
+    border-color: transparent;
+    backdrop-filter: none;
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      backdrop-filter 0.35s ease;
+  }
+
+  header[data-overlay][data-scrolled] {
+    background: rgb(248 244 234 / 0.92);
+    border-color: rgb(32 36 31 / 0.1);
+    backdrop-filter: blur(12px);
+  }
+
+  header[data-overlay]:not([data-scrolled]) .logo-mark {
+    background: rgb(248 244 234 / 0.94);
+    color: var(--color-forest);
+  }
+
+  header[data-overlay]:not([data-scrolled]) .logo-text,
+  header[data-overlay]:not([data-scrolled]) .nav-link {
+    color: var(--color-cream);
+  }
+
+  header[data-overlay]:not([data-scrolled]) .logo-sub {
+    color: rgb(248 244 234 / 0.65);
+  }
+
+  header[data-overlay]:not([data-scrolled]) .nav-link:hover {
+    color: var(--color-gold-soft);
+  }
+
+  header[data-overlay]:not([data-scrolled]) .header-cta {
+    background: var(--color-cream);
+    color: var(--color-forest);
+  }
+
+  header[data-overlay]:not([data-scrolled]) .menu-toggle {
+    border-color: rgb(248 244 234 / 0.4);
+    color: var(--color-cream);
+  }
+</style>
+
 <script>
+  document.querySelectorAll<HTMLElement>('header[data-overlay]').forEach((header) => {
+    let queued = false;
+
+    const sync = () => {
+      queued = false;
+      header.toggleAttribute('data-scrolled', window.scrollY > 24);
+    };
+
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(sync);
+    };
+
+    sync();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  });
+
   document.querySelectorAll<HTMLDetailsElement>('details[data-mobile-menu]').forEach((details) => {
     document.addEventListener('click', (event) => {
       if (details.open && !details.contains(event.target as Node)) details.open = false;

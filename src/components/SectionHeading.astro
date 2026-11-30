@@ -12,16 +12,23 @@ const { eyebrow, title, text, align = 'left', id } = Astro.props;
 
 <div
   id={id}
-  class:list={[
-    'max-w-2xl',
-    align === 'center' && 'mx-auto text-center',
-  ]}
+  class:list={['max-w-2xl', align === 'center' && 'mx-auto text-center']}
 >
-  {eyebrow && (
-    <p class="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-clay-dark">
-      {eyebrow}
-    </p>
-  )}
-  <h2 class="text-balance text-3xl sm:text-4xl">{title}</h2>
-  {text && <p class="mt-4 text-pretty leading-relaxed text-ink-soft">{text}</p>}
+  {
+    eyebrow && (
+      <p
+        class:list={[
+          'mb-4 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-clay-dark',
+          align === 'center' && 'justify-center',
+        ]}
+      >
+        <span class="h-px w-8 bg-clay/50" aria-hidden="true" />
+        {eyebrow}
+      </p>
+    )
+  }
+  <h2 class="text-balance text-[2rem] leading-[1.08] tracking-[-0.01em] sm:text-[2.6rem]">
+    {title}
+  </h2>
+  {text && <p class="mt-5 text-pretty leading-relaxed text-ink-soft">{text}</p>}
 </div>
