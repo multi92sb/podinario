@@ -145,7 +145,7 @@ export const attractions: Attraction[] = [
       { label: 'Napomena', value: 'Bez uspona po kiši, magli i grmljavini; vrh je izložen' },
     ],
     image: rtanjImage,
-    imageAlt: 'Planina Rtanj u večernjem svetlu',
+    imageAlt: 'Rtanj u zoru, staza koja vodi ka vrhu Šiljak',
     related: ['vrmdza', 'ozren', 'ripaljka'],
   },
   {

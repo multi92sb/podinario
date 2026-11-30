@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+const title = 'Krediti fotografija';
+
+const credits = [
+  {
+    title: 'Rtanj u zoru',
+    author: 'Anton Zelenov',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Rtanj_mountain_at_sunrise.jpg',
+    used: 'Vodič — Rtanj',
+  },
+  {
+    title: 'Central City Park, Sokobanja',
+    author: 'Wikimedia Commons',
+    license: 'CC0 1.0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    source:
+      'https://commons.wikimedia.org/wiki/File:Central_City_Park,_Sokobanja,_Serbia.jpg',
+    used: 'Sekcija „Reka i šetalište"',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description="Izvori i licence fotografija korišćenih na sajtu Podinario — Sopstvene fotografije, Anton Zelenov (CC BY-SA 4.0) i Wikimedia Commons (CC0)."
+>
+  <Header />
+
+  <main id="main">
+    <Container class="py-12 sm:py-16">
+      <nav aria-label="Putanja" class="mb-6 text-xs text-ink-soft">
+        <a class="hover:text-forest" href="/">Početna</a>
+        <span class="mx-2" aria-hidden="true">/</span>
+        <span aria-current="page">{title}</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-clay-dark">Fotografije</p>
+        <h1 class="mt-4 text-balance text-4xl leading-[1.05] sm:text-5xl">{title}</h1>
+        <p class="mt-4 text-pretty leading-relaxed text-ink-soft">
+          Fotografije apartmana, dvorišta i enterijera su sopstvene fotografije
+          Podinaria. Fotografije prirode i šetališta preuzete su sa Wikimedia
+          Commons pod navedenim licencama.
+        </p>
+
+        <ul class="mt-10 space-y-6">
+          {
+            credits.map((credit) => (
+              <li class="rounded-2xl bg-paper p-5 ring-1 ring-ink/10">
+                <p class="font-display text-xl">{credit.title}</p>
+                <dl class="mt-3 space-y-1 text-sm text-ink-soft">
+                  <div class="flex gap-2">
+                    <dt class="w-24 shrink-0 text-[11px] uppercase tracking-[0.14em]">Autor</dt>
+                    <dd>{credit.author}</dd>
+                  </div>
+                  <div class="flex gap-2">
+                    <dt class="w-24 shrink-0 text-[11px] uppercase tracking-[0.14em]">Licenca</dt>
+                    <dd>
+                      <a
+                        class="text-forest underline underline-offset-4"
+                        href={credit.licenseUrl}
+                        target="_blank"
+                        rel="noreferrer license"
+                      >
+                        {credit.license}
+                      </a>
+                    </dd>
+                  </div>
+                  <div class="flex gap-2">
+                    <dt class="w-24 shrink-0 text-[11px] uppercase tracking-[0.14em]">Izvor</dt>
+                    <dd>
+                      <a
+                        class="break-all text-forest underline underline-offset-4"
+                        href={credit.source}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Wikimedia Commons
+                      </a>
+                    </dd>
+                  </div>
+                  <div class="flex gap-2">
+                    <dt class="w-24 shrink-0 text-[11px] uppercase tracking-[0.14em]">Gde</dt>
+                    <dd>{credit.used}</dd>
+                  </div>
+                </dl>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="mt-8 text-sm leading-relaxed text-ink-soft">
+          Ako smatrate da je neka fotografija objavljena bez odgovarajućeg prava,
+          javite nam se i uklonićemo je odmah.
+        </p>
+      </div>
+    </Container>
+  </main>
+
+  <Footer />
+</BaseLayout>

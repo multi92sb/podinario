@@ -16,9 +16,10 @@ import { lodgingBusinessSchema, websiteSchema } from '../lib/schema';
 import { mailtoInquiry, site } from '../lib/site';
 
 import exteriorImage from '../assets/exterior-house.jpg';
-import rtanjImage from '../assets/guide/rtanj.jpg';
-import sestKaceImage from '../assets/guide/sest-kace.jpg';
-import akvaParkImage from '../assets/guide/akva-park.jpg';
+import guideRtanj from '../assets/guide/rtanj.jpg';
+import guideSestKace from '../assets/guide/sest-kace.jpg';
+import guideAkvaPark from '../assets/guide/akva-park-card.jpg';
+import promenadeImage from '../assets/guide/setaliste.jpg';
 
 const features = [
   {
@@ -47,21 +48,21 @@ const guideCards = [
   {
     title: 'Rtanj',
     text: 'Mistična planina sa najvišim vrhom Šiljak, oko 1.565 m i oko 30 km od Sokobanje.',
-    image: rtanjImage,
-    alt: 'Planina Rtanj u večernjem svetlu',
+    image: guideRtanj,
+    alt: 'Rtanj u zoru, staza koja vodi ka vrhu Šiljak',
     href: '/sokobanja/atrakcije/rtanj/',
   },
   {
     title: 'Šest Kace',
     text: 'Rečna plaža na Moravici, poznata po hladnoj vodi i stenama za skokove.',
-    image: sestKaceImage,
+    image: guideSestKace,
     alt: 'Plaža Šest Kace na reci Moravici',
     href: '/sokobanja/atrakcije/sest-kace/',
   },
   {
     title: 'Akva park Podina',
     text: 'Bazeni i tobogani na oko 1,5 km od centra Sokobanje, dobri za porodice.',
-    image: akvaParkImage,
+    image: guideAkvaPark,
     alt: 'Akva park Podina u Sokobanji',
     href: '/sokobanja/atrakcije/akva-park/',
   },
@@ -220,6 +221,9 @@ const jsonLd = [lodgingBusinessSchema, websiteSchema];
             <span class="mt-6 inline-block text-xs font-semibold uppercase tracking-[0.16em] text-forest">
               Pročitaj više →
             </span>
+            <p class="mt-5 text-[10px] uppercase tracking-[0.14em] text-ink-soft/70">
+              Foto: Anton Zelenov · CC BY-SA 4.0
+            </p>
           </div>
         </a>
 
@@ -259,6 +263,47 @@ const jsonLd = [lodgingBusinessSchema, websiteSchema];
         >
       </p>
     </Container>
+
+    <section class="relative isolate overflow-hidden" data-reveal>
+      <div class="absolute inset-0">
+        <Image
+          src={promenadeImage}
+          alt="Šetalište u Sokobanji uz reku Moravicu, sa kafićima u hladovini"
+          widths={[768, 1280, 1920]}
+          sizes="100vw"
+          quality={70}
+          loading="lazy"
+          class="h-full w-full object-cover"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/80 to-forest-deep/35"
+          aria-hidden="true"
+        >
+        </div>
+      </div>
+
+      <Container class="relative z-10 py-24 text-cream sm:py-32">
+        <div class="max-w-xl">
+          <p class="mb-4 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-gold-soft">
+            <span class="h-px w-8 bg-gold-soft/60" aria-hidden="true"></span>
+            Reka i šetalište
+          </p>
+          <h2 class="text-balance text-3xl leading-[1.06] sm:text-5xl">
+            Deset minuta do Moravice
+          </h2>
+          <p class="mt-5 max-w-md text-pretty leading-relaxed text-cream/80">
+            Šetalište uz reku je najlepši put do centra — hladovina, mostovi i
+            kafići na vodi. Ujutru mirno, uveče živo, a Akva park je nadomak.
+          </p>
+          <div class="mt-8">
+            <Button href="/sokobanja" variant="light">Vodič kroz Sokobanju</Button>
+          </div>
+          <p class="mt-6 text-[10px] uppercase tracking-[0.14em] text-cream/45">
+            Foto: Central City Park, Sokobanja · CC0
+          </p>
+        </div>
+      </Container>
+    </section>
 
     <section id="kontakt" class="bg-forest text-cream">
       <Container class="grid grid-cols-1 gap-12 py-20 lg:grid-cols-[1.1fr_0.9fr]">
