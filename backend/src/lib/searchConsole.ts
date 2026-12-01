@@ -85,7 +85,8 @@ const loadAccount = async (): Promise<ServiceAccount | null> => {
     return parsed;
   } catch (error) {
     if ((error as { name?: string }).name === 'ParameterNotFound') {
-      cachedAccount = null;
+      // Retry on the next request so adding the key does not need a redeploy.
+      cachedAccount = undefined;
       return null;
     }
     throw error;
