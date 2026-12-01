@@ -1,7 +1,7 @@
 # Project status
 
-**Updated:** 27 Nov 2026  
-**Current milestone:** M5 — live on `podinario.rs` (Booking connection URLs pending)  
+**Updated:** 1 Dec 2026  
+**Current milestone:** M6 — post-launch (analytics and Search Console live)  
 **Live site:** https://podinario.rs (new Astro site; old WordPress kept as rollback)
 
 ---
@@ -16,7 +16,7 @@
 | M3 Booking backend | **Done for v1** | Availability, request API, emails, transactional confirm, owner closures, admin calendar, iCal export and Booking.com import live; rates/settings editing remain in M4 |
 | M4 Admin | **Partial** | Login, booking inbox, approve/decline/cancel and closure calendar done; units/rates, media and settings remain |
 | M5 Migration + launch | **Live** | `podinario.rs` serves the new site via CloudFront + Route53; 301 map verified, full booking flow tested in production, mail preserved (MX → mail.podinario.rs). Remaining: point the five Booking connections at the production feed URLs |
-| M6 Post-launch | Not started | |
+| M6 Post-launch | **In progress** | First-party analytics and Search Console live in the admin panel; content/backlink plan next |
 
 ---
 
@@ -28,7 +28,7 @@
 | POD-11 Design system and layouts | **Done** | Tokens, header, footer, buttons, cards, responsive checks at 390/714/1440 px |
 | POD-12 AWS foundation (S3, CloudFront, ACM, DNS) | **Partial** | Staging is live on CloudFront (`d1haypedkb7pws.cloudfront.net`); production domain/DNS and ACM still pending — see [staging](deploy/staging.md) |
 | POD-13 CI/CD | **Partial** | CI and staging deploy run on every push to `main` (S3 + CloudFront invalidation); production deploy waits for DNS/ACM. The GitHub OIDC role uses the immutable-subject format for new repositories. |
-| POD-14 Analytics, consent, GSC | **In progress** | First-party analytics live in admin; Search Console read-only integration ready, waiting for the service-account key |
+| POD-14 Analytics, consent, GSC | **Done** | First-party analytics and Search Console live in admin; no cookies, no personal data |
 | POD-15 Base SEO | **Done** | Titles, descriptions, canonicals, OG/Twitter, JSON-LD, sitemap, robots, 404 |
 | POD-20 Home | **Done (early)** | Real copy, five units, trust stats, contact; guide cards now link to attraction pages |
 | POD-21 Units list/detail | **Done** | Galleries, live availability calendar and request form with price estimate |
@@ -56,8 +56,8 @@
 | POD-51 Units and rates | Not started | Prices remain in code for now |
 | POD-53 Media | Not started | |
 | POD-54 Settings | Not started | Policies, fees and email templates |
-| POD-55 First-party analytics | **Done (staging)** | Cookieless page views, sources, devices, countries and funnel; admin tab „Analitika"; no cookies and no personal data |
-| POD-56 Search Console | **Ready for credentials** | Read-only service account via SSM; top queries, clicks, impressions, CTR and position in the same tab |
+| POD-55 First-party analytics | **Done** | Cookieless page views, sources, devices, countries and funnel; admin tab „Analitika"; no cookies and no personal data |
+| POD-56 Search Console | **Done** | Read-only service account in SSM; top queries, clicks, impressions, CTR and position in the same tab |
 
 ---
 
@@ -97,7 +97,16 @@
 - First-party analytics verified on staging through CloudFront: `/api/track` answers 204,
   bots and `/api` traffic are dropped, the day's counters and unique visitors are written,
   country resolves from CloudFront (`RS`), and the admin dashboard returns the funnel.
-  Test rows were deleted afterwards.- 51 curated photos imported from the old site, resized to 1600 px with EXIF/GPS stripped.
+  Test rows were deleted afterwards.
+- Search Console integration (1 Dec 2026): Google Cloud project `podinario-analytics`,
+  API enabled, service account `podinario-search-console`, key in SSM SecureString at
+  `/podinario/search-console/service-account`. The account is a Full user on the
+  `https://podinario.rs/` property; the admin panel shows top queries.
+- Production release (1 Dec 2026): backend `podinario-booking-prod` and the static site
+  deployed. Live checks: home 200 with the tracker, privacy page documents measurement,
+  `/api/track` 204, admin analytics returns 3 test page views with Google as a source,
+  Search Console returns 15–20 queries, availability still returns 5 units. Test analytics
+  rows deleted afterwards. Booking/OTA code untouched.- 51 curated photos imported from the old site, resized to 1600 px with EXIF/GPS stripped.
 - Gallery lightbox works with mouse and keyboard (arrows, Escape), no console errors.
 - No horizontal overflow at 390 px, 1000 px or 1440 px.
 
