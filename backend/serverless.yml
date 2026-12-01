@@ -15,6 +15,7 @@ provider:
     TABLE_NAME: ${self:custom.tableName}
     JWT_SECRET: ${env:JWT_SECRET}
     ICAL_SECRET: ${env:ICAL_SECRET}
+    ANALYTICS_SALT: ${env:ANALYTICS_SALT, ''}
     ADMIN_EMAIL: ${env:ADMIN_EMAIL}
     SES_FROM_EMAIL: ${env:SES_FROM_EMAIL, 'noreply@podinario.rs'}
     OWNER_EMAIL: ${env:OWNER_EMAIL}
@@ -100,6 +101,7 @@ functions:
       - httpApi: 'GET /api/availability'
       - httpApi: 'GET /api/availability/all'
       - httpApi: 'POST /api/booking-requests'
+      - httpApi: 'POST /api/track'
       - httpApi: 'GET /api/ical/{unitId}/{file}'
       - httpApi: 'POST /api/admin/login'
       - httpApi: 'POST /api/admin/logout'
@@ -147,6 +149,11 @@ functions:
       - httpApi:
           path: /api/admin/ota/sync
           method: POST
+          authorizer:
+            name: adminAuthorizer
+      - httpApi:
+          path: /api/admin/analytics
+          method: GET
           authorizer:
             name: adminAuthorizer
       - httpApi:

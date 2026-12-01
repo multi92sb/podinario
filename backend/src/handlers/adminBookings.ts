@@ -10,6 +10,7 @@ import { declineSchema, issueMessages } from '../lib/validation';
 import { BookingRepository } from '../db/repositories/bookingRepository';
 import { OccupancyRepository } from '../db/repositories/occupancyRepository';
 import { recordAudit } from '../db/repositories/auditRepository';
+import { recordServerEvent } from '../db/repositories/analyticsRepository';
 import {
   sendGuestCancelled,
   sendGuestConfirmed,
@@ -90,6 +91,9 @@ export const approveBooking = async (
     }
 
     await sendGuestConfirmed(confirmed);
+    await recordServerEvent('booking_confirmed', confirmed.unitId).catch((error) => {
+      console.error('analytics_event_failed', { event: 'booking_confirmed', error });
+    });
     await recordAudit({
       actor,
       action: 'BOOKING_CONFIRMED',

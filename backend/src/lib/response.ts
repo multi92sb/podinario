@@ -58,6 +58,15 @@ export const text = (
 export const created = (event: APIGatewayProxyEventV2, body: unknown) =>
   json(event, 201, body);
 
+/** Empty success used by fire-and-forget endpoints such as /api/track. */
+export const noContent = (event: APIGatewayProxyEventV2): APIGatewayProxyResultV2 => ({
+  statusCode: 204,
+  headers: {
+    'Cache-Control': 'no-store',
+    ...corsHeaders(event),
+  },
+});
+
 export const badRequest = (event: APIGatewayProxyEventV2, message: string, details?: unknown) =>
   json(event, 400, { error: message, ...(details ? { details } : {}) });
 

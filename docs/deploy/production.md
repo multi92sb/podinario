@@ -109,6 +109,9 @@ $env:TABLE_NAME="PodinarioBooking-prod"; $env:AWS_REGION="eu-west-1"
 npx serverless deploy --stage prod
 ```
 
+`ANALYTICS_SALT` is optional; when unset the analytics visitor hash falls back to
+`ICAL_SECRET`. Changing it only resets unique-visitor counting for the current day.
+
 ## Shutdown of the old site (owner decision)
 
 The 301 map lives in CloudFront, so once DNS is flipped the old WordPress is

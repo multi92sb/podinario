@@ -7,6 +7,7 @@ import { BookingRepository } from '../db/repositories/bookingRepository';
 import { OccupancyRepository } from '../db/repositories/occupancyRepository';
 import { consumeRateLimit } from '../db/repositories/rateLimitRepository';
 import { recordAudit } from '../db/repositories/auditRepository';
+import { recordServerEvent } from '../db/repositories/analyticsRepository';
 import { sendGuestRequestReceived, sendOwnerNewRequest } from '../lib/email';
 import type { Booking } from '../types';
 import { createBookingId, isTransactionConflict, parseJsonBody, sourceIp } from './shared';
@@ -94,6 +95,9 @@ export const createBookingRequest = async (
     if (!saved) return serverError(event, 'Nismo uspeli da sačuvamo zahtev. Pokušajte ponovo.');
 
     await Promise.all([sendOwnerNewRequest(booking), sendGuestRequestReceived(booking)]);
+    await recordServerEvent('request_sent', unit.id).catch((error) => {
+      console.error('analytics_event_failed', { event: 'request_sent', error });
+    });
     await recordAudit({
       actor: 'guest',
       action: 'BOOKING_REQUEST_CREATED',

@@ -56,6 +56,7 @@
 | POD-51 Units and rates | Not started | Prices remain in code for now |
 | POD-53 Media | Not started | |
 | POD-54 Settings | Not started | Policies, fees and email templates |
+| POD-55 First-party analytics | **Done (staging)** | Cookieless page views, sources, devices, countries and funnel; admin tab „Analitika"; no cookies and no personal data |
 
 ---
 
@@ -91,8 +92,11 @@
 - Home availability search tested with 10–14 July 2027 and 4 guests: returned four
   units, linked to AP2 with dates and guests prefilled and the booking form ready.
 - Home page with the search: Lighthouse mobile **100 / 100 / 100 / 100**, LCP 1.8 s, CLS 0.
-- `backend`: `npm test` 16 tests pass; `npm run typecheck` clean.
-- 51 curated photos imported from the old site, resized to 1600 px with EXIF/GPS stripped.
+- `backend`: `npm test` 38 tests pass (including analytics classification and path helpers); `npm run typecheck` clean.
+- First-party analytics verified on staging through CloudFront: `/api/track` answers 204,
+  bots and `/api` traffic are dropped, the day's counters and unique visitors are written,
+  country resolves from CloudFront (`RS`), and the admin dashboard returns the funnel.
+  Test rows were deleted afterwards.- 51 curated photos imported from the old site, resized to 1600 px with EXIF/GPS stripped.
 - Gallery lightbox works with mouse and keyboard (arrows, Escape), no console errors.
 - No horizontal overflow at 390 px, 1000 px or 1440 px.
 

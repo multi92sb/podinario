@@ -182,6 +182,7 @@ const maxDate = max.toISOString().slice(0, 10);
           }>;
         };
         if (!response.ok) throw new Error(data.error ?? 'Pretraga nije uspela.');
+        window.podTrack?.('date_search');
 
         const available = (data.units ?? []).filter((unit) => unit.available);
         const tooSmall = (data.units ?? []).filter((unit) => unit.free && !unit.fitsGuests);

@@ -19,6 +19,8 @@ import {
 } from './adminCalendar';
 import { getIcal, getIcalUrl } from './ical';
 import { syncOtaNow } from './adminOta';
+import { track } from './track';
+import { getAnalytics } from './adminAnalytics';
 
 const routeKey = (event: APIGatewayProxyEventV2): string =>
   event.routeKey ?? `${event.requestContext.http.method} ${event.rawPath}`;
@@ -42,6 +44,8 @@ export const handler = async (
         return await searchAvailability(event);
       case 'POST /api/booking-requests':
         return await createBookingRequest(event);
+      case 'POST /api/track':
+        return await track(event);
       case 'GET /api/ical/{unitId}/{file}':
         return await getIcal(event);
 
@@ -71,6 +75,8 @@ export const handler = async (
         return await getIcalUrl(event);
       case 'POST /api/admin/ota/sync':
         return await syncOtaNow(event);
+      case 'GET /api/admin/analytics':
+        return await getAnalytics(event);
       case 'POST /api/admin/units/{unitId}/closures':
         return await createClosure(event);
       case 'DELETE /api/admin/units/{unitId}/closures/{id}':

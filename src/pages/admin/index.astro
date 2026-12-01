@@ -91,13 +91,13 @@ import { site } from '../../lib/site';
           </div>
         </div>
 
-        <div class="mt-8 inline-flex rounded-full bg-sand/60 p-1" role="tablist" aria-label="Admin sekcije">
+        <div class="mt-8 inline-flex max-w-full overflow-x-auto rounded-full bg-sand/60 p-1" role="tablist" aria-label="Admin sekcije">
           <button
             type="button"
             role="tab"
             aria-selected="true"
             data-tab="requests"
-            class="rounded-full px-5 py-2 text-sm font-semibold transition data-[active=true]:bg-paper data-[active=true]:text-forest data-[active=true]:shadow-sm"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition data-[active=true]:bg-paper data-[active=true]:text-forest data-[active=true]:shadow-sm"
             data-active="true"
           >
             Zahtevi
@@ -107,9 +107,18 @@ import { site } from '../../lib/site';
             role="tab"
             aria-selected="false"
             data-tab="calendar"
-            class="rounded-full px-5 py-2 text-sm font-semibold transition data-[active=true]:bg-paper data-[active=true]:text-forest data-[active=true]:shadow-sm"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition data-[active=true]:bg-paper data-[active=true]:text-forest data-[active=true]:shadow-sm"
           >
             Kalendar
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-tab="analytics"
+            class="rounded-full px-4 py-2 text-sm font-semibold transition data-[active=true]:bg-paper data-[active=true]:text-forest data-[active=true]:shadow-sm"
+          >
+            Analitika
           </button>
         </div>
 
@@ -228,6 +237,100 @@ import { site } from '../../lib/site';
           </div>
         </div>
 
+        <div data-panel="analytics" class="mt-6" hidden>
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2 class="text-2xl">Kako sajt radi</h2>
+              <p class="mt-1 max-w-xl text-sm leading-relaxed text-ink-soft">
+                Posete, izvori i put do zahteva. Merenje je bez kolačića i bez ličnih podataka.
+              </p>
+            </div>
+            <div class="inline-flex shrink-0 rounded-full bg-sand/60 p-1" role="group" aria-label="Period prikaza">
+              <button type="button" data-range="7" class="rounded-full px-4 py-1.5 text-xs font-semibold transition data-[active=true]:bg-paper data-[active=true]:text-forest data-[active=true]:shadow-sm">7 dana</button>
+              <button type="button" data-range="30" data-active="true" class="rounded-full px-4 py-1.5 text-xs font-semibold transition data-[active=true]:bg-paper data-[active=true]:text-forest data-[active=true]:shadow-sm">30 dana</button>
+              <button type="button" data-range="90" class="rounded-full px-4 py-1.5 text-xs font-semibold transition data-[active=true]:bg-paper data-[active=true]:text-forest data-[active=true]:shadow-sm">90 dana</button>
+            </div>
+          </div>
+
+          <p data-analytics-error hidden class="mt-4 rounded-2xl border border-clay/30 bg-clay/10 px-4 py-3 text-sm text-clay-dark" role="alert"></p>
+
+          <div class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div class="rounded-3xl bg-paper p-5 shadow-card ring-1 ring-ink/5">
+              <p class="text-[11px] uppercase tracking-[0.14em] text-ink-soft">Posetioci</p>
+              <p class="mt-2 font-display text-3xl" data-kpi-visitors>0</p>
+              <p class="mt-1 text-xs text-ink-soft" data-kpi-visitors-note>&nbsp;</p>
+            </div>
+            <div class="rounded-3xl bg-paper p-5 shadow-card ring-1 ring-ink/5">
+              <p class="text-[11px] uppercase tracking-[0.14em] text-ink-soft">Pregledi</p>
+              <p class="mt-2 font-display text-3xl" data-kpi-pageviews>0</p>
+              <p class="mt-1 text-xs text-ink-soft" data-kpi-pageviews-note>&nbsp;</p>
+            </div>
+            <div class="rounded-3xl bg-paper p-5 shadow-card ring-1 ring-ink/5">
+              <p class="text-[11px] uppercase tracking-[0.14em] text-ink-soft">Zahtevi</p>
+              <p class="mt-2 font-display text-3xl" data-kpi-requests>0</p>
+              <p class="mt-1 text-xs text-ink-soft" data-kpi-requests-note>&nbsp;</p>
+            </div>
+            <div class="rounded-3xl bg-paper p-5 shadow-card ring-1 ring-ink/5">
+              <p class="text-[11px] uppercase tracking-[0.14em] text-ink-soft">Potvrđeno</p>
+              <p class="mt-2 font-display text-3xl" data-kpi-confirmed>0</p>
+              <p class="mt-1 text-xs text-ink-soft" data-kpi-confirmed-note>&nbsp;</p>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-3xl bg-paper p-5 shadow-card ring-1 ring-ink/5 sm:p-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-lg">Pregledi po danu</h3>
+              <p class="text-xs text-ink-soft" data-chart-caption></p>
+            </div>
+            <div data-chart class="mt-5 flex h-40 items-end gap-[3px]" aria-hidden="true"></div>
+            <div class="mt-3 flex justify-between text-[11px] text-ink-soft">
+              <span data-chart-from></span>
+              <span data-chart-to></span>
+            </div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div class="rounded-3xl bg-paper p-5 shadow-card ring-1 ring-ink/5 sm:p-6">
+              <h3 class="text-lg">Odakle dolaze</h3>
+              <ul data-sources class="mt-4 space-y-3 text-sm"></ul>
+              <p data-sources-empty hidden class="mt-4 text-sm text-ink-soft">Još nema dovoljno podataka.</p>
+            </div>
+            <div class="rounded-3xl bg-paper p-5 shadow-card ring-1 ring-ink/5 sm:p-6">
+              <h3 class="text-lg">Najposećenije stranice</h3>
+              <ul data-pages class="mt-4 space-y-2 text-sm"></ul>
+              <p data-pages-empty hidden class="mt-4 text-sm text-ink-soft">Još nema dovoljno podataka.</p>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-3xl bg-paper p-5 shadow-card ring-1 ring-ink/5 sm:p-6">
+            <h3 class="text-lg">Put do rezervacije</h3>
+            <p class="mt-1 text-xs leading-relaxed text-ink-soft">
+              Koliko posetilaca stigne od prve stranice do poslatog zahteva.
+            </p>
+            <ol data-funnel class="mt-5 space-y-4 text-sm"></ol>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
+            <div class="rounded-3xl bg-paper p-5 shadow-card ring-1 ring-ink/5">
+              <h3 class="text-sm font-semibold">Uređaji</h3>
+              <ul data-devices class="mt-3 space-y-2 text-sm"></ul>
+            </div>
+            <div class="rounded-3xl bg-paper p-5 shadow-card ring-1 ring-ink/5">
+              <h3 class="text-sm font-semibold">Zemlje</h3>
+              <ul data-countries class="mt-3 space-y-2 text-sm"></ul>
+            </div>
+            <div class="rounded-3xl bg-paper p-5 shadow-card ring-1 ring-ink/5">
+              <h3 class="text-sm font-semibold">Apartmani</h3>
+              <ul data-admin-units class="mt-3 space-y-2 text-sm"></ul>
+            </div>
+          </div>
+
+          <p class="mt-4 text-[11px] leading-relaxed text-ink-soft">
+            Brojevi dolaze sa našeg servera. Google i druge pretrage se vide samo kao izvor posete;
+            same upite povezujemo kroz Search Console.
+          </p>
+        </div>
+
         <p data-toast hidden class="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-forest px-6 py-3 text-sm font-medium text-cream shadow-soft" role="status" aria-live="polite"></p>
       </section>
     </Container>
@@ -281,6 +384,25 @@ import { site } from '../../lib/site';
       kind: 'BOOKING' | 'CLOSURE' | 'OTA';
       refId: string;
       summary: string;
+    }
+
+    interface AnalyticsData {
+      range: { from: string; to: string; days: number };
+      totals: { pageviews: number; visitors: number };
+      daily: Array<{ date: string; pageviews: number; visitors: number }>;
+      pages: Array<{ path: string; count: number }>;
+      sources: Array<{ source: string; count: number }>;
+      devices: Array<{ device: string; count: number }>;
+      countries: Array<{ country: string; count: number }>;
+      units: Array<{ unitId: string; count: number }>;
+      requests: Array<{ unitId: string; count: number }>;
+      funnel: {
+        visitors: number;
+        dateSearch: number;
+        formStart: number;
+        requests: number;
+        confirmed: number;
+      };
     }
 
     const UNITS = [
@@ -876,6 +998,259 @@ import { site } from '../../lib/site';
       }
     });
 
+    // Analytics
+    const analyticsError = document.querySelector<HTMLElement>('[data-analytics-error]');
+    const chartEl = document.querySelector<HTMLElement>('[data-chart]');
+    const chartCaption = document.querySelector<HTMLElement>('[data-chart-caption]');
+    const chartFrom = document.querySelector<HTMLElement>('[data-chart-from]');
+    const chartTo = document.querySelector<HTMLElement>('[data-chart-to]');
+    const sourcesEl = document.querySelector<HTMLElement>('[data-sources]');
+    const sourcesEmpty = document.querySelector<HTMLElement>('[data-sources-empty]');
+    const pagesEl = document.querySelector<HTMLElement>('[data-pages]');
+    const pagesEmpty = document.querySelector<HTMLElement>('[data-pages-empty]');
+    const funnelEl = document.querySelector<HTMLElement>('[data-funnel]');
+    const devicesEl = document.querySelector<HTMLElement>('[data-devices]');
+    const countriesEl = document.querySelector<HTMLElement>('[data-countries]');
+    const analyticsUnitsEl = document.querySelector<HTMLElement>('[data-admin-units]');
+
+    const sourceLabels: Record<string, string> = {
+      google: 'Google',
+      bing: 'Bing',
+      duckduckgo: 'DuckDuckGo',
+      yahoo: 'Yahoo',
+      yandex: 'Yandex',
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+      booking: 'Booking.com',
+      airbnb: 'Airbnb',
+      direct: 'Direktno',
+      other: 'Ostalo',
+      internal: 'Interno',
+    };
+    const deviceLabels: Record<string, string> = {
+      mobile: 'Mobilni',
+      tablet: 'Tablet',
+      desktop: 'Računar',
+    };
+    const unitLabels: Record<string, string> = Object.fromEntries(
+      UNITS.map((unit) => [unit.id, unit.name]),
+    );
+
+    let analyticsRange = 30;
+
+    const formatNumber = (value: number): string =>
+      new Intl.NumberFormat('sr-Latn-RS').format(value);
+
+    const share = (value: number, total: number): number =>
+      total > 0 ? Math.round((value / total) * 100) : 0;
+
+    const sum = (items: Array<{ count: number }>): number =>
+      items.reduce((total, item) => total + item.count, 0);
+
+    const setKpi = (selector: string, value: number, note: string) => {
+      const valueEl = document.querySelector(`[data-kpi-${selector}]`);
+      const noteEl = document.querySelector(`[data-kpi-${selector}-note]`);
+      if (valueEl) valueEl.textContent = formatNumber(value);
+      if (noteEl) noteEl.textContent = note;
+    };
+
+    const renderMeterList = (
+      target: HTMLElement | null,
+      items: Array<{ label: string; count: number; detail?: string }>,
+      color = 'bg-forest',
+      emptyText = '',
+    ) => {
+      if (!target) return;
+      target.innerHTML = '';
+      if (items.length === 0) {
+        if (emptyText) target.appendChild(el('li', 'text-ink-soft', emptyText));
+        return;
+      }
+      const max = Math.max(...items.map((item) => item.count), 1);
+      for (const item of items) {
+        const row = el('li');
+        const head = el('div', 'flex items-baseline justify-between gap-3');
+        head.append(
+          el('span', 'truncate font-medium', item.label),
+          el('span', 'shrink-0 text-xs text-ink-soft', item.detail ?? formatNumber(item.count)),
+        );
+        const track = el('div', 'mt-1 h-1.5 overflow-hidden rounded-full bg-sand');
+        const bar = el('span', `block h-full rounded-full ${color}`);
+        bar.style.width = `${Math.max(2, Math.round((item.count / max) * 100))}%`;
+        track.appendChild(bar);
+        row.append(head, track);
+        target.appendChild(row);
+      }
+    };
+
+    const renderAnalytics = (data: AnalyticsData) => {
+      const { totals, funnel } = data;
+
+      const perDay = totals.visitors / data.range.days;
+      setKpi(
+        'visitors',
+        totals.visitors,
+        totals.visitors > 0
+          ? perDay >= 1
+            ? `prosečno ${formatNumber(Math.round(perDay))} dnevno`
+            : `${formatNumber(totals.visitors)} u ${data.range.days} dana`
+          : 'još nema poseta',
+      );
+      setKpi(
+        'pageviews',
+        totals.pageviews,
+        totals.visitors > 0
+          ? `${(totals.pageviews / totals.visitors).toFixed(1)} po posetiocu`
+          : 'još nema pregleda',
+      );
+      setKpi(
+        'requests',
+        funnel.requests,
+        funnel.visitors > 0
+          ? `${share(funnel.requests, funnel.visitors)}% posetilaca`
+          : 'još nema zahteva',
+      );
+      setKpi(
+        'confirmed',
+        funnel.confirmed,
+        funnel.requests > 0
+          ? `${share(funnel.confirmed, funnel.requests)}% zahteva`
+          : 'još nema potvrda',
+      );
+
+      if (chartEl) {
+        chartEl.innerHTML = '';
+        const max = Math.max(...data.daily.map((day) => day.pageviews), 1);
+        for (const day of data.daily) {
+          const bar = el('div', 'flex-1 rounded-t-[4px] bg-forest/70 transition hover:bg-forest');
+          bar.style.height = `${Math.max(2, Math.round((day.pageviews / max) * 100))}%`;
+          bar.title = `${formatShort(day.date)}: ${formatNumber(day.pageviews)} pregleda`;
+          chartEl.appendChild(bar);
+        }
+      }
+      if (chartCaption) {
+        chartCaption.textContent = `${formatNumber(totals.pageviews)} pregleda u ${data.range.days} dana`;
+      }
+      if (chartFrom) chartFrom.textContent = formatShort(data.range.from);
+      if (chartTo) chartTo.textContent = formatShort(data.range.to);
+
+      if (sourcesEmpty) sourcesEmpty.hidden = data.sources.length > 0;
+      const sourceTotal = sum(data.sources);
+      renderMeterList(
+        sourcesEl,
+        data.sources.map((item) => ({
+          label: sourceLabels[item.source] ?? item.source,
+          count: item.count,
+          detail: `${formatNumber(item.count)} · ${share(item.count, sourceTotal)}%`,
+        })),
+      );
+
+      if (pagesEmpty) pagesEmpty.hidden = data.pages.length > 0;
+      renderMeterList(
+        pagesEl,
+        data.pages.map((item) => ({
+          label: item.path === '/' ? 'Početna' : item.path,
+          count: item.count,
+          detail: `${formatNumber(item.count)} · ${share(item.count, totals.pageviews)}%`,
+        })),
+        'bg-clay/70',
+      );
+
+      if (funnelEl) {
+        funnelEl.innerHTML = '';
+        const steps = [
+          { label: 'Posetioci sajta', value: funnel.visitors },
+          { label: 'Pretraga datuma', value: funnel.dateSearch },
+          { label: 'Započeta forma', value: funnel.formStart },
+          { label: 'Poslati zahtevi', value: funnel.requests },
+          { label: 'Potvrđene rezervacije', value: funnel.confirmed },
+        ];
+        const reference = Math.max(funnel.visitors, 1);
+        for (const step of steps) {
+          const row = el('li');
+          const head = el('div', 'flex items-baseline justify-between gap-3');
+          head.append(
+            el('span', 'font-medium', step.label),
+            el(
+              'span',
+              'shrink-0 text-xs text-ink-soft',
+              `${formatNumber(step.value)} · ${Math.min(100, share(step.value, reference))}%`,
+            ),
+          );
+          const track = el('div', 'mt-1.5 h-2 overflow-hidden rounded-full bg-sand');
+          const bar = el('span', 'block h-full rounded-full bg-forest');
+          bar.style.width = `${Math.max(2, Math.round((step.value / reference) * 100))}%`;
+          track.appendChild(bar);
+          row.append(head, track);
+          funnelEl.appendChild(row);
+        }
+      }
+
+      renderMeterList(
+        devicesEl,
+        data.devices.map((item) => ({
+          label: deviceLabels[item.device] ?? item.device,
+          count: item.count,
+          detail: `${formatNumber(item.count)} · ${share(item.count, sum(data.devices))}%`,
+        })),
+        'bg-forest',
+        'Nema podataka.',
+      );
+
+      const countryNames = new Intl.DisplayNames(['sr-Latn'], { type: 'region' });
+      renderMeterList(
+        countriesEl,
+        data.countries.map((item) => ({
+          label: (() => {
+            try {
+              return countryNames.of(item.country) ?? item.country;
+            } catch {
+              return item.country;
+            }
+          })(),
+          count: item.count,
+          detail: `${formatNumber(item.count)} · ${share(item.count, sum(data.countries))}%`,
+        })),
+        'bg-forest',
+        'Nema podataka.',
+      );
+
+      renderMeterList(
+        analyticsUnitsEl,
+        data.units.map((item) => ({
+          label: unitLabels[item.unitId] ?? item.unitId,
+          count: item.count,
+          detail: `${formatNumber(item.count)} · ${share(item.count, sum(data.units))}%`,
+        })),
+        'bg-gold/80',
+        'Nema podataka.',
+      );
+    };
+
+    const loadAnalytics = async () => {
+      if (dashboard?.hidden) return;
+      if (analyticsError) analyticsError.hidden = true;
+      try {
+        const data = await api<AnalyticsData>(`/admin/analytics?days=${analyticsRange}`);
+        renderAnalytics(data);
+      } catch (error) {
+        if (analyticsError) {
+          analyticsError.textContent = (error as Error).message;
+          analyticsError.hidden = false;
+        }
+      }
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-range]').forEach((button) => {
+      button.addEventListener('click', () => {
+        analyticsRange = Number(button.dataset.range ?? 30);
+        document.querySelectorAll<HTMLButtonElement>('[data-range]').forEach((item) => {
+          item.dataset.active = String(item === button);
+        });
+        void loadAnalytics();
+      });
+    });
+
     // Tabs and filters
     document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -888,6 +1263,7 @@ import { site } from '../../lib/site';
           panel.hidden = panel.dataset.panel !== tab.dataset.tab;
         });
         if (tab.dataset.tab === 'calendar') void loadCalendar();
+        if (tab.dataset.tab === 'analytics') void loadAnalytics();
       });
     });
 
