@@ -16,6 +16,8 @@ provider:
     JWT_SECRET: ${env:JWT_SECRET}
     ICAL_SECRET: ${env:ICAL_SECRET}
     ANALYTICS_SALT: ${env:ANALYTICS_SALT, ''}
+    GSC_PARAMETER_NAME: ${env:GSC_PARAMETER_NAME, '/podinario/search-console/service-account'}
+    GSC_SITE_URL: ${env:GSC_SITE_URL, ''}
     ADMIN_EMAIL: ${env:ADMIN_EMAIL}
     SES_FROM_EMAIL: ${env:SES_FROM_EMAIL, 'noreply@podinario.rs'}
     OWNER_EMAIL: ${env:OWNER_EMAIL}
@@ -52,6 +54,19 @@ provider:
           Resource:
             - Fn::Sub: 'arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/podinario.rs'
             - Fn::Sub: 'arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:configuration-set/my-first-configuration-set'
+        - Effect: Allow
+          Action:
+            - ssm:GetParameter
+          Resource:
+            - Fn::Sub: 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/podinario/search-console/*'
+        - Effect: Allow
+          Action:
+            - kms:Decrypt
+          Resource: '*'
+          Condition:
+            StringEquals:
+              kms:ViaService:
+                Fn::Sub: 'ssm.${AWS::Region}.amazonaws.com'
   httpApi:
     cors:
       allowedOrigins:

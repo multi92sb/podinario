@@ -28,7 +28,7 @@
 | POD-11 Design system and layouts | **Done** | Tokens, header, footer, buttons, cards, responsive checks at 390/714/1440 px |
 | POD-12 AWS foundation (S3, CloudFront, ACM, DNS) | **Partial** | Staging is live on CloudFront (`d1haypedkb7pws.cloudfront.net`); production domain/DNS and ACM still pending — see [staging](deploy/staging.md) |
 | POD-13 CI/CD | **Partial** | CI and staging deploy run on every push to `main` (S3 + CloudFront invalidation); production deploy waits for DNS/ACM. The GitHub OIDC role uses the immutable-subject format for new repositories. |
-| POD-14 Analytics, consent, GSC | **Blocked** | Site Kit/GTM exist on the old site; access needed |
+| POD-14 Analytics, consent, GSC | **In progress** | First-party analytics live in admin; Search Console read-only integration ready, waiting for the service-account key |
 | POD-15 Base SEO | **Done** | Titles, descriptions, canonicals, OG/Twitter, JSON-LD, sitemap, robots, 404 |
 | POD-20 Home | **Done (early)** | Real copy, five units, trust stats, contact; guide cards now link to attraction pages |
 | POD-21 Units list/detail | **Done** | Galleries, live availability calendar and request form with price estimate |
@@ -57,6 +57,7 @@
 | POD-53 Media | Not started | |
 | POD-54 Settings | Not started | Policies, fees and email templates |
 | POD-55 First-party analytics | **Done (staging)** | Cookieless page views, sources, devices, countries and funnel; admin tab „Analitika"; no cookies and no personal data |
+| POD-56 Search Console | **Ready for credentials** | Read-only service account via SSM; top queries, clicks, impressions, CTR and position in the same tab |
 
 ---
 

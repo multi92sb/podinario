@@ -310,6 +310,28 @@ import { site } from '../../lib/site';
             <ol data-funnel class="mt-5 space-y-4 text-sm"></ol>
           </div>
 
+          <div class="mt-6 rounded-3xl bg-paper p-5 shadow-card ring-1 ring-ink/5 sm:p-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-lg">Google pretrage</h3>
+              <p class="text-xs text-ink-soft" data-gsc-caption></p>
+            </div>
+            <p data-gsc-empty hidden class="mt-3 rounded-2xl bg-sand/40 px-4 py-3 text-sm leading-relaxed text-ink-soft"></p>
+            <div data-gsc-table hidden class="mt-4 overflow-x-auto">
+              <table class="w-full min-w-[34rem] text-left text-sm">
+                <thead class="text-[11px] uppercase tracking-[0.14em] text-ink-soft">
+                  <tr>
+                    <th class="pb-2 pr-3 font-semibold">Upit</th>
+                    <th class="pb-2 pl-3 text-right font-semibold">Klikovi</th>
+                    <th class="pb-2 pl-3 text-right font-semibold">Prikazi</th>
+                    <th class="pb-2 pl-3 text-right font-semibold">CTR</th>
+                    <th class="pb-2 pl-3 text-right font-semibold">Pozicija</th>
+                  </tr>
+                </thead>
+                <tbody data-gsc-rows class="divide-y divide-ink/5"></tbody>
+              </table>
+            </div>
+          </div>
+
           <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
             <div class="rounded-3xl bg-paper p-5 shadow-card ring-1 ring-ink/5">
               <h3 class="text-sm font-semibold">Uređaji</h3>
@@ -402,6 +424,20 @@ import { site } from '../../lib/site';
         formStart: number;
         requests: number;
         confirmed: number;
+      };
+      searchConsole: {
+        configured: boolean;
+        siteUrl?: string;
+        range?: { from: string; to: string };
+        rows: Array<{
+          query: string;
+          clicks: number;
+          impressions: number;
+          ctr: number;
+          position: number;
+        }>;
+        totals: { clicks: number; impressions: number; ctr: number };
+        error?: string;
       };
     }
 
@@ -1012,6 +1048,10 @@ import { site } from '../../lib/site';
     const devicesEl = document.querySelector<HTMLElement>('[data-devices]');
     const countriesEl = document.querySelector<HTMLElement>('[data-countries]');
     const analyticsUnitsEl = document.querySelector<HTMLElement>('[data-admin-units]');
+    const gscCaption = document.querySelector<HTMLElement>('[data-gsc-caption]');
+    const gscEmpty = document.querySelector<HTMLElement>('[data-gsc-empty]');
+    const gscTable = document.querySelector<HTMLElement>('[data-gsc-table]');
+    const gscRows = document.querySelector<HTMLElement>('[data-gsc-rows]');
 
     const sourceLabels: Record<string, string> = {
       google: 'Google',
@@ -1080,6 +1120,57 @@ import { site } from '../../lib/site';
         track.appendChild(bar);
         row.append(head, track);
         target.appendChild(row);
+      }
+    };
+
+    const renderSearchConsole = (data: AnalyticsData['searchConsole']) => {
+      if (!gscCaption || !gscEmpty || !gscTable || !gscRows) return;
+
+      gscRows.innerHTML = '';
+      gscTable.hidden = true;
+      gscEmpty.hidden = true;
+      gscCaption.textContent = '';
+
+      if (!data?.configured) {
+        gscEmpty.textContent =
+          'Search Console još nije povezan. Kada se doda servisni nalog, ovde se pojavljuju upiti sa Googlea.';
+        gscEmpty.hidden = false;
+        return;
+      }
+
+      if (data.range) {
+        gscCaption.textContent = `${formatShort(data.range.from)} – ${formatShort(data.range.to)} · Google zaostaje 2–3 dana`;
+      }
+
+      if (data.error) {
+        gscEmpty.textContent = data.error;
+        gscEmpty.hidden = false;
+        return;
+      }
+
+      if (data.rows.length === 0) {
+        gscEmpty.textContent = 'Nema izmerenih pretraga u ovom periodu.';
+        gscEmpty.hidden = false;
+        return;
+      }
+
+      gscTable.hidden = false;
+      for (const row of data.rows) {
+        const tr = el('tr');
+        tr.append(
+          el('td', 'py-2 pr-3 font-medium', row.query),
+          el('td', 'py-2 pl-3 text-right tabular-nums', formatNumber(row.clicks)),
+          el('td', 'py-2 pl-3 text-right tabular-nums', formatNumber(row.impressions)),
+          el('td', 'py-2 pl-3 text-right tabular-nums', `${(row.ctr * 100).toFixed(1)}%`),
+          el(
+            'td',
+            `py-2 pl-3 text-right tabular-nums ${
+              row.position <= 10 ? 'font-semibold text-forest' : 'text-ink-soft'
+            }`,
+            row.position.toFixed(1),
+          ),
+        );
+        gscRows.appendChild(tr);
       }
     };
 
@@ -1225,6 +1316,8 @@ import { site } from '../../lib/site';
         'bg-gold/80',
         'Nema podataka.',
       );
+
+      renderSearchConsole(data.searchConsole);
     };
 
     const loadAnalytics = async () => {
