@@ -106,7 +106,18 @@
   deployed. Live checks: home 200 with the tracker, privacy page documents measurement,
   `/api/track` 204, admin analytics returns 3 test page views with Google as a source,
   Search Console returns 15–20 queries, availability still returns 5 units. Test analytics
-  rows deleted afterwards. Booking/OTA code untouched.- 51 curated photos imported from the old site, resized to 1600 px with EXIF/GPS stripped.
+  rows deleted afterwards. Booking/OTA code untouched.
+- Google Business Profile (4 Dec 2026): the listing `Podinario Apartmani` was
+  categorised as **Apartment building**, so Google never treated it as accommodation.
+  Primary category changed to **Holiday apartment rental** in the owner panel; the
+  profile immediately exposed lodging fields (`Hotel details`, `Edit rates`).
+  Google then rebuilt the profile's field set and temporarily removed the description
+  and attribute rows — the Serbian description, amenities and hours are to be added
+  once those fields return.
+- Site schema now links to the Maps profile (4 Dec 2026): `hasMap` and `sameAs` carry
+  `https://maps.google.com/?cid=17580138435427987775`, and the coordinates match the
+  profile pin (`43.6448636, 21.8623719`). Deployed to production; live HTML verified.
+- 51 curated photos imported from the old site, resized to 1600 px with EXIF/GPS stripped.
 - Gallery lightbox works with mouse and keyboard (arrows, Escape), no console errors.
 - No horizontal overflow at 390 px, 1000 px or 1440 px.
 
