@@ -17,6 +17,7 @@ export const site = {
     facebook: 'https://www.facebook.com/PodinarioSokobanja',
     instagram: 'https://www.instagram.com/podinario_sokobanja/',
     booking: 'https://www.booking.com/hotel/rs/podinario-sokobanja.sr.html',
+    googleMaps: 'https://maps.google.com/?cid=17580138435427987775',
   },
   bookingRating: '9.8',
   hostRating: '10',
@@ -30,8 +31,9 @@ export const site = {
   },
   years: '20+',
   coordinates: {
-    latitude: 43.645204,
-    longitude: 21.861636,
+    // Matches the pin on the Google Business Profile so the site and Maps agree.
+    latitude: 43.6448636,
+    longitude: 21.8623719,
   },
 } as const;
 

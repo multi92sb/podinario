@@ -29,6 +29,7 @@ export const lodgingBusinessSchema = {
     latitude: site.coordinates.latitude,
     longitude: site.coordinates.longitude,
   },
+  hasMap: site.social.googleMaps,
   amenityFeature: [
     amenity('Wi-Fi'),
     amenity('Terasa'),
@@ -42,7 +43,12 @@ export const lodgingBusinessSchema = {
   paymentAccepted: site.policies.payment,
   petsAllowed: true,
   smokingAllowed: false,
-  sameAs: [site.social.facebook, site.social.instagram, site.social.booking],
+  sameAs: [
+    site.social.facebook,
+    site.social.instagram,
+    site.social.booking,
+    site.social.googleMaps,
+  ],
 };
 
 export const websiteSchema = {
