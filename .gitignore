@@ -31,3 +31,6 @@ backend/.dynamodb/
 
 # Local coverage
 coverage/
+
+# Google Search Console verification file kept on S3 only (not in the repo)
+public/googlebcf80d43260a1480.html
