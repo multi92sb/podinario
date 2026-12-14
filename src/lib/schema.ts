@@ -76,6 +76,23 @@ export const unitSchema = (unit: Unit, imageUrl: string) => ({
     value: unit.size,
     unitCode: 'MTK',
   },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: site.coordinates.latitude,
+    longitude: site.coordinates.longitude,
+  },
+  containedInPlace: {
+    '@type': 'LodgingBusiness',
+    name: site.legalName,
+    url: site.url,
+  },
   amenityFeature: [...unit.rooms, ...unit.amenities].map(amenity),
   offers: {
     '@type': 'Offer',
@@ -89,6 +106,19 @@ export const unitSchema = (unit: Unit, imageUrl: string) => ({
       unitText: 'noć',
     },
   },
+});
+
+export const faqSchema = (items: { q: string; a: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
 });
 
 export const breadcrumbSchema = (items: { name: string; path: string }[]) => ({

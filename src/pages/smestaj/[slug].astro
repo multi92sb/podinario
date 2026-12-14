@@ -1,17 +1,19 @@
 ---
-import { Image, getImage } from 'astro:assets';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import BookingCalendar from '../../components/BookingCalendar.astro';
-import Button from '../../components/Button.astro';
-import Container from '../../components/Container.astro';
-import Footer from '../../components/Footer.astro';
-import Gallery from '../../components/Gallery.astro';
-import Header from '../../components/Header.astro';
-import UnitCard from '../../components/UnitCard.astro';
-import { getGallery } from '../../data/galleries';
-import { bedroomsLabel, guestsLabel, units } from '../../data/units';
-import { unitSchema } from '../../lib/schema';
-import { mailtoInquiry, site } from '../../lib/site';
+import { Image, getImage } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BookingCalendar from "../../components/BookingCalendar.astro";
+import Button from "../../components/Button.astro";
+import Container from "../../components/Container.astro";
+import Faq from "../../components/Faq.astro";
+import Footer from "../../components/Footer.astro";
+import Gallery from "../../components/Gallery.astro";
+import Header from "../../components/Header.astro";
+import UnitCard from "../../components/UnitCard.astro";
+import { getGallery } from "../../data/galleries";
+import { nearby, unitContent } from "../../data/unitContent";
+import { bedroomsLabel, guestsLabel, units } from "../../data/units";
+import { breadcrumbSchema, faqSchema, unitSchema } from "../../lib/schema";
+import { mailtoInquiry, site } from "../../lib/site";
 
 export const getStaticPaths = () =>
   units.map((unit) => ({
@@ -20,7 +22,10 @@ export const getStaticPaths = () =>
   }));
 
 const { unit } = Astro.props;
-const otherUnits = units.filter((candidate) => candidate.id !== unit.id).slice(0, 3);
+const content = unitContent[unit.id];
+const otherUnits = units
+  .filter((candidate) => candidate.id !== unit.id)
+  .slice(0, 3);
 const photos = getGallery(unit.id);
 
 const ogImageUrl =
@@ -31,36 +36,57 @@ const ogImageUrl =
             src: unit.cover,
             width: 1200,
             height: 630,
-            fit: 'cover',
+            fit: "cover",
             quality: 78,
           })
         ).src,
         Astro.site,
       ).toString()
-    : new URL('/og-default.jpg', Astro.site).toString();
+    : new URL("/og-default.jpg", Astro.site).toString();
 
 const facts = [
-  { label: 'Površina', value: `${unit.size} m²` },
-  { label: 'Gosti', value: guestsLabel(unit.guests) },
-  { label: 'Spavaće sobe', value: bedroomsLabel(unit.bedrooms) },
+  { label: "Površina", value: `${unit.size} m²` },
+  { label: "Gosti", value: guestsLabel(unit.guests) },
+  ...(unit.bedrooms > 0
+    ? [{ label: "Spavaće sobe", value: bedroomsLabel(unit.bedrooms) }]
+    : []),
+];
+
+const jsonLd = [
+  unitSchema(unit, ogImageUrl),
+  breadcrumbSchema([
+    { name: "Početna", path: "/" },
+    { name: "Smeštaj", path: "/smestaj/" },
+    { name: unit.name, path: `/smestaj/${unit.slug}/` },
+  ]),
+  faqSchema(content.faq),
 ];
 ---
 
 <BaseLayout
-  title={`${unit.name} — ${unit.size} m², ${unit.guests} gostiju`}
-  description={`${unit.name} u Sokobanji: ${unit.size} m², ${guestsLabel(unit.guests)}, ${unit.price} € po apartmanu za noć. Wi-Fi, terasa i obezbeđen parking.`}
+  title={content.metaTitle}
+  titleSuffix="| Podinario"
+  description={content.metaDescription}
   image={ogImageUrl}
-  jsonLd={unitSchema(unit, ogImageUrl)}
+  jsonLd={jsonLd}
 >
   <Header />
 
   <main id="main">
     <Container class="py-10 sm:py-14">
       <nav aria-label="Putanja" class="mb-6 text-xs text-ink-soft">
-        <a class="hover:text-forest" href="/">Početna</a>
-        <span class="mx-2" aria-hidden="true">/</span>
-        <a class="hover:text-forest" href="/smestaj">Smeštaj</a>
-        <span class="mx-2" aria-hidden="true">/</span>
+        <a class="hover:text-forest" href="/">
+          Početna
+        </a>
+        <span class="mx-2" aria-hidden="true">
+          /
+        </span>
+        <a class="hover:text-forest" href="/smestaj/">
+          Smeštaj
+        </a>
+        <span class="mx-2" aria-hidden="true">
+          /
+        </span>
         <span aria-current="page">{unit.name}</span>
       </nav>
 
@@ -80,61 +106,88 @@ const facts = [
           </div>
         </div>
 
-        <aside class="rounded-3xl bg-paper p-6 shadow-card ring-1 ring-ink/10 sm:p-8 lg:sticky lg:top-28">
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-clay-dark">{unit.name}</p>
+        <div class="rounded-3xl bg-paper p-6 shadow-card ring-1 ring-ink/10 sm:p-8 lg:sticky lg:top-28">
+          <h1 class="text-xs font-semibold uppercase tracking-[0.2em] text-clay-dark">
+            {unit.name} u Sokobanji
+          </h1>
           <p class="mt-3 font-display text-4xl">
-            {unit.price} €<span class="text-base font-sans text-ink-soft"> / noć</span>
+            {unit.price} €
+            <span class="text-base font-sans text-ink-soft"> / noć</span>
           </p>
-          <p class="mt-1 text-xs text-ink-soft">Cena je po apartmanu za noć, za celu sezonu.</p>
+          <p class="mt-1 text-xs text-ink-soft">
+            Cena je po apartmanu za noć, za celu sezonu.
+          </p>
 
           <dl class="mt-6 grid grid-cols-2 gap-4 border-y border-ink/10 py-5 text-sm">
-            {
-              facts.map((fact) => (
-                <div>
-                  <dt class="text-[11px] uppercase tracking-[0.14em] text-ink-soft">{fact.label}</dt>
-                  <dd class="mt-1 font-medium">{fact.value}</dd>
-                </div>
-              ))
-            }
+            {facts.map((fact) => (
+              <div>
+                <dt class="text-[11px] uppercase tracking-[0.14em] text-ink-soft">
+                  {fact.label}
+                </dt>
+                <dd class="mt-1 font-medium">{fact.value}</dd>
+              </div>
+            ))}
           </dl>
 
           <div class="mt-6 space-y-3">
-            <Button href={mailtoInquiry(`Upit za ${unit.name} — Podinario`)} class="w-full">
+            <Button
+              href={mailtoInquiry(`Upit za ${unit.name} — Podinario`)}
+              class="w-full"
+            >
               Pošalji upit
             </Button>
-            <Button href={`tel:${site.phoneHref}`} variant="ghost" class="w-full">
+            <Button
+              href={`tel:${site.phoneHref}`}
+              variant="ghost"
+              class="w-full"
+            >
               {site.phone}
             </Button>
           </div>
 
           <p class="mt-4 text-xs leading-relaxed text-ink-soft">
-            Online kalendar pokazuje zauzete datume. Zahtev ne blokira termin dok ga
-            ne potvrdimo, a plaćanje nije potrebno na sajtu.
-            <a class="font-semibold text-forest underline decoration-clay/50 underline-offset-4" href="#rezervacija">
+            Online kalendar pokazuje zauzete datume. Zahtev ne blokira termin
+            dok ga ne potvrdimo, a plaćanje nije potrebno na sajtu.
+            <a
+              class="font-semibold text-forest underline decoration-clay/50 underline-offset-4"
+              href="#rezervacija"
+            >
               Proverite dostupnost
             </a>
           </p>
-        </aside>
+        </div>
       </div>
 
       <section class="mt-14 sm:mt-16" aria-labelledby="galerija">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-clay-dark">Fotografije</p>
-            <h2 id="galerija" class="mt-2 text-2xl sm:text-3xl">Galerija — {unit.name}</h2>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-clay-dark">
+              Fotografije
+            </p>
+            <h2 id="galerija" class="mt-2 text-2xl sm:text-3xl">
+              Galerija — {unit.name}
+            </h2>
           </div>
           <p class="text-xs uppercase tracking-[0.18em] text-ink-soft">
             {photos.length} fotografija
           </p>
         </div>
 
-        <Gallery photos={photos} label={`Galerija — ${unit.name}`} class="mt-6" />
+        <Gallery
+          photos={photos}
+          label={`Galerija — ${unit.name}`}
+          class="mt-6"
+        />
 
         <p class="mt-4 text-xs text-ink-soft">
-          Dvorište, trampolinu i parking pogledajte u <a
+          Dvorište, trampolinu i parking pogledajte u{" "}
+          <a
             class="font-semibold text-forest underline decoration-clay/50 underline-offset-4 hover:text-clay-dark"
-            href="/galerija">galeriji dvorišta</a
-          >.
+            href="/galerija/"
+          >
+            galeriji dvorišta
+          </a>
+          .
         </p>
       </section>
 
@@ -149,15 +202,23 @@ const facts = [
 
           <div class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2">
             <div>
-              <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-clay-dark">Prostorije</h3>
+              <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-clay-dark">
+                Prostorije
+              </h3>
               <ul class="mt-4 space-y-2 text-sm text-ink-soft">
-                {unit.rooms.map((room) => <li>• {room}</li>)}
+                {unit.rooms.map((room) => (
+                  <li>• {room}</li>
+                ))}
               </ul>
             </div>
             <div>
-              <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-clay-dark">Uključeno</h3>
+              <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-clay-dark">
+                Uključeno
+              </h3>
               <ul class="mt-4 space-y-2 text-sm text-ink-soft">
-                {unit.amenities.map((amenity) => <li>• {amenity}</li>)}
+                {unit.amenities.map((amenity) => (
+                  <li>• {amenity}</li>
+                ))}
               </ul>
             </div>
           </div>
@@ -167,25 +228,78 @@ const facts = [
           <h2 class="text-lg">Cena i uslovi</h2>
           <ul class="mt-4 space-y-3 text-sm text-ink-soft">
             <li>Cena važi po apartmanu za noć, za celu sezonu.</li>
-            <li>Prijava: <strong>{site.policies.checkIn}</strong>, odjava: <strong>{site.policies.checkOut}</strong>.</li>
-            <li>Plaćanje: <strong>{site.policies.payment.toLowerCase()}</strong>.</li>
+            <li>
+              Prijava: <strong>{site.policies.checkIn}</strong>, odjava:{" "}
+              <strong>{site.policies.checkOut}</strong>.
+            </li>
+            <li>
+              Plaćanje: <strong>{site.policies.payment.toLowerCase()}</strong>.
+            </li>
             <li>{site.policies.pets}.</li>
             <li>{site.policies.smoking}.</li>
             <li>Za duži boravak i tačne datume pošaljite upit.</li>
           </ul>
           <a
             class="mt-5 inline-block text-xs font-semibold uppercase tracking-[0.14em] text-forest underline decoration-clay/50 underline-offset-4 hover:text-clay-dark"
-            href="/uslovi-rezervacije">Svi uslovi rezervacije →</a
+            href="/uslovi-rezervacije/"
           >
+            Svi uslovi rezervacije →
+          </a>
         </div>
       </div>
+
+      <section class="mt-16" aria-labelledby="za-koga">
+        <h2 id="za-koga" class="text-2xl sm:text-3xl">
+          Za koga je ovaj apartman
+        </h2>
+        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {content.bestFor.map((item) => (
+            <div class="rounded-3xl bg-paper p-6 shadow-card ring-1 ring-ink/5">
+              <h3 class="text-base">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+                {item.text}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section
+        class="mt-16 border-t border-ink/10 pt-12"
+        aria-labelledby="blizu"
+      >
+        <h2 id="blizu" class="text-2xl sm:text-3xl">
+          Šta je blizu
+        </h2>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
+          Ista adresa, isti parking i isto dvorište za sve jedinice — menjaju se
+          samo površina i raspored.
+        </p>
+        <ul class="mt-6 grid grid-cols-1 gap-x-10 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          {nearby.map((item) => (
+            <li class="flex items-baseline justify-between gap-3 border-b border-ink/10 pb-3">
+              <a
+                class="text-forest underline decoration-clay/40 underline-offset-4 hover:text-clay-dark"
+                href={item.href}
+              >
+                {item.label}
+              </a>
+              <span class="shrink-0 text-xs text-ink-soft">{item.value}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Faq items={content.faq} id="pitanja-o-jedinici" />
     </Container>
 
     <Container class="pb-20">
       <div class="border-t border-ink/10 pt-12">
         <h2 class="text-2xl sm:text-3xl">Pogledajte i ostale jedinice</h2>
         <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {otherUnits.map((candidate) => <UnitCard unit={candidate} />)}
+          {otherUnits.map((candidate) => (
+            <UnitCard unit={candidate} />
+          ))}
         </div>
       </div>
     </Container>

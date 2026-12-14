@@ -1,6 +1,6 @@
 # Project status
 
-**Updated:** 1 Dec 2026  
+**Updated:** 10 Dec 2026  
 **Current milestone:** M6 — post-launch (analytics and Search Console live)  
 **Live site:** https://podinario.rs (new Astro site; old WordPress kept as rollback)
 
@@ -120,11 +120,42 @@
 - 51 curated photos imported from the old site, resized to 1600 px with EXIF/GPS stripped.
 - Gallery lightbox works with mouse and keyboard (arrows, Escape), no console errors.
 - No horizontal overflow at 390 px, 1000 px or 1440 px.
+- Google Search Console (10 Dec 2026): the URL-prefix property lost ownership
+  verification after the WordPress cutover, so the API returned 403 and the admin
+  panel could not read queries. Re-verified with the HTML file
+  `googlebcf80d43260a1480.html`, served from the S3 bucket root and kept in
+  `public/` but ignored by git. The service account was re-added as a **Full**
+  user. Sitemap `https://podinario.rs/sitemap-index.xml` submitted for the first
+  time (pending). URL inspection: home, `/smestaj/`, `/smestaj/apartman-4/`,
+  `/sokobanja/` and the Akva park page are indexed and allowed.
+- Search Console baseline (11 Nov – 8 Dec 2026): 1 click, 385 impressions,
+  CTR 0.26%, average position 14.3 (previous 28 days: 0 clicks, 57 impressions,
+  position 19.6). Demand is still attraction-led; accommodation queries are
+  almost absent.
+- Google Business Profile (10 Dec 2026): the lodging attributes moved into
+  **Hotel details**. Popular amenities filled: breakfast no; Wi-Fi yes/free;
+  parking yes/free; spa, pools, hot tub, fitness centre and airport shuttle no;
+  pets yes/free; mobility accessible no (only Apartment 5 and Studio are
+  accessible, and Google defines the attribute as property-wide); air
+  conditioning and kitchen in all rooms. The description field is still not
+  offered by the editor.
+- Cover photo (10 Dec 2026): `exterior-house.jpg` uploaded as the cover; status
+  **PENDING** Google review. Review link:
+  https://g.page/r/CT9x4HHDMvnzEBM/review
+- Repo state (10 Dec 2026): `public/googlebcf80d43260a1480.html` exists locally
+  but is ignored in `.gitignore`; nothing was committed or pushed.
 
 ## Next
 
-1. Confirm booking policy inputs with the owner: check-in/out times, min stay, fees, tourist tax, deposit, cancellation text, iCal URLs.
-2. Finish Booking.com integration operations: first scheduled sync check, conflict review.
-3. M2 remaining: walking/cycling routes, POI directory, news, English mirror, FAQ.
-4. Production: DNS/ACM, Search Console/GA, Google Business Profile.
-5. Harden operations: backend deploy via GitHub Actions, budget alarm, uptime check.
+1. Wait for Google to approve the cover photo and check the public card.
+2. Ask past guests for reviews with the review link; target the first five.
+3. Measure the 14 Dec SEO batch after 2–4 weeks (titles, H1, `/smestaj/` FAQ and
+   price table, attraction anchors); details in `docs/seo/smestaj-2026-12.md`.
+4. Recheck Search Console in 3–7 days: sitemap processing, brand position and
+   the first accommodation queries.
+5. Add the Serbian description if Google restores the field; add hours 08:00–22:00.
+6. Recheck the five Booking.com connections and the production iCal feed.
+7. After the agreed safety period, shut down the old WordPress hosting and
+   confirm null MX if no mailbox service is kept.
+8. Decide whether to commit the `.gitignore` change; the verification file stays
+   untracked.

@@ -12,6 +12,7 @@ import {
   getAttraction,
 } from "../../../data/attractions";
 import { attractionSchema, breadcrumbSchema } from "../../../lib/schema";
+import { attractionTitle, stayAnchor } from "../../../lib/attractionSeo";
 import { mailtoInquiry, site } from "../../../lib/site";
 
 export const getStaticPaths = () =>
@@ -21,6 +22,9 @@ export const getStaticPaths = () =>
   }));
 
 const { attraction } = Astro.props as { attraction: Attraction };
+
+const anchor = stayAnchor(attraction.slug);
+const anchorLabel = anchor.charAt(0).toUpperCase() + anchor.slice(1);
 
 const related = attraction.related
   .map((slug) => getAttraction(slug))
@@ -59,7 +63,8 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title={`${attraction.name} — Sokobanja`}
+  title={attractionTitle(attraction.slug, attraction.name)}
+  titleSuffix="| Podinario"
   description={attraction.metaDescription}
   image={ogImageUrl}
   jsonLd={jsonLd}
@@ -75,7 +80,7 @@ const jsonLd = [
         <span class="mx-2" aria-hidden="true">
           /
         </span>
-        <a class="hover:text-forest" href="/sokobanja">
+        <a class="hover:text-forest" href="/sokobanja/">
           Sokobanja
         </a>
         <span class="mx-2" aria-hidden="true">
@@ -131,6 +136,16 @@ const jsonLd = [
           {attraction.intro.map((paragraph) => (
             <p>{paragraph}</p>
           ))}
+          <p>
+            Ako tražite gde da odsednete,{" "}
+            <a
+              class="font-medium text-forest underline decoration-clay/50 underline-offset-4 hover:text-clay-dark"
+              href="/smestaj/"
+            >
+              {anchor}
+            </a>{" "}
+            u Podinariu su 5–10 minuta od centra i Akva parka.
+          </p>
         </div>
 
         <aside class="self-start rounded-3xl bg-sand/50 p-6">
@@ -179,8 +194,8 @@ const jsonLd = [
             </p>
           </div>
           <div class="flex flex-wrap gap-3 md:justify-end">
-            <Button href="/smestaj" variant="light">
-              Pogledaj smeštaj
+            <Button href="/smestaj/" variant="light">
+              {anchorLabel}
             </Button>
             <Button
               href={mailtoInquiry(`Upit — ${attraction.name}`)}

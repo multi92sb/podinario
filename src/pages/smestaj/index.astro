@@ -1,31 +1,49 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Button from '../../components/Button.astro';
-import Container from '../../components/Container.astro';
-import Footer from '../../components/Footer.astro';
-import Header from '../../components/Header.astro';
-import SectionHeading from '../../components/SectionHeading.astro';
-import UnitCard from '../../components/UnitCard.astro';
-import { commonAmenities, units } from '../../data/units';
-import { site } from '../../lib/site';
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/Button.astro";
+import Container from "../../components/Container.astro";
+import Faq from "../../components/Faq.astro";
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import UnitCard from "../../components/UnitCard.astro";
+import { attractionPath, attractions } from "../../data/attractions";
+import { stayFaq } from "../../data/faq";
+import { bedroomsLabel, commonAmenities, units } from "../../data/units";
+import { breadcrumbSchema, faqSchema } from "../../lib/schema";
+import { site } from "../../lib/site";
 
-const itemListSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'Apartmani i studio — Podinario Sokobanja',
-  itemListElement: units.map((unit, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    name: unit.name,
-    url: `${site.url}/smestaj/${unit.slug}/`,
-  })),
-};
+const capacity = units.map((unit) => ({
+  unit,
+  bedrooms:
+    unit.bedrooms === 0 ? "jedinstven prostor" : bedroomsLabel(unit.bedrooms),
+}));
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Apartmani i studio — Podinario Sokobanja",
+    itemListElement: units.map((unit, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: unit.name,
+      url: `${site.url}/smestaj/${unit.slug}/`,
+    })),
+  },
+  breadcrumbSchema([
+    { name: "Početna", path: "/" },
+    { name: "Smeštaj", path: "/smestaj/" },
+  ]),
+  faqSchema(stayFaq),
+];
 ---
 
 <BaseLayout
-  title="Apartmani i studio u Sokobanji"
-  description="Pet jedinica u Sokobanji: apartmani od 30 do 70 m² sa terasom, Wi-Fi-jem i obezbeđenim parkingom. Cene po apartmanu za noć."
-  jsonLd={itemListSchema}
+  title="Apartmani u Sokobanji — 5 jedinica, 30–70 m²"
+  titleSuffix="| Podinario"
+  description="Pet apartmana i studio u Sokobanji, 30–70 m², sa terasom, Wi-Fi-jem i besplatnim parkingom. Cene od 30 € po apartmanu za noć."
+  jsonLd={jsonLd}
 >
   <Header />
 
@@ -33,8 +51,12 @@ const itemListSchema = {
     <section class="hero-wash border-b border-ink/10">
       <Container class="py-12 sm:py-16">
         <nav aria-label="Putanja" class="mb-6 text-xs text-ink-soft">
-          <a class="hover:text-forest" href="/">Početna</a>
-          <span class="mx-2" aria-hidden="true">/</span>
+          <a class="hover:text-forest" href="/">
+            Početna
+          </a>
+          <span class="mx-2" aria-hidden="true">
+            /
+          </span>
           <span aria-current="page">Smeštaj</span>
         </nav>
 
@@ -42,11 +64,13 @@ const itemListSchema = {
           <p class="mb-3 text-xs font-semibold uppercase tracking-[0.26em] text-clay-dark">
             Smeštaj
           </p>
-          <h1 class="text-balance text-4xl sm:text-5xl">Apartmani i studio</h1>
+          <h1 class="text-balance text-4xl sm:text-5xl">
+            Apartmani u Sokobanji
+          </h1>
           <p class="mt-5 text-pretty leading-relaxed text-ink-soft">
-            Pet jedinica u mirnom dvorištu, od 30 do 70 m². Svaka ima terasu,
-            Wi-Fi i obezbeđen parking. Cene su po apartmanu za noć i važe za celu
-            sezonu.
+            Pet jedinica u mirnom dvorištu, od 30 do 70 m²: četiri apartmana i
+            studio. Svaka ima terasu, Wi-Fi i obezbeđen parking. Cene su po
+            apartmanu za noć i važe za celu sezonu.
           </p>
         </div>
       </Container>
@@ -54,7 +78,9 @@ const itemListSchema = {
 
     <Container class="py-16">
       <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {units.map((unit, index) => <UnitCard unit={unit} priority={index < 3} />)}
+        {units.map((unit, index) => (
+          <UnitCard unit={unit} priority={index < 3} />
+        ))}
       </div>
     </Container>
 
@@ -66,25 +92,127 @@ const itemListSchema = {
           roštiljem i sadržajima za decu.
         </p>
         <ul class="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 text-sm text-ink-soft sm:grid-cols-2 lg:grid-cols-3">
-          {
-            commonAmenities.map((amenity) => (
-              <li class="flex gap-2">
-                <span class="mt-0.5 text-forest" aria-hidden="true">✓</span>
-                {amenity}
-              </li>
-            ))
-          }
+          {commonAmenities.map((amenity) => (
+            <li class="flex gap-2">
+              <span class="mt-0.5 text-forest" aria-hidden="true">
+                ✓
+              </span>
+              {amenity}
+            </li>
+          ))}
         </ul>
         <p class="mt-6 text-xs leading-relaxed text-ink-soft">
-          Prijava {site.policies.checkIn}, odjava {site.policies.checkOut}. Plaćanje
-          {site.policies.payment.toLowerCase()}. Aerodrom Konstantin Veliki je 51 km
-          od Sokobanje; transfer dogovaramo unapred. Detalji su u
-          <a class="text-forest underline underline-offset-4" href="/uslovi-rezervacije">uslovima rezervacije</a>.
+          Prijava {site.policies.checkIn}, odjava {site.policies.checkOut}.
+          Plaćanje
+          {site.policies.payment.toLowerCase()}. Aerodrom Konstantin Veliki je
+          51 km od Sokobanje; transfer dogovaramo unapred. Detalji su u
+          <a
+            class="text-forest underline underline-offset-4"
+            href="/uslovi-rezervacije/"
+          >
+            uslovima rezervacije
+          </a>
+          .
         </p>
       </div>
     </Container>
 
-    <Container class="pb-20">
+    <Container class="pb-16">
+      <SectionHeading
+        eyebrow="Cene i kapaciteti"
+        title="Koji apartman za koliko osoba"
+        text="Sve cene su po apartmanu za noć, bez obzira na broj osoba u jedinici. Za sedam osoba su Apartman 1 i Apartman 2, za dve osobe Studio."
+      />
+
+      <div class="mt-8 overflow-x-auto">
+        <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-ink/15 text-[11px] uppercase tracking-[0.14em] text-ink-soft">
+              <th scope="col" class="py-3 pr-4 font-semibold">
+                Jedinica
+              </th>
+              <th scope="col" class="py-3 pr-4 font-semibold">
+                Površina
+              </th>
+              <th scope="col" class="py-3 pr-4 font-semibold">
+                Gostiju
+              </th>
+              <th scope="col" class="py-3 pr-4 font-semibold">
+                Spavaće sobe
+              </th>
+              <th scope="col" class="py-3 text-right font-semibold">
+                Cena / noć
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {capacity.map(({ unit, bedrooms }) => (
+              <tr class="border-b border-ink/10">
+                <th scope="row" class="py-4 pr-4 font-medium">
+                  <a
+                    class="text-forest underline underline-offset-4 hover:text-clay-dark"
+                    href={`/smestaj/${unit.slug}/`}
+                  >
+                    {unit.name}
+                  </a>
+                </th>
+                <td class="py-4 pr-4 text-ink-soft">{unit.size} m²</td>
+                <td class="py-4 pr-4 text-ink-soft">do {unit.guests}</td>
+                <td class="py-4 pr-4 text-ink-soft">{bedrooms}</td>
+                <td class="py-4 text-right font-medium">{unit.price} €</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Container>
+
+    <section class="border-y border-ink/10 bg-paper">
+      <Container class="grid grid-cols-1 gap-10 py-16 md:grid-cols-[0.85fr_1.15fr]">
+        <div>
+          <h2 class="text-2xl sm:text-3xl">Gde se nalazimo</h2>
+          <p class="mt-4 text-pretty leading-relaxed text-ink-soft">
+            Podinario je u Sokobanji, u mirnijem delu grada, sa dvorištem i
+            parkingom ispred kuće. Do centra, šetališta i Akva parka stiže se za
+            pet do deset minuta.
+          </p>
+          <p class="mt-4 text-sm leading-relaxed text-ink-soft">
+            {site.address.street}, {site.address.postalCode} {site.address.city}
+          </p>
+          <a
+            class="mt-5 inline-block text-xs font-semibold uppercase tracking-[0.14em] text-forest underline decoration-clay/50 underline-offset-4 hover:text-clay-dark"
+            href={site.social.googleMaps}
+          >
+            Pogledaj na Google mapama →
+          </a>
+        </div>
+
+        <div>
+          <h2 class="text-2xl sm:text-3xl">Šta je blizu</h2>
+          <ul class="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
+            {attractions.map((attraction) => (
+              <li class="flex items-baseline justify-between gap-3 border-b border-ink/10 pb-3">
+                <a
+                  class="text-forest underline decoration-clay/40 underline-offset-4 hover:text-clay-dark"
+                  href={attractionPath(attraction.slug)}
+                >
+                  {attraction.name}
+                </a>
+                <span class="shrink-0 text-xs text-ink-soft">
+                  {attraction.distance}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+    </section>
+
+    <Container class="pt-16">
+      <Faq items={stayFaq} id="pitanja" class="mt-0" />
+    </Container>
+
+    <Container class="py-16">
       <div class="rounded-3xl bg-sand/50 p-8 sm:p-10">
         <SectionHeading
           eyebrow="Rezervacija"
@@ -93,7 +221,9 @@ const itemListSchema = {
         />
         <div class="mt-6 flex flex-wrap gap-3">
           <Button href="/#dostupnost">Proveri dostupnost</Button>
-          <Button href="/#kontakt" variant="ghost">Pošalji upit</Button>
+          <Button href="/#kontakt" variant="ghost">
+            Pošalji upit
+          </Button>
         </div>
       </div>
     </Container>

@@ -6,6 +6,8 @@ import { site } from '../lib/site';
 
 interface Props {
   title: string;
+  /** Override the default `| Podinario Sokobanja` suffix, or pass '' to skip it. */
+  titleSuffix?: string;
   description: string;
   image?: string;
   noindex?: boolean;
@@ -14,13 +16,14 @@ interface Props {
 
 const {
   title,
+  titleSuffix = `| ${site.legalName}`,
   description,
   image = '/og-default.jpg',
   noindex = false,
   jsonLd = [],
 } = Astro.props;
 
-const pageTitle = `${title} | ${site.legalName}`;
+const pageTitle = titleSuffix ? `${title} ${titleSuffix}` : title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
 const structuredData = Array.isArray(jsonLd) ? jsonLd : [jsonLd];

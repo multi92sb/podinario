@@ -39,9 +39,9 @@ export const site = {
 
 export const navigation = [
   { label: 'Početna', href: '/' },
-  { label: 'Smeštaj', href: '/smestaj' },
-  { label: 'Sokobanja', href: '/sokobanja' },
-  { label: 'Galerija', href: '/galerija' },
+  { label: 'Smeštaj', href: '/smestaj/' },
+  { label: 'Sokobanja', href: '/sokobanja/' },
+  { label: 'Galerija', href: '/galerija/' },
   { label: 'Kontakt', href: '/#kontakt' },
 ] as const;
 
